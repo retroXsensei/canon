@@ -38,7 +38,12 @@ function ChartCard({ title, summary, table, children }) {
           <span className="block font-medium">{title}</span>
           <span className="mt-0.5 block text-sm text-muted">{summary}</span>
         </figcaption>
-        <button type="button" onClick={() => setAsTable((t) => !t)} aria-pressed={asTable} className="min-h-11 shrink-0 rounded-full px-3 text-sm text-ink-2 hover:bg-raised hover:text-ink">
+        <button
+          type="button"
+          onClick={() => setAsTable((t) => !t)}
+          aria-pressed={asTable}
+          className="pressable min-h-11 shrink-0 cursor-pointer rounded-[8px] border border-line px-3 text-sm text-ink-2 hover:border-line-strong hover:bg-raised hover:text-ink"
+        >
           {asTable ? 'Show chart' : 'Show table'}
         </button>
       </div>
@@ -62,7 +67,7 @@ function DataTable({ head, rows }) {
       <tbody>
         {rows.map((r) => (
           <tr key={r[0]} className="border-b border-line/60">
-            {r.map((c, i) => (i ? <td key={i} className="py-2 text-right font-mono">{c}</td> : <th key={i} scope="row" className="py-2 text-left font-normal">{c}</th>))}
+            {r.map((c, i) => (i ? <td key={i} className="py-2 text-right font-mono tabular-nums">{c}</td> : <th key={i} scope="row" className="py-2 text-left font-normal">{c}</th>))}
           </tr>
         ))}
       </tbody>
@@ -81,7 +86,7 @@ function RatingChart({ histogram }) {
       table={<DataTable head={['Stars', 'Titles']} rows={data.map((d) => [d.stars, d.count])} />}
     >
       <ResponsiveContainer width="100%" height={220}>
-        <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -24 }} barCategoryGap={4}>
+        <BarChart data={data} accessibilityLayer={false} margin={{ top: 8, right: 4, bottom: 0, left: -24 }} barCategoryGap={4}>
           <CartesianGrid vertical={false} stroke="#2a303b" strokeDasharray="0" />
           <XAxis dataKey="stars" {...AXIS} />
           <YAxis allowDecimals={false} {...AXIS} axisLine={false} />
@@ -124,7 +129,7 @@ function StatusChart({ breakdown }) {
     >
       <Legend items={STATUSES.map((s) => [s, STATUS_NAME[s], STATUS_FILL[s]])} />
       <ResponsiveContainer width="100%" height={196}>
-        <BarChart data={data} layout="vertical" margin={{ top: 0, right: 16, bottom: 0, left: 8 }} barCategoryGap={14}>
+        <BarChart data={data} accessibilityLayer={false} layout="vertical" margin={{ top: 0, right: 16, bottom: 0, left: 8 }} barCategoryGap={14}>
           <CartesianGrid horizontal={false} stroke="#2a303b" />
           <XAxis type="number" allowDecimals={false} {...AXIS} />
           <YAxis type="category" dataKey="label" width={64} {...AXIS} axisLine={false} tick={{ fill: '#eef0f3', fontSize: 13 }} />
@@ -155,7 +160,7 @@ function ActivityChart({ months }) {
     >
       <Legend items={Object.entries(TYPES).map(([k, t]) => [k, t.plural, t.fill])} />
       <ResponsiveContainer width="100%" height={220} onResize={(w) => setNarrow(w < 480)}>
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -24 }}>
+        <LineChart data={data} accessibilityLayer={false} margin={{ top: 8, right: 16, bottom: 0, left: -24 }}>
           <CartesianGrid vertical={false} stroke="#2a303b" />
           <XAxis dataKey="label" interval={narrow ? 1 : 0} {...AXIS} />
           <YAxis allowDecimals={false} {...AXIS} axisLine={false} />

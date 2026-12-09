@@ -15,8 +15,8 @@ export function SignalCard({ signal }) {
   return (
     <article className="card flex h-full flex-col p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="eyebrow">Excerpt from {source}</p>
-        {signal.score && <span className="shrink-0 rounded-full border border-line-strong px-2.5 py-1 font-mono text-xs">{signal.score.label}</span>}
+        <p className="text-xs font-medium text-muted">Excerpt from {source}</p>
+        {signal.score && <span className="shrink-0 rounded-[6px] border border-line-strong bg-raised px-2 py-0.5 font-mono text-xs tabular-nums text-ink">{signal.score.label}</span>}
       </div>
       <h3 className="mt-3 text-lg leading-snug">{signal.headline}</h3>
       <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-2">{signal.snippet}</p>
@@ -59,14 +59,15 @@ function LikeButton({ review, onChange }) {
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.92 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.12 }}
       onClick={toggle}
       disabled={busy}
       aria-pressed={review.viewerHasLiked}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors ${review.viewerHasLiked ? 'border-ink bg-ink text-canvas' : 'border-line-strong text-ink-2 hover:border-ink-2 hover:text-ink'}`}
+      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border px-3.5 text-sm transition-colors duration-150 ${review.viewerHasLiked ? 'border-ink bg-ink text-canvas' : 'border-line-strong text-ink-2 hover:border-ink-2 hover:bg-raised hover:text-ink'}`}
     >
       <span aria-hidden="true">{review.viewerHasLiked ? '♥' : '♡'}</span>
-      <span>
+      <span className="font-mono tabular-nums">
         {review.likeCount} <span className="sr-only">likes, </span>
         <span className="sr-only">{review.viewerHasLiked ? 'unlike' : 'like'} review by {review.author.displayName}</span>
       </span>
@@ -82,10 +83,10 @@ function ReviewItem({ review, onChange }) {
       <div className="flex items-center gap-3">
         <Avatar user={review.author} size={36} />
         <div className="min-w-0 flex-1">
-          <Link to={`/profile/${review.author.username}`} className="link-underline block truncate text-sm font-medium">
+          <Link to={`/profile/${review.author.username}`} className="link-underline tap-target inline-block max-w-full truncate text-sm font-medium">
             {review.author.displayName}
           </Link>
-          <span className="text-xs text-muted">{formatDate(review.createdAt)}</span>
+          <span className="block text-xs text-muted">{formatDate(review.createdAt)}</span>
         </div>
         {review.authorRating != null && <Stars rating={review.authorRating} />}
       </div>

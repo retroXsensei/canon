@@ -67,8 +67,8 @@ export function LoginPage() {
 
   return (
     <AuthShell
-      title="Welcome back"
-      intro="Log in to update your shelf, rate titles and compare taste."
+      title="Log in to Canon"
+      intro="Update your shelf, rate titles and compare taste."
       footer={
         <>
           New to Canon?{' '}

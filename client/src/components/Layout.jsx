@@ -6,7 +6,7 @@ import { PageSkeleton } from './States.jsx';
 
 function Brand() {
   return (
-    <Link to="/" className="flex min-h-11 items-center gap-2.5" aria-label="Canon home">
+    <Link to="/" className="flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-[8px] min-[400px]:justify-start" aria-label="Canon home">
       {/* Decorative brand mark; the word beside it carries the name. */}
       <span aria-hidden="true" className="size-8 shrink-0 rounded-md bg-raised bg-[url('/assets/logo-mark.png')] bg-cover bg-center" />
       <span className="hidden text-lg font-medium tracking-tight min-[400px]:inline">Canon</span>
@@ -17,7 +17,8 @@ function Brand() {
 function SiteHeader() {
   const { ready, user, logout } = useAuth();
   const navigate = useNavigate();
-  const navClass = ({ isActive }) => `inline-flex min-h-11 items-center whitespace-nowrap px-2 text-sm transition-colors ${isActive ? 'text-ink' : 'text-ink-2 hover:text-ink'}`;
+  const navClass = ({ isActive }) =>
+    `inline-flex min-h-11 items-center whitespace-nowrap rounded-[8px] px-2.5 text-sm transition-colors duration-150 ${isActive ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
@@ -36,7 +37,7 @@ function SiteHeader() {
               </Link>
               <button
                 type="button"
-                className="inline-flex min-h-11 items-center whitespace-nowrap px-2 text-sm text-ink-2 hover:text-ink"
+                className="pressable inline-flex min-h-11 cursor-pointer items-center whitespace-nowrap rounded-[8px] px-2.5 text-sm text-ink-2 hover:text-ink"
                 onClick={async () => {
                   await logout();
                   navigate('/');
@@ -74,7 +75,7 @@ function SiteFooter() {
           <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
         </p>
         <p>
-          <a data-attribution="rawg" href="https://rawg.io" target="_blank" rel="noopener noreferrer" className="link-underline text-ink-2">
+          <a data-attribution="rawg" href="https://rawg.io" target="_blank" rel="noopener noreferrer" className="link-underline tap-target text-ink-2">
             Game data from RAWG
           </a>
           <span aria-hidden="true"> · </span>

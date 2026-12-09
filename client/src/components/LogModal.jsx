@@ -11,7 +11,7 @@ import { Field, Stars } from './ui.jsx';
 function StarInput({ value, onChange, disabled, fieldProps }) {
   return (
     <div className={`flex items-center gap-3 ${disabled ? 'opacity-40' : ''}`}>
-      <div className="relative inline-flex h-11 items-center">
+      <div className="relative inline-flex h-11 items-center rounded-[8px] px-1 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
         <Stars rating={value || null} size="text-[28px]" />
         <input
           type="range"
@@ -144,7 +144,7 @@ function LogForm({ media, log, review, onSaved, onClose }) {
           {STATUSES_BY_TYPE[type].map((status) => (
             <label key={status} className="cursor-pointer">
               <input type="radio" name="status" value={status} required checked={s.status === status} onChange={() => set({ status, ...(status === 'PLANNED' && { rating: 0 }) })} className="peer sr-only" />
-              <span className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink-2 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+              <span className="pressable inline-flex min-h-11 items-center rounded-[8px] border border-line-strong px-4 text-sm text-ink-2 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-hover:border-ink-2 peer-hover:text-ink peer-checked:hover:text-canvas peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
                 {labels[status]}
               </span>
             </label>

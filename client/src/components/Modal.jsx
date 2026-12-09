@@ -46,25 +46,35 @@ export function Modal({ open, onClose, title, children }) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div key="modal" className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-black/70" onClick={onClose} aria-hidden="true" />
+        <motion.div
+          key="modal"
+          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }}
+        >
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
           <motion.div
             ref={panel}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
             onKeyDown={onKeyDown}
-            className="relative max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-line bg-surface p-5 sm:rounded-[14px] sm:p-7"
-            initial={{ y: 40, scale: 0.98 }}
-            animate={{ y: 0, scale: 1 }}
-            exit={{ y: 40, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            className="relative max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-line-strong bg-surface p-5 shadow-2xl sm:rounded-2xl sm:p-7"
+            initial={{ y: 16, scale: 0.96, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1, transition: { type: 'spring', duration: 0.32, bounce: 0.06 } }}
+            exit={{ y: 12, scale: 0.97, opacity: 0, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] } }}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <h2 id="modal-title" className="text-xl">
                 {title}
               </h2>
-              <button type="button" onClick={onClose} className="-mr-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-raised hover:text-ink" aria-label="Close">
+              <button
+                type="button"
+                onClick={onClose}
+                className="pressable -mr-2 -mt-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-[8px] text-ink-2 hover:bg-raised hover:text-ink"
+                aria-label="Close"
+              >
                 <span aria-hidden="true" className="text-xl leading-none">
                   ×
                 </span>

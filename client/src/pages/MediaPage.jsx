@@ -47,12 +47,12 @@ function Hero({ media, onLog, viewerLog }) {
           {media.genres.length > 0 && <p className="mt-3 text-ink-2">{media.genres.join(' · ')}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <div>
-              <p className="eyebrow">Community</p>
+              <p className="text-xs font-medium text-muted">Community</p>
               <p className="mt-1 flex items-center gap-2">
                 {c.ratingAvg != null ? (
                   <>
                     <Stars rating={Math.round(c.ratingAvg)} />
-                    <span className="font-mono text-sm">{(c.ratingAvg / 2).toFixed(1)}</span>
+                    <span className="font-mono text-sm tabular-nums">{(c.ratingAvg / 2).toFixed(1)}</span>
                     <span className="text-sm text-muted">from {plural(c.ratingCount, 'rating')}</span>
                   </>
                 ) : (
@@ -61,8 +61,8 @@ function Hero({ media, onLog, viewerLog }) {
               </p>
             </div>
             <div>
-              <p className="eyebrow">On shelves</p>
-              <p className="mt-1 text-sm">{plural(c.logCount, 'log')}</p>
+              <p className="text-xs font-medium text-muted">On shelves</p>
+              <p className="mt-1 text-sm tabular-nums">{plural(c.logCount, 'log')}</p>
             </div>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -185,11 +185,11 @@ export default function MediaPage() {
           </dl>
           {m.franchises.length > 0 && (
             <div>
-              <p className="eyebrow">Part of</p>
+              <p className="text-xs font-medium text-muted">Part of</p>
               <ul className="mt-3 space-y-2">
                 {m.franchises.map((f) => (
                   <li key={f.slug}>
-                    <Link to={`/franchises/${f.slug}`} className="card flex min-h-12 items-center justify-between px-4 text-sm hover:border-line-strong">
+                    <Link to={`/franchises/${f.slug}`} className="card pressable flex min-h-12 items-center justify-between px-4 text-sm hover:border-line-strong hover:bg-raised">
                       {f.name} <span aria-hidden="true">→</span>
                     </Link>
                   </li>

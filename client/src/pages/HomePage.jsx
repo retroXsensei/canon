@@ -13,37 +13,34 @@ export default function HomePage() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-canvas bg-[url('/assets/hero-backdrop.png')] bg-cover bg-center" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-canvas/30 via-canvas/40 to-canvas" />
         <motion.div
-          className="wrap flex min-h-[calc(100svh-65px)] flex-col justify-center py-16 sm:py-24"
-          initial={{ opacity: 0, y: 14 }}
+          className="wrap py-12 sm:py-16 lg:py-20"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.36, ease: [0.23, 1, 0.32, 1] }}
         >
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="size-11 rounded-lg border border-line-strong bg-raised bg-[url('/assets/logo-mark.png')] bg-cover bg-center" />
-              <p className="eyebrow flex flex-wrap items-center gap-x-3 text-ink-2">
-                {[
-                  ['bg-game', 'Games'],
-                  ['bg-movie', 'Films'],
-                  ['bg-tv', 'TV'],
-                ].map(([dot, label]) => (
-                  <span key={label} className="inline-flex items-center gap-1.5">
-                    <span aria-hidden="true" className={`size-1.5 rounded-full ${dot}`} />
-                    {label}
-                  </span>
-                ))}
-              </p>
-            </div>
-            <h1 id="hero-title" className="mt-6 text-[2.5rem] leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-              One shelf for every game, film and series you love.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-ink-2">
-              Log what you play and watch, rate it from half a star to 5, follow whole franchises across media, and see how your taste lines up with your friends’.
+            <p className="flex flex-wrap items-center gap-x-4 text-xs font-medium text-ink-2">
+              {[
+                ['bg-game', 'Games'],
+                ['bg-movie', 'Films'],
+                ['bg-tv', 'TV'],
+              ].map(([dot, label]) => (
+                <span key={label} className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className={`size-2 rounded-full ${dot}`} />
+                  {label}
+                </span>
+              ))}
             </p>
-            <div className="mt-10 max-w-2xl">
+            <h1 id="hero-title" className="mt-4 text-[2.25rem] leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]">
+              One shelf for every game, film and series
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
+              Log what you play and watch, rate it in half-stars, track whole franchises across media, and compare taste with friends.
+            </p>
+            <div className="mt-8 max-w-2xl">
               <SearchBar />
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link to={user ? `/profile/${user.username}` : '/register'} className="btn btn-primary">
                 {user ? 'Open your shelf' : 'Join Canon'}
               </Link>

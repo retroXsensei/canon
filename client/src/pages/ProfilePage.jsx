@@ -76,7 +76,7 @@ function Shelf({ username }) {
                 <button type="button" className="btn btn-ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
                   Previous
                 </button>
-                <span className="font-mono text-muted">
+                <span className="font-mono tabular-nums text-muted">
                   {page} / {data.pagination.totalPages}
                 </span>
                 <button type="button" className="btn btn-ghost" disabled={page >= data.pagination.totalPages} onClick={() => setPage((p) => p + 1)}>
@@ -141,10 +141,10 @@ function Favorites({ favorites }) {
               <span aria-hidden="true" className={`size-2 rounded-full ${TYPES[t].dot}`} />
               {TYPES[t].plural}
             </h3>
-            <ul className="grid grid-cols-4 gap-3">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {favorites[t].map((media) => (
                 <li key={media.mediaKey} className="min-w-0">
-                  <MediaTile media={media} />
+                  <MediaTile media={media} showType={false} />
                 </li>
               ))}
             </ul>
@@ -224,24 +224,38 @@ export default function ProfilePage() {
             onClick={() => setTab(t.id)}
             onKeyDown={(e) => {
               const i = TABS.findIndex((x) => x.id === tab);
-              const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-              if (!d) return;
-              const next = TABS[(i + d + TABS.length) % TABS.length].id;
+              let nextIndex = -1;
+              if (e.key === 'ArrowRight') nextIndex = (i + 1) % TABS.length;
+              else if (e.key === 'ArrowLeft') nextIndex = (i - 1 + TABS.length) % TABS.length;
+              else if (e.key === 'Home') nextIndex = 0;
+              else if (e.key === 'End') nextIndex = TABS.length - 1;
+              if (nextIndex < 0) return;
+              e.preventDefault();
+              const next = TABS[nextIndex].id;
               setTab(next);
               document.getElementById(`tab-${next}`)?.focus();
             }}
-            className={`relative min-h-12 px-4 text-[15px] transition-colors ${tab === t.id ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
+            className={`relative min-h-12 cursor-pointer px-4 text-[15px] transition-colors duration-150 ${tab === t.id ? 'font-medium text-ink' : 'text-ink-2 hover:text-ink'}`}
           >
             {t.label}
-            {tab === t.id && <motion.span layoutId="profile-tab" className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 450, damping: 36 }} />}
+            {tab === t.id && <motion.span layoutId="profile-tab" className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-ink" transition={{ type: 'spring', duration: 0.26, bounce: 0 }} />}
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="pt-8">
+      <motion.div
+        key={tab}
+        role="tabpanel"
+        id={`panel-${tab}`}
+        aria-labelledby={`tab-${tab}`}
+        initial={{ opacity: 0, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+        className="pt-8"
+      >
         {tab === 'stats' && (stats.error ? <ErrorState error={stats.error} onRetry={stats.reload} /> : stats.data ? <ProfileStats stats={stats.data} /> : <RowsSkeleton rows={3} label="Loading stats" />)}
         {tab === 'shelf' && <Shelf username={p.username} />}
         {tab === 'lists' && <Lists username={p.username} />}
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { TYPES, starsLabel, toStars } from '../lib/format.js';
  */
 export function Pills({ id, label, options, value, onChange }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface p-1">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -30,9 +30,9 @@ export function Pills({ id, label, options, value, onChange }) {
             }}
             tabIndex={active ? 0 : -1}
             data-value={o.value}
-            className={`relative min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${active ? 'text-canvas' : 'text-ink-2 hover:text-ink'}`}
+            className={`pressable relative min-h-11 min-w-11 cursor-pointer rounded-[6px] px-3.5 text-sm font-medium ${active ? 'text-canvas' : 'text-ink-2 hover:text-ink'}`}
           >
-            {active && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+            {active && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[6px] bg-ink" transition={{ type: 'spring', duration: 0.28, bounce: 0.04 }} />}
             <span className="relative">{o.label}</span>
           </button>
         );
@@ -51,7 +51,7 @@ export function ProgressBar({ value, max, label, color = 'bg-ink', height = 'h-2
           className={`h-full origin-left rounded-full ${color}`}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: max ? value / max : 0 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 20 }}
+          transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
         />
       </div>
     </div>
@@ -103,23 +103,25 @@ export function Field({ label, name, error, hint, children, className = '' }) {
   );
 }
 
-/** Poster card that lifts on hover and links to the media page. */
-export function MediaTile({ media, children, eager = false }) {
+/** Poster card that lifts on pointer hover, presses cleanly, and links to the media page. */
+export function MediaTile({ media, children, eager = false, showType = true }) {
   return (
-    <motion.div whileHover={{ y: -2 }} transition={{ type: 'spring', stiffness: 400, damping: 30 }} className="group min-w-0">
+    <div className="media-tile min-w-0">
       <Link to={`/media/${media.mediaKey}`} className="block rounded-[10px] focus-visible:outline-offset-4">
-        <span className="block overflow-hidden rounded-[10px] border border-line">
-          <span className="block transition-transform duration-300 group-hover:scale-[1.03]">
+        <span className="media-tile-frame block overflow-hidden rounded-[10px] border border-line">
+          <span className="media-tile-img block">
             <Poster src={media.posterUrl} title={media.title} type={media.type} eager={eager} />
           </span>
         </span>
         <span className="mt-2 block truncate text-sm font-medium">{media.title}</span>
       </Link>
-      <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
-        <TypeTag type={media.type} />
-        {media.year && <span>{media.year}</span>}
-      </span>
+      {(showType || media.year) && (
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+          {showType && <TypeTag type={media.type} />}
+          {media.year && <span className="tabular-nums">{media.year}</span>}
+        </span>
+      )}
       {children}
-    </motion.div>
+    </div>
   );
 }

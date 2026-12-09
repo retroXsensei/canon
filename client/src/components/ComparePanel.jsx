@@ -13,7 +13,7 @@ function MiniMedia({ media, children }) {
         <Poster src={media.posterUrl} title={media.title} type={media.type} decorative />
       </Link>
       <div className="min-w-0 flex-1">
-        <Link to={`/media/${media.mediaKey}`} className="link-underline block truncate text-sm font-medium">
+        <Link to={`/media/${media.mediaKey}`} className="link-underline tap-target inline-block max-w-full truncate text-sm font-medium">
           {media.title}
         </Link>
         {children}
@@ -32,8 +32,8 @@ export function ComparePanel({ username }) {
   if (!data.isConclusive) {
     return (
       <div className="card p-6">
-        <p className="eyebrow">Taste match</p>
-        <p className="mt-3 text-2xl">Not enough overlap yet</p>
+        <p className="text-xs font-medium text-muted">Taste match</p>
+        <p className="mt-2 text-2xl">Not enough overlap yet</p>
         <p className="mt-2 max-w-prose text-ink-2">
           You and {them} have rated {data.sharedRatedCount} of the same {data.sharedRatedCount === 1 ? 'title' : 'titles'}. Canon needs at least 3 before a percentage means anything. Rate a few things {them} has rated to unlock it.
         </p>
@@ -48,7 +48,7 @@ export function ComparePanel({ username }) {
   return (
     <div className="card grid gap-8 p-5 sm:p-6 lg:grid-cols-[16rem_1fr]">
       <div>
-        <p className="eyebrow">Taste match with {them}</p>
+        <p className="text-xs font-medium text-muted">Taste match with {them}</p>
         <p className="mt-2 font-mono text-6xl tabular-nums tracking-tight">{data.compatibility}%</p>
         <p className="mt-2 text-sm text-muted">Across {data.sharedRatedCount} titles you’ve both rated.</p>
         <div className="mt-6 space-y-3">

@@ -61,38 +61,47 @@ function Row({ row, mode, params }) {
   const panelId = useId();
   const { media } = row;
   return (
-    <li className="card overflow-hidden">
-      <div className="flex items-center gap-2.5 p-3 sm:gap-4 sm:px-4">
-        <span className="w-6 shrink-0 font-mono text-sm tabular-nums text-muted">{String(row.rank).padStart(2, '0')}</span>
-        <Link to={`/media/${media.mediaKey}`} className="w-10 shrink-0 overflow-hidden rounded sm:w-12" tabIndex={-1} aria-hidden="true">
-          <Poster src={media.posterUrl} title={media.title} type={media.type} decorative />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <Link to={`/media/${media.mediaKey}`} className="flex min-h-11 items-center font-medium leading-snug [overflow-wrap:anywhere]">
-            <span className="link-underline">{media.title}</span>
-          </Link>
-          <span className="mt-0.5 flex items-center gap-2 text-xs text-muted">
-            <TypeTag type={media.type} />
-            {media.year && <span>{media.year}</span>}
+    <li className="card overflow-hidden transition-colors duration-150 hover:border-line-strong">
+      <div className="flex items-center gap-3 p-3 sm:gap-4 sm:px-4">
+        <span className="w-6 shrink-0 text-right font-mono text-sm tabular-nums text-muted">{row.rank}</span>
+        <Link to={`/media/${media.mediaKey}`} className="group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-[8px] sm:gap-4">
+          <span className="w-10 shrink-0 overflow-hidden rounded-md border border-line/70 sm:w-12">
+            <Poster src={media.posterUrl} title={media.title} type={media.type} eager={row.rank <= 5} decorative />
           </span>
-        </div>
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium leading-snug [overflow-wrap:anywhere]">
+              <span className="link-underline group-hover:bg-[length:100%_1px]">{media.title}</span>
+            </span>
+            <span className="mt-1 flex items-center gap-2 text-xs text-muted">
+              <TypeTag type={media.type} />
+              {media.year && <span className="tabular-nums">{media.year}</span>}
+            </span>
+          </span>
+        </Link>
         <span className="shrink-0 font-mono text-base tabular-nums sm:text-lg">{mode === 'ranked' ? row.score.toFixed(2) : row.score.toFixed(1)}</span>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((o) => !o)}
-          className="grid size-11 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-raised hover:text-ink"
+          className="pressable grid size-11 shrink-0 cursor-pointer place-items-center rounded-[8px] text-ink-2 hover:bg-raised hover:text-ink"
         >
           <span className="sr-only">{open ? 'Hide' : 'Show'} score breakdown for {media.title}</span>
-          <motion.span aria-hidden="true" animate={{ rotate: open ? 180 : 0 }} className="text-sm">
+          <motion.span aria-hidden="true" animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }} className="text-sm">
             ▾
           </motion.span>
         </button>
       </div>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div id={panelId} key="panel" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
+          <motion.div
+            id={panelId}
+            key="panel"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1, transition: { duration: 0.24, ease: [0.23, 1, 0.32, 1] } }}
+            exit={{ height: 0, opacity: 0, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] } }}
+            className="overflow-hidden"
+          >
             <Breakdown row={row} mode={mode} params={params} />
           </motion.div>
         )}
@@ -108,20 +117,19 @@ export function Leaderboard() {
   const { data, error, loading, reload } = useApi(`/leaderboards?mode=${mode}&type=${type}&limit=20`);
 
   return (
-    <section aria-labelledby="board-title" className="wrap pt-20">
+    <section aria-labelledby="board-title" className="wrap pt-12 sm:pt-16">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-xl">
-          <p className="eyebrow">The Canon chart</p>
-          <h2 id="board-title" className="mt-2 text-3xl sm:text-4xl">
-            {mode === 'ranked' ? 'The best-rated titles across every medium' : 'What everyone is logging this month'}
+          <h2 id="board-title" className="text-3xl sm:text-4xl">
+            {mode === 'ranked' ? 'Top rated across every medium' : 'Trending on Canon this month'}
           </h2>
-          <p className="mt-3 text-ink-2">
+          <p className="mt-2.5 text-ink-2">
             {mode === 'ranked'
-              ? 'Ranked by a Bayesian weighted rating, so a title needs at least three ratings to chart. Open any row to see the maths.'
-              : 'Trending mixes rating, last-30-day activity and recency. Open any row to see the maths.'}
+              ? 'Bayesian weighted rating across games, films and TV (minimum 3 ratings). Expand any row for the formula.'
+              : 'Blends Bayesian rating with last-30-day activity and recency decay. Expand any row for the formula.'}
           </p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center md:flex-col md:items-end">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center md:flex-col md:items-end">
           <Pills id="board-mode" label="Leaderboard mode" options={MODES} value={mode} onChange={setMode} />
           <Pills id="board-type" label="Leaderboard type" options={TYPE_FILTERS} value={type} onChange={setType} />
         </div>

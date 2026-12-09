@@ -1,5 +1,4 @@
 import { Link } from 'react-router';
-import { motion } from 'motion/react';
 import { useApi } from '../lib/useApi.js';
 import { TYPES } from '../lib/format.js';
 import { Poster } from '../components/Poster.jsx';
@@ -8,13 +7,13 @@ import { ProgressBar } from '../components/ui.jsx';
 
 const dominantType = (counts) => Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
 
-function HubCard({ hub }) {
+function HubCard({ hub, eager = false }) {
   return (
-    <motion.li whileHover={{ y: -2 }} transition={{ type: 'spring', stiffness: 400, damping: 30 }} className="group">
-      <Link to={`/franchises/${hub.slug}`} className="card block overflow-hidden hover:border-line-strong">
+    <li className="media-tile">
+      <Link to={`/franchises/${hub.slug}`} className="card media-tile-frame block overflow-hidden">
         <span className="block overflow-hidden">
-          <span className="block transition-transform duration-300 group-hover:scale-[1.03]">
-            <Poster src={hub.heroImageUrl} title={hub.name} type={dominantType(hub.typeCounts)} variant="backdrop" />
+          <span className="media-tile-img block">
+            <Poster src={hub.heroImageUrl} title={hub.name} type={dominantType(hub.typeCounts)} variant="backdrop" eager={eager} />
           </span>
         </span>
         <span className="block p-5">
@@ -23,7 +22,7 @@ function HubCard({ hub }) {
             {Object.entries(hub.typeCounts)
               .filter(([, n]) => n > 0)
               .map(([type, n]) => (
-                <span key={type} className="inline-flex items-center gap-1.5">
+                <span key={type} className="inline-flex items-center gap-1.5 tabular-nums">
                   <span aria-hidden="true" className={`size-2 rounded-full ${TYPES[type].dot}`} />
                   {n} {n === 1 ? TYPES[type].label : TYPES[type].plural}
                 </span>
@@ -33,14 +32,14 @@ function HubCard({ hub }) {
             <span className="mt-4 block">
               <span className="mb-1.5 flex justify-between text-xs text-muted">
                 <span>Your progress</span>
-                <span className="font-mono text-ink">{hub.viewerProgress.percent}%</span>
+                <span className="font-mono tabular-nums text-ink">{hub.viewerProgress.percent}%</span>
               </span>
               <ProgressBar value={hub.viewerProgress.percent} max={100} label={`Your progress through ${hub.name}`} />
             </span>
           )}
         </span>
       </Link>
-    </motion.li>
+    </li>
   );
 }
 
@@ -48,9 +47,10 @@ export default function FranchisesPage() {
   const { data, error, reload } = useApi('/franchises?pageSize=50');
   return (
     <div className="wrap py-12 sm:py-16">
-      <p className="eyebrow">Franchise hubs</p>
-      <h1 className="mt-3 max-w-2xl text-4xl sm:text-5xl">Whole worlds, across every medium</h1>
-      <p className="mt-4 max-w-2xl text-lg text-ink-2">Each hub gathers a franchise’s games, films and series in order. Log them as you go and watch your completion fill.</p>
+      <h1 className="max-w-2xl text-4xl sm:text-5xl">Franchise hubs</h1>
+      <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
+        Every game, film and series in a universe, gathered in release order with one completion bar.
+      </p>
       <div className="mt-10">
         {error ? (
           <ErrorState error={error} onRetry={reload} />
@@ -58,8 +58,8 @@ export default function FranchisesPage() {
           <PageSkeleton label="Loading franchises" />
         ) : (
           <ul className="grid gap-5 sm:grid-cols-2">
-            {data.data.map((hub) => (
-              <HubCard key={hub.slug} hub={hub} />
+            {data.data.map((hub, i) => (
+              <HubCard key={hub.slug} hub={hub} eager={i < 2} />
             ))}
           </ul>
         )}

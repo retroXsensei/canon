@@ -70,7 +70,6 @@ export default function FranchisePage() {
     try {
       setLogging(await api(`/media/${mediaKey}`));
       setLogOpen(true);
-      setLogOpen(true);
     } catch (err) {
       setLogError(err.message);
     } finally {
@@ -85,9 +84,8 @@ export default function FranchisePage() {
       </Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-end">
         <div>
-          <p className="eyebrow">Franchise hub · {h.items.length} titles</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">{h.name}</h1>
-          {h.description && <p className="mt-4 max-w-2xl text-lg text-ink-2">{h.description}</p>}
+          <h1 className="text-4xl sm:text-5xl">{h.name}</h1>
+          {h.description && <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">{h.description}</p>}
         </div>
         {h.progress ? (
           <Completion hub={h} />
@@ -99,7 +97,9 @@ export default function FranchisePage() {
       </div>
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-2xl">In order</h2>
+        <h2 className="text-2xl">
+          In order <span className="ml-1 font-mono text-base tabular-nums text-muted">{items.length}</span>
+        </h2>
         <Pills id="hub-type" label="Show titles of type" options={TYPE_FILTERS} value={type} onChange={setType} />
       </div>
       {logError && (
@@ -108,10 +108,10 @@ export default function FranchisePage() {
         </p>
       )}
       <ol className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-        {items.map((item) => (
+        {items.map((item, idx) => (
           <li key={item.media.mediaKey} className="min-w-0">
-            <p className="mb-2 font-mono text-xs text-muted">{String(item.order).padStart(2, '0')}</p>
-            <MediaTile media={item.media}>
+            <p className="mb-1.5 font-mono text-xs tabular-nums text-muted">#{item.order}</p>
+            <MediaTile media={item.media} eager={idx < 5}>
               {user && (
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   {item.viewerStatus && <span className="text-xs text-ink-2">{STATUS_LABELS[item.media.type][item.viewerStatus]}</span>}

@@ -4,11 +4,11 @@ import { Link } from 'react-router';
 export function PageSkeleton({ label = 'Loading' }) {
   return (
     <div className="wrap py-12" role="status" aria-busy="true" aria-label={label}>
-      <div className="h-9 w-2/3 max-w-md animate-pulse rounded bg-raised" />
-      <div className="mt-4 h-4 w-1/2 max-w-sm animate-pulse rounded bg-raised" />
+      <div className="skeleton h-9 w-2/3 max-w-md rounded-lg" />
+      <div className="skeleton mt-4 h-4 w-1/2 max-w-sm rounded" />
       <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="aspect-[2/3] animate-pulse rounded-[10px] bg-raised" />
+          <div key={i} className="skeleton aspect-[2/3] rounded-[10px]" />
         ))}
       </div>
     </div>
@@ -19,7 +19,15 @@ export function RowsSkeleton({ rows = 5, label = 'Loading' }) {
   return (
     <div role="status" aria-busy="true" aria-label={label} className="space-y-2">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="h-16 animate-pulse rounded-[10px] bg-surface" />
+        <div key={i} className="card flex items-center gap-3 p-3 sm:gap-4 sm:px-4">
+          <div className="skeleton h-4 w-6 shrink-0 rounded" />
+          <div className="skeleton h-14 w-10 shrink-0 rounded-md sm:w-12" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="skeleton h-4 w-2/5 max-w-xs rounded" />
+            <div className="skeleton h-3 w-24 rounded" />
+          </div>
+          <div className="skeleton h-5 w-11 shrink-0 rounded" />
+        </div>
       ))}
     </div>
   );
@@ -64,7 +72,7 @@ export function LoginPrompt({ next, children }) {
 export function NotFoundPage() {
   return (
     <div className="wrap py-24">
-      <p className="eyebrow">404</p>
+      <p className="font-mono text-sm tabular-nums text-muted">404</p>
       <h1 className="mt-3 text-4xl">This shelf is empty</h1>
       <p className="mt-3 text-ink-2">The page you asked for doesn’t exist, or it’s a private list.</p>
       <Link to="/" className="btn btn-primary mt-8">
