@@ -1,0 +1,153 @@
+import { useId, useState } from 'react';
+import { Link } from 'react-router';
+import { AnimatePresence, motion } from 'motion/react';
+import { useApi } from '../lib/useApi.js';
+import { TYPES, TYPE_FILTERS } from '../lib/format.js';
+import { Pills, ProgressBar, TypeTag } from './ui.jsx';
+import { Poster } from './Poster.jsx';
+import { ErrorState, RowsSkeleton } from './States.jsx';
+
+const MODES = [
+  { value: 'ranked', label: 'Ranked' },
+  { value: 'trending', label: 'Trending' },
+];
+
+/** Why a title scores what it scores (SPEC §8.1), from the components the API returns. */
+function Breakdown({ row, mode, params }) {
+  const { bayesian, engagement, recency } = row.components;
+  const prior = params.priors[row.media.type];
+  const w = params.weights;
+  const parts = [
+    { label: 'Weighted rating', value: bayesian, max: 10, text: `${bayesian.toFixed(2)} / 10`, points: 100 * w.bayesian * (bayesian / 10) },
+    { label: 'Engagement, last 30 days', value: engagement, max: 1, text: `${Math.round(engagement * 100)}%`, points: 100 * w.engagement * engagement },
+    { label: `Recency (half-life ${params.halfLifeDays} days)`, value: recency, max: 1, text: `${Math.round(recency * 100)}%`, points: 100 * w.recency * recency },
+  ];
+  return (
+    <div className="grid gap-5 border-t border-line px-4 py-5 sm:grid-cols-[1fr_1.2fr] sm:px-5">
+      <div className="space-y-3">
+        {parts.map((p) => (
+          <div key={p.label}>
+            <div className="mb-1 flex justify-between gap-3 text-xs">
+              <span className="text-ink-2">{p.label}</span>
+              <span className="font-mono text-ink">
+                {p.text}
+                {mode === 'trending' && <span className="text-muted"> · {p.points.toFixed(1)} pts</span>}
+              </span>
+            </div>
+            <ProgressBar value={Math.round(p.value * 1000)} max={p.max * 1000} label={p.label} color={TYPES[row.media.type].dot} height="h-1.5" />
+          </div>
+        ))}
+      </div>
+      <p className="text-sm leading-relaxed text-ink-2">
+        {mode === 'ranked' ? (
+          <>
+            Score = weighted rating. It blends this title’s average rating with the {TYPES[row.media.type].plural.toLowerCase()} average of{' '}
+            <span className="font-mono text-ink">{prior.toFixed(2)}</span>, weighting the title’s own average more as ratings pass{' '}
+            <span className="font-mono text-ink">m = {params.m}</span>. Three ratings never outrank three hundred.
+          </>
+        ) : (
+          <>
+            Score = 100 × ({w.bayesian} × rating / 10 + {w.engagement} × engagement + {w.recency} × recency). Engagement counts logs, reviews (×2) and likes in the last{' '}
+            {params.windowDays} days; recency halves every {params.halfLifeDays} days.
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+function Row({ row, mode, params }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const { media } = row;
+  return (
+    <li className="card overflow-hidden">
+      <div className="flex items-center gap-2.5 p-3 sm:gap-4 sm:px-4">
+        <span className="w-6 shrink-0 font-mono text-sm tabular-nums text-muted">{String(row.rank).padStart(2, '0')}</span>
+        <Link to={`/media/${media.mediaKey}`} className="w-10 shrink-0 overflow-hidden rounded sm:w-12" tabIndex={-1} aria-hidden="true">
+          <Poster src={media.posterUrl} title={media.title} type={media.type} decorative />
+        </Link>
+        <div className="min-w-0 flex-1">
+          <Link to={`/media/${media.mediaKey}`} className="flex min-h-11 items-center font-medium leading-snug [overflow-wrap:anywhere]">
+            <span className="link-underline">{media.title}</span>
+          </Link>
+          <span className="mt-0.5 flex items-center gap-2 text-xs text-muted">
+            <TypeTag type={media.type} />
+            {media.year && <span>{media.year}</span>}
+          </span>
+        </div>
+        <span className="shrink-0 font-mono text-base tabular-nums sm:text-lg">{mode === 'ranked' ? row.score.toFixed(2) : row.score.toFixed(1)}</span>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((o) => !o)}
+          className="grid size-11 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-raised hover:text-ink"
+        >
+          <span className="sr-only">{open ? 'Hide' : 'Show'} score breakdown for {media.title}</span>
+          <motion.span aria-hidden="true" animate={{ rotate: open ? 180 : 0 }} className="text-sm">
+            ▾
+          </motion.span>
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div id={panelId} key="panel" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
+            <Breakdown row={row} mode={mode} params={params} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+/** SPEC F11: Ranked / Trending with a type filter; every row explains its score. */
+export function Leaderboard() {
+  const [mode, setMode] = useState('ranked');
+  const [type, setType] = useState('ALL');
+  const { data, error, loading, reload } = useApi(`/leaderboards?mode=${mode}&type=${type}&limit=20`);
+
+  return (
+    <section aria-labelledby="board-title" className="wrap pt-20">
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-xl">
+          <p className="eyebrow">The Canon chart</p>
+          <h2 id="board-title" className="mt-2 text-3xl sm:text-4xl">
+            {mode === 'ranked' ? 'The best-rated titles across every medium' : 'What everyone is logging this month'}
+          </h2>
+          <p className="mt-3 text-ink-2">
+            {mode === 'ranked'
+              ? 'Ranked by a Bayesian weighted rating, so a title needs at least three ratings to chart. Open any row to see the maths.'
+              : 'Trending mixes rating, last-30-day activity and recency. Open any row to see the maths.'}
+          </p>
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center md:flex-col md:items-end">
+          <Pills id="board-mode" label="Leaderboard mode" options={MODES} value={mode} onChange={setMode} />
+          <Pills id="board-type" label="Leaderboard type" options={TYPE_FILTERS} value={type} onChange={setType} />
+        </div>
+      </div>
+
+      <div className="mt-8">
+        {error ? (
+          <ErrorState error={error} onRetry={reload} />
+        ) : !data || loading ? (
+          <RowsSkeleton rows={8} label="Loading leaderboard" />
+        ) : data.data.length === 0 ? (
+          <p className="card p-6 text-ink-2">No titles qualify yet. Rate a few more to fill this chart.</p>
+        ) : (
+          <ol className="space-y-2">
+            {data.data.map((row) => (
+              <Row key={`${mode}-${row.media.mediaKey}`} row={row} mode={mode} params={data.params} />
+            ))}
+          </ol>
+        )}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-ink-2">Want the whole story? Franchise hubs put every game, film and series in order.</p>
+          <Link to="/franchises" className="btn btn-ghost">
+            Browse franchise hubs
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

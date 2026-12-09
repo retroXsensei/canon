@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/* Self-hosted (offline demo, no third-party requests). Pairing dealt by taste-skill: Host Grotesk + JetBrains Mono. */
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('/fonts/host-grotesk-var.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/*
+ * Canon tokens: dark editorial. Deep charcoal ground, near-white ink, one accent per media type.
+ * The three type accents passed the dataviz validator in dark mode against --color-surface
+ * (lightness band, chroma, deutan ΔE 10.3, normal ΔE 25.3, ≥3:1 contrast). They mark things; text stays in ink.
+ */
+@theme {
+  --font-sans: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-canvas: #0e1014;
+  --color-surface: #161a21;
+  --color-raised: #1d222b;
+  --color-line: #2a303b;
+  --color-line-strong: #3b4351;
+  --color-ink: #eef0f3;
+  --color-ink-2: #b9bfc8;
+  --color-muted: #8d94a0;
+  --color-star: #e9b949;
+  --color-danger: #f0787a;
+  --color-ok: #7fc37a;
+
+  --color-game: #83ab30;
+  --color-movie: #c84b2a;
+  --color-tv: #2a93c4;
+
+  --radius-card: 10px;
+  --radius-control: 8px;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Inputs at 16px stop iOS zooming (CONSTRAINTS R2). */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #3b4351;
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+  .btn-primary:hover {
+    background: #ffffff;
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink-2);
+    background: var(--color-raised);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+  .input {
+    min-height: 44px;
+    width: 100%;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-canvas);
+    padding: 0.5rem 0.75rem;
+    color: var(--color-ink);
+  }
+  .input::placeholder {
+    color: var(--color-muted);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 200ms;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  /* CONSTRAINTS R2.3: a 44 px tap area for links inside a sentence, without moving the text or underline. */
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

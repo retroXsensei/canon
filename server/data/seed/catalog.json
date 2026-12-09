@@ -1,0 +1,400 @@
+{
+  "hubs": [
+    {
+      "slug": "the-last-of-us",
+      "name": "The Last of Us",
+      "description": "Joel and Ellie across a post-pandemic America — the games and the HBO adaptation."
+    },
+    {
+      "slug": "the-witcher",
+      "name": "The Witcher",
+      "description": "Geralt of Rivia and the Continent, from CD Projekt RED’s trilogy to Netflix’s series and anime."
+    },
+    {
+      "slug": "resident-evil",
+      "name": "Resident Evil",
+      "description": "Umbrella, Raccoon City and three decades of survival horror across games, films and series."
+    },
+    {
+      "slug": "cyberpunk",
+      "name": "Cyberpunk",
+      "description": "Night City, from Cyberpunk 2077 to Studio Trigger’s Edgerunners."
+    }
+  ],
+  "items": [
+    {
+      "type": "GAME",
+      "title": "The Last of Us",
+      "year": 2013,
+      "wikiTitle": "The Last of Us (video game)",
+      "hub": "the-last-of-us",
+      "order": 1
+    },
+    {
+      "type": "GAME",
+      "title": "The Last of Us Part II",
+      "year": 2020,
+      "wikiTitle": "The Last of Us Part II",
+      "hub": "the-last-of-us",
+      "order": 2
+    },
+    {
+      "type": "GAME",
+      "title": "The Last of Us Part I",
+      "year": 2022,
+      "wikiTitle": "The Last of Us Part I",
+      "hub": "the-last-of-us",
+      "order": 3
+    },
+    {
+      "type": "TV",
+      "title": "The Last of Us",
+      "year": 2023,
+      "wikiTitle": "The Last of Us (TV series)",
+      "hub": "the-last-of-us",
+      "order": 4
+    },
+    {
+      "type": "GAME",
+      "title": "The Witcher",
+      "year": 2007,
+      "wikiTitle": "The Witcher (video game)",
+      "hub": "the-witcher",
+      "order": 1
+    },
+    {
+      "type": "GAME",
+      "title": "The Witcher 2: Assassins of Kings",
+      "year": 2011,
+      "wikiTitle": "The Witcher 2: Assassins of Kings",
+      "hub": "the-witcher",
+      "order": 2
+    },
+    {
+      "type": "GAME",
+      "title": "The Witcher 3: Wild Hunt",
+      "year": 2015,
+      "wikiTitle": "The Witcher 3: Wild Hunt",
+      "hub": "the-witcher",
+      "order": 3
+    },
+    {
+      "type": "TV",
+      "title": "The Witcher",
+      "year": 2019,
+      "wikiTitle": "The Witcher (TV series)",
+      "hub": "the-witcher",
+      "order": 4
+    },
+    {
+      "type": "MOVIE",
+      "title": "The Witcher: Nightmare of the Wolf",
+      "year": 2021,
+      "wikiTitle": "The Witcher: Nightmare of the Wolf",
+      "hub": "the-witcher",
+      "order": 5
+    },
+    {
+      "type": "TV",
+      "title": "The Witcher: Blood Origin",
+      "year": 2022,
+      "wikiTitle": "The Witcher: Blood Origin",
+      "hub": "the-witcher",
+      "order": 6
+    },
+    {
+      "type": "MOVIE",
+      "title": "Resident Evil",
+      "year": 2002,
+      "wikiTitle": "Resident Evil (2002 film)",
+      "hub": "resident-evil",
+      "order": 1
+    },
+    {
+      "type": "GAME",
+      "title": "Resident Evil 2",
+      "year": 2019,
+      "wikiTitle": "Resident Evil 2 (2019 video game)",
+      "hub": "resident-evil",
+      "order": 2
+    },
+    {
+      "type": "GAME",
+      "title": "Resident Evil Village",
+      "year": 2021,
+      "wikiTitle": "Resident Evil Village",
+      "hub": "resident-evil",
+      "order": 3
+    },
+    {
+      "type": "MOVIE",
+      "title": "Resident Evil: Welcome to Raccoon City",
+      "year": 2021,
+      "wikiTitle": "Resident Evil: Welcome to Raccoon City",
+      "hub": "resident-evil",
+      "order": 4
+    },
+    {
+      "type": "TV",
+      "title": "Resident Evil: Infinite Darkness",
+      "year": 2021,
+      "wikiTitle": "Resident Evil: Infinite Darkness",
+      "hub": "resident-evil",
+      "order": 5
+    },
+    {
+      "type": "TV",
+      "title": "Resident Evil",
+      "year": 2022,
+      "wikiTitle": "Resident Evil (TV series)",
+      "hub": "resident-evil",
+      "order": 6
+    },
+    {
+      "type": "GAME",
+      "title": "Resident Evil 4",
+      "year": 2023,
+      "wikiTitle": "Resident Evil 4 (2023 video game)",
+      "hub": "resident-evil",
+      "order": 7
+    },
+    {
+      "type": "GAME",
+      "title": "Cyberpunk 2077",
+      "year": 2020,
+      "wikiTitle": "Cyberpunk 2077",
+      "hub": "cyberpunk",
+      "order": 1
+    },
+    {
+      "type": "TV",
+      "title": "Cyberpunk: Edgerunners",
+      "year": 2022,
+      "wikiTitle": "Cyberpunk: Edgerunners",
+      "hub": "cyberpunk",
+      "order": 2
+    },
+    {
+      "type": "GAME",
+      "title": "Elden Ring",
+      "year": 2022,
+      "wikiTitle": "Elden Ring"
+    },
+    {
+      "type": "GAME",
+      "title": "God of War",
+      "year": 2018,
+      "wikiTitle": "God of War (2018 video game)"
+    },
+    {
+      "type": "GAME",
+      "title": "Hades",
+      "year": 2020,
+      "wikiTitle": "Hades (video game)"
+    },
+    {
+      "type": "GAME",
+      "title": "Red Dead Redemption 2",
+      "year": 2018,
+      "wikiTitle": "Red Dead Redemption 2"
+    },
+    {
+      "type": "GAME",
+      "title": "Baldur's Gate 3",
+      "year": 2023,
+      "wikiTitle": "Baldur's Gate 3"
+    },
+    {
+      "type": "GAME",
+      "title": "Hollow Knight",
+      "year": 2017,
+      "wikiTitle": "Hollow Knight"
+    },
+    {
+      "type": "GAME",
+      "title": "Celeste",
+      "year": 2018,
+      "wikiTitle": "Celeste (video game)"
+    },
+    {
+      "type": "GAME",
+      "title": "Disco Elysium",
+      "year": 2019,
+      "wikiTitle": "Disco Elysium"
+    },
+    {
+      "type": "GAME",
+      "title": "Portal 2",
+      "year": 2011,
+      "wikiTitle": "Portal 2"
+    },
+    {
+      "type": "GAME",
+      "title": "Mass Effect 2",
+      "year": 2010,
+      "wikiTitle": "Mass Effect 2"
+    },
+    {
+      "type": "MOVIE",
+      "title": "The Matrix",
+      "year": 1999,
+      "wikiTitle": "The Matrix"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Inception",
+      "year": 2010,
+      "wikiTitle": "Inception"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Parasite",
+      "year": 2019,
+      "wikiTitle": "Parasite (2019 film)"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Spirited Away",
+      "year": 2001,
+      "wikiTitle": "Spirited Away"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Dune",
+      "year": 2021,
+      "wikiTitle": "Dune (2021 film)"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "wikiTitle": "Dune: Part Two"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Everything Everywhere All at Once",
+      "year": 2022,
+      "wikiTitle": "Everything Everywhere All at Once"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "wikiTitle": "Mad Max: Fury Road"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Arrival",
+      "year": 2016,
+      "wikiTitle": "Arrival (film)"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "wikiTitle": "Blade Runner 2049"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Interstellar",
+      "year": 2014,
+      "wikiTitle": "Interstellar (film)"
+    },
+    {
+      "type": "MOVIE",
+      "title": "The Godfather",
+      "year": 1972,
+      "wikiTitle": "The Godfather"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Oppenheimer",
+      "year": 2023,
+      "wikiTitle": "Oppenheimer (film)"
+    },
+    {
+      "type": "MOVIE",
+      "title": "Spider-Man: Into the Spider-Verse",
+      "year": 2018,
+      "wikiTitle": "Spider-Man: Into the Spider-Verse"
+    },
+    {
+      "type": "TV",
+      "title": "Breaking Bad",
+      "year": 2008,
+      "wikiTitle": "Breaking Bad"
+    },
+    {
+      "type": "TV",
+      "title": "Game of Thrones",
+      "year": 2011,
+      "wikiTitle": "Game of Thrones"
+    },
+    {
+      "type": "TV",
+      "title": "Arcane",
+      "year": 2021,
+      "wikiTitle": "Arcane (TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "Severance",
+      "year": 2022,
+      "wikiTitle": "Severance (TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "The Bear",
+      "year": 2022,
+      "wikiTitle": "The Bear (TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "Chernobyl",
+      "year": 2019,
+      "wikiTitle": "Chernobyl (miniseries)"
+    },
+    {
+      "type": "TV",
+      "title": "Fleabag",
+      "year": 2016,
+      "wikiTitle": "Fleabag"
+    },
+    {
+      "type": "TV",
+      "title": "Succession",
+      "year": 2018,
+      "wikiTitle": "Succession (TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "Better Call Saul",
+      "year": 2015,
+      "wikiTitle": "Better Call Saul"
+    },
+    {
+      "type": "TV",
+      "title": "Shōgun",
+      "year": 2024,
+      "wikiTitle": "Shōgun (2024 TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "The Office",
+      "year": 2005,
+      "wikiTitle": "The Office (American TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "Fallout",
+      "year": 2024,
+      "wikiTitle": "Fallout (American TV series)"
+    },
+    {
+      "type": "TV",
+      "title": "Andor",
+      "year": 2022,
+      "wikiTitle": "Andor (TV series)"
+    }
+  ]
+}

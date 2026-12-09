@@ -1,0 +1,947 @@
+{
+ "start": "2026-12-09T09:57:02.721Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-09T10:14:06.882Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "a build is active in D:\\Workspace\\web-project, but client/index.html is a framework's source shell (its sections exist only once it is served or built), so noth",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T10:15:44.232Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 46,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T10:15:53.576Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 46,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T10:15:53.684Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 46,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T10:16:53.227Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 46,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T10:17:18.735Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 41,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T10:19:00.249Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 18,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "D:\\Workspace\\web-project",
+  "kind": "software",
+  "start": "2026-12-09T09:57:02.721Z",
+  "by": "start.mjs",
+  "url": "http://localhost:5173/?build=2",
+  "category": "game, film and TV tracker",
+  "primary": "Join Canon"
+ },
+ "setupTold": true,
+ "session": "41a1644e-18d8-46a8-8258-aaa5c3d71516",
+ "at": "2026-12-09T10:19:00.250Z",
+ "manual": true,
+ "roundKey": "35d590509f99df9c:26003980",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "35d590509f99df9c",
+ "page": "http://localhost:5173/?build=2",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "main#main > section.wrap.pt-20 \"The best-rated titles across every mediu\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main > section.wrap.pt-20 \"The best-rated titles across every mediu\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "main#main > section.wrap.pt-20 > div.mt-8 > ol.space-y-2 \"01 The Last Of Us Game 2013 8.93 Show sc\"",
+    "msg": "20 of 20 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "main#main > section.wrap.pt-20 > div.mt-8 > ol.space-y-2 \"01 The Last Of Us Game 2013 8.93 Show sc\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)",
+    "msg": "the <div> ends at 900px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+    "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\"",
+    "msg": "the section is 86px tall (0.1 screens), 814px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+    "msg": "the section is 2507px tall (2.8 screens), 707px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+     "main#main > section.relative.isolate \"GamesFilmsTVOne shelf for every game, fi\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main#main > section.wrap.pt-20 > div.mt-8 > div.mt-10.flex \"Want the whole story? Franchise hubs put\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main#main > section.wrap.pt-20 > div.mt-8 > div.mt-10.flex \"Want the whole story? Franchise hubs put\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\"",
+    "msg": "the screen at scroll 2690px (the top of section 3) shows 86px of section 3 beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+    "msg": "the screen at scroll 65px (the top of section 1) shows 64px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+    "msg": "the content of section 2 runs 144px from the left and 144px from the right (read from its outermost blocks: no .wrap): the page's container starts at 112px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root > div.flex.min-h-dvh > header.sticky.top-0 \"CanonFranchisesLog inJoin Canon\"",
+    "msg": "the nav's first box starts at 144px and its last ends at 1296px, not on its .wrap at 112-1328px (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-dvh > header.sticky.top-0 \"CanonFranchisesLog inJoin Canon\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Skip to contentCanonFranchisesLog inJoin\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Skip to contentCanonFranchisesLog inJoin\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)",
+    "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; z-index -10, not 0 (and 5 more like it: main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(2), \"GamesFilmsTVOne shelf fo\", \"GamesFilmsTVOne shelf fo\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.flex > div.max-w-3xl > div.flex.items-center > p.eyebrow.flex \"GamesFilmsTV\"",
+    "msg": "1 text block starts on a left line at x 200, 88px from the container's left: text starts on the container's left, or on one split line (x 629, 732, 835) (and 3 more like it: x 144, \"One shelf for every game\", x 129) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap.flex > div.max-w-3xl > div.flex.items-center > p.eyebrow.flex \"GamesFilmsTV\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.mt-10.max-w-2xl > div.w-full > form.relative > input.input.min-h-14",
+    "msg": "a box over half the container wide runs 144-816px, not on the container's lines at 112-1328px (and 2 more like it: main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1), main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(2)) (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.mt-10.max-w-2xl > div.w-full > form.relative > input.input.min-h-14"
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div#root > div.flex.min-h-dvh > footer.mt-24.border-t > div.wrap.flex \"This product uses the TMDB API but is no\"",
+    "msg": "a row of 2 items: its first item starts at 144px, the container's left line at 112px; its last item ends at 1296px, the container's right line at 1328px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-dvh > footer.mt-24.border-t > div.wrap.flex \"This product uses the TMDB API but is no\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)",
+    "msg": "the <div> ends at 1440px, past the container's right line at 1328px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.relative.isolate p.eyebrow.flex \"GamesFilmsTV\"",
+    "msg": "starts at x 200; the lines are 144 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.relative.isolate p.eyebrow.flex \"GamesFilmsTV\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.mt-24.border-t p \"Game data from RAWG · Critic exc\"",
+    "msg": "starts at x 935.2; the lines are 144 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.mt-24.border-t p \"Game data from RAWG · Critic exc\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \"",
+    "msg": "836px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.wrap.pt-20 section.wrap.pt-20 \"The Canon chartThe best-rated ti\"",
+    "msg": "2507px, 2.79 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.wrap.pt-20 section.wrap.pt-20 \"The Canon chartThe best-rated ti\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \"",
+    "msg": "starts at y 65, not under the nav",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-title \"One shelf for every game, film and serie\"",
+    "msg": "the h1 has 10 words (2 to 8 read at a glance)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#board-title \"The best-rated titles across every mediu\"",
+    "msg": "\"The best-rated titles across every medium\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "section.wrap.pt-20 > div.mt-8 > div.mt-10.flex > a.btn.btn-ghost \"Browse franchise hubs\"",
+    "msg": "\"Browse franchise hubs\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "div.wrap.flex > div.max-w-3xl > div.mt-8.flex > a.btn.btn-ghost \"Explore franchises\"",
+    "msg": "2 labels for one target /franchises: \"Explore franchises\", \"Browse franchise hubs\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Join Canon\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section.wrap.pt-20 > div.mt-8 > div.mt-10.flex > a.btn.btn-ghost \"Browse franchise hubs\"",
+    "msg": "stands 383px across from the nearest text of its block (\"Want the whole story? Franchis\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "main#main > section.wrap.pt-20 \"The best-rated titles across every mediu\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"The best-rated titles ac\" 118); 101 words a screen across the page (384 words in 3.8 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.sticky.top-0 > div.wrap.flex > nav.flex.items-center > a.btn.btn-primary:nth-of-type(3) \"join canon\"",
+    "msg": "\"join canon\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "div.max-w-3xl > div.mt-10.max-w-2xl:nth-of-type(2) > div.w-full > form.relative",
+    "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x3",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x3: \"2013 / 2022 / 2018 / ...\", \"2019 / 10 / 2018 / 11...\", \"13 / 2007 /...",
+    "exact": false
+   },
+   {
+    "check": "copy-numbered",
+    "msg": "9 step numbers",
+    "fix": "number only steps that happen in order (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 64,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "main#main > section.wrap.pt-20 \"The best-rated titles across every mediu\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main > section.wrap.pt-20 \"The best-rated titles across every mediu\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)",
+   "msg": "the <div> ends at 900px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+   "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\"",
+   "msg": "the section is 86px tall (0.1 screens), 814px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main#main > section.wrap.pt-20 > div.mt-8 > div.mt-10.flex \"Want the whole story? Franchise hubs put\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main#main > section.wrap.pt-20 > div.mt-8 > div.mt-10.flex \"Want the whole story? Franchise hubs put\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\"",
+   "msg": "the screen at scroll 2690px (the top of section 3) shows 86px of section 3 beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-dvh > footer.mt-24.border-t \"This product uses the TMDB API but is no\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+   "msg": "the screen at scroll 65px (the top of section 1) shows 64px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+   "msg": "the content of section 2 runs 144px from the left and 144px from the right (read from its outermost blocks: no .wrap): the page's container starts at 112px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root > div.flex.min-h-dvh > header.sticky.top-0 \"CanonFranchisesLog inJoin Canon\"",
+   "msg": "the nav's first box starts at 144px and its last ends at 1296px, not on its .wrap at 112-1328px (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-dvh > header.sticky.top-0 \"CanonFranchisesLog inJoin Canon\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"Skip to contentCanonFranchisesLog inJoin\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Skip to contentCanonFranchisesLog inJoin\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)",
+   "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; z-index -10, not 0 (and 5 more like it: main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(2), \"GamesFilmsTVOne shelf fo\", \"GamesFilmsTVOne shelf fo\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap.flex > div.max-w-3xl > div.flex.items-center > p.eyebrow.flex \"GamesFilmsTV\"",
+   "msg": "1 text block starts on a left line at x 200, 88px from the container's left: text starts on the container's left, or on one split line (x 629, 732, 835) (and 3 more like it: x 144, \"One shelf for every game\", x 129) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap.flex > div.max-w-3xl > div.flex.items-center > p.eyebrow.flex \"GamesFilmsTV\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.mt-10.max-w-2xl > div.w-full > form.relative > input.input.min-h-14",
+   "msg": "a box over half the container wide runs 144-816px, not on the container's lines at 112-1328px (and 2 more like it: main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1), main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(2)) (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.mt-10.max-w-2xl > div.w-full > form.relative > input.input.min-h-14"
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div#root > div.flex.min-h-dvh > footer.mt-24.border-t > div.wrap.flex \"This product uses the TMDB API but is no\"",
+   "msg": "a row of 2 items: its first item starts at 144px, the container's left line at 112px; its last item ends at 1296px, the container's right line at 1328px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-dvh > footer.mt-24.border-t > div.wrap.flex \"This product uses the TMDB API but is no\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)",
+   "msg": "the <div> ends at 1440px, past the container's right line at 1328px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "main#main > section.relative.isolate > div.absolute.inset-0:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.relative.isolate p.eyebrow.flex \"GamesFilmsTV\"",
+   "msg": "starts at x 200; the lines are 144 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.relative.isolate p.eyebrow.flex \"GamesFilmsTV\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \"",
+   "msg": "836px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.wrap.pt-20 section.wrap.pt-20 \"The Canon chartThe best-rated ti\"",
+   "msg": "2507px, 2.79 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.wrap.pt-20 section.wrap.pt-20 \"The Canon chartThe best-rated ti\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \"",
+   "msg": "starts at y 65, not under the nav",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.relative.isolate section.relative.isolate \"GamesFilmsTVOne shelf for every \""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "card-layout",
+   "where": "main#main > section.wrap.pt-20 > div.mt-8 > ol.space-y-2 \"01 The Last Of Us Game 2013 8.93 Show sc\"",
+   "msg": "20 of 20 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "main#main > section.wrap.pt-20 > div.mt-8 > ol.space-y-2 \"01 The Last Of Us Game 2013 8.93 Show sc\""
+   ],
+   "reason": "A ranked leaderboard is a uniform list by design: every row must read the same way so ranks and scores compare at a glance."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "Canon is a web app, not a landing page; the brief asks for purposeful motion only (modal springs, hover lift, progress fills, tab indicators), not a scroll moment."
+  },
+  {
+   "check": "section-height",
+   "where": "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+   "msg": "the section is 2507px tall (2.8 screens), 707px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#main > section.wrap.pt-20 \"The Canon chartThe best-rated titles acr\"",
+    "main#main > section.relative.isolate \"GamesFilmsTVOne shelf for every game, fi\""
+   ],
+   "reason": "The leaderboard is a 20-row data list whose height follows its data; forcing it to one or two screens would cut ranked results."
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.mt-24.border-t p \"Game data from RAWG · Critic exc\"",
+   "msg": "starts at x 935.2; the lines are 144 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.mt-24.border-t p \"Game data from RAWG · Critic exc\""
+   ],
+   "reason": "Second column of the two-column attribution footer row (justify-between); it is meant to end on the right line, not start on the left."
+  }
+ ],
+ "warnCount": 12,
+ "openTold": true
+}

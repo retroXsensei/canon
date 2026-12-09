@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "the-last-of-us",
+    "name": "The Last of Us",
+    "description": "Joel and Ellie across a post-pandemic America — the games and the HBO adaptation.",
+    "items": [
+      {
+        "mediaKey": "game-3990",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-51325",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-799265",
+        "order": 3
+      },
+      {
+        "mediaKey": "tv-100088",
+        "order": 4
+      }
+    ]
+  },
+  {
+    "slug": "the-witcher",
+    "name": "The Witcher",
+    "description": "Geralt of Rivia and the Continent, from CD Projekt RED’s trilogy to Netflix’s series and anime.",
+    "items": [
+      {
+        "mediaKey": "game-35358",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-28454",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-3328",
+        "order": 3
+      },
+      {
+        "mediaKey": "tv-71912",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-666243",
+        "order": 5
+      },
+      {
+        "mediaKey": "tv-106541",
+        "order": 6
+      }
+    ]
+  },
+  {
+    "slug": "resident-evil",
+    "name": "Resident Evil",
+    "description": "Umbrella, Raccoon City and three decades of survival horror across games, films and series.",
+    "items": [
+      {
+        "mediaKey": "movie-1576",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-58813",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-452649",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-460458",
+        "order": 4
+      },
+      {
+        "mediaKey": "tv-110642",
+        "order": 5
+      },
+      {
+        "mediaKey": "tv-108296",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-795632",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "slug": "cyberpunk",
+    "name": "Cyberpunk",
+    "description": "Night City, from Cyberpunk 2077 to Studio Trigger’s Edgerunners.",
+    "items": [
+      {
+        "mediaKey": "game-41494",
+        "order": 1
+      },
+      {
+        "mediaKey": "tv-105248",
+        "order": 2
+      }
+    ]
+  }
+]

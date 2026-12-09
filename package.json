@@ -1,0 +1,25 @@
+{
+  "name": "canon",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "demo": "concurrently -k -n api,web -c cyan,green \"npm start -w server\" \"npm run dev -w client\"",
+    "start": "npm start -w server",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client",
+    "seed": "npm run seed -w server",
+    "seed:snapshot": "npm run seed:snapshot -w server",
+    "scrape": "npm run scrape -w server --",
+    "lint": "npm run lint -w server && npm run lint -w client",
+    "test": "npm test -w server",
+    "check": "npm run lint -w client && npm run check -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

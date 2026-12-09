@@ -1,0 +1,7 @@
+[
+  { "check": "edge-left", "target": "section.relative.isolate p.eyebrow.flex \"GamesFilmsTV\"", "reason": "The eyebrow sits in one row beside the 44px brand mark, which itself starts on the .wrap line; the row is aligned, the text is its second item." },
+  { "check": "edge-left", "target": "footer.mt-24.border-t p \"Game data from RAWG", "reason": "Second column of the two-column attribution footer row (justify-between); it is meant to end on the right line, not start on the left." },
+  { "check": "card-layout", "target": "main#main > section.wrap.pt-20 > div.mt-8 > ol.space-y-2", "reason": "A ranked leaderboard is a uniform list by design: every row must read the same way so ranks and scores compare at a glance." },
+  { "check": "moment-none", "target": "(the page)", "reason": "Canon is a web app, not a landing page; the brief asks for purposeful motion only (modal springs, hover lift, progress fills, tab indicators), not a scroll moment." },
+  { "check": "section-height", "target": "main#main > section.wrap.pt-20 \"The Canon chart", "reason": "The leaderboard is a 20-row data list whose height follows its data; forcing it to one or two screens would cut ranked results." }
+]

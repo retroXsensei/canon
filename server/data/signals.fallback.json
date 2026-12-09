@@ -1,0 +1,702 @@
+[
+  {
+    "mediaKey": "game-3990",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_(video_game)",
+    "headline": "The Last of Us — Reception",
+    "snippet": "The Last of Us received \"universal acclaim\", according to review aggregator Metacritic. It is the fifth-highest-rated PlayStation 3 game on Metacritic. Reviewers praised the character development, story and subtext, visual and sound design, and depiction of female and LGBT characters. Colin…",
+    "score": {
+      "value": 95,
+      "best": 100,
+      "label": "Metacritic 95/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-51325",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II",
+    "headline": "The Last of Us Part II — Reception",
+    "snippet": "The Last of Us Part II received \"universal acclaim\" from critics, according to the review aggregator website Metacritic. OpenCritic's consensus called it \"another masterpiece from Naughty Dog\" and \"a brutal, poignant, beautiful, and thrilling experience\", with 94% of critics recommending the game…",
+    "score": {
+      "value": 93,
+      "best": 100,
+      "label": "Metacritic 93/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-799265",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_I",
+    "headline": "The Last of Us Part I — Reception",
+    "snippet": "The Last of Us Part I received \"generally favorable\" reviews from critics for the PlayStation 5 version, according to review aggregator website Metacritic. It was praised for its graphical enhancements, updated facial animations, improved enemy and character AI, and its added accessibility, audio…",
+    "score": {
+      "value": 89,
+      "best": 100,
+      "label": "Metacritic 89/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-100088",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_(TV_series)",
+    "headline": "The Last of Us — Reception",
+    "snippet": "The Last of Us has an average approval rating of 94% on review aggregator Rotten Tomatoes and a weighted average score of 83/100 on Metacritic, indicating \"universal acclaim\". The first season has a 96% approval on Rotten Tomatoes based on 488 reviews, with an average rating of 8.7/10, and a…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-35358",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_(video_game)",
+    "headline": "The Witcher — Reception",
+    "snippet": "The game received mostly positive reviews. The game's cumulative score stands at 81 out of 100 on Metacritic. Michael Lafferty from GameZone gave the game 8.8 out of 10, describing it as a deep, immersive game that will \"ask you to think and make choices, not just hack and slash your way to…",
+    "score": {
+      "value": 81,
+      "best": 100,
+      "label": "Metacritic 81/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-28454",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_2%3A_Assassins_of_Kings",
+    "headline": "The Witcher 2: Assassins of Kings — Reception",
+    "snippet": "The Witcher 2: Assassins of Kings received \"generally favorable\" reviews. It has won over 50 awards for best graphics, best adaptation or use of a license, best story, best PC game, best RPG, and Game of the Year. During the 15th Annual Interactive Achievement Awards, the Academy of Interactive…",
+    "score": {
+      "value": 88,
+      "best": 100,
+      "label": "Metacritic 88/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-3328",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_3%3A_Wild_Hunt",
+    "headline": "The Witcher 3: Wild Hunt — Reception",
+    "snippet": "The Witcher 3: Wild Hunt received \"universal acclaim\" for the PC, PlayStation 4, PlayStation 5, Xbox One, and Xbox Series X/S versions, and \"generally favorable reviews\" for the Switch version, according to review aggregator Metacritic. Critics agreed that it was an ambitious action role-playing…",
+    "score": {
+      "value": 93,
+      "best": 100,
+      "label": "Metacritic 93/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-71912",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_(TV_series)",
+    "headline": "The Witcher — Reception",
+    "snippet": "Rotten Tomatoes collected 91 reviews of the first season and identified 68% of them as positive, with an average rating of 6.26/10. The website's critics’ consensus reads: \"Though the world of The Witcher at times feels only half-formed, Henry Cavill brings brawny charisma to a series teeming with…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-666243",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher%3A_Nightmare_of_the_Wolf",
+    "headline": "The Witcher: Nightmare of the Wolf — Reception",
+    "snippet": "On the review aggregator website Rotten Tomatoes, 100% of 28 critics' reviews are positive, with an average rating of 7.1/10. The website's consensus reads: \"Focusing on the adventures of a strapping young Vesemir, Nightmare of the Wolf is a fluidly animated addendum to the Witcher story that will…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-106541",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher%3A_Blood_Origin",
+    "headline": "The Witcher: Blood Origin — Reception",
+    "snippet": "On the review aggregator website Rotten Tomatoes, 28% of 39 critics' reviews are positive, with an average rating of 5.2/10. The website's consensus reads: \"A shallow excavation of ancient lore from Andrzej Sapkowski's fantasy series, Blood Origin shares ancestral DNA with The Witcher but little…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-1576",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_(2002_film)",
+    "headline": "Resident Evil — Reception",
+    "snippet": "On Rotten Tomatoes the film has a score of 36% based on reviews from 162 critics and an average rating of 4.6/10. The consensus reads, \"Like other video game adaptations, Resident Evil is loud, violent, formulaic, and cheesy.\" On Metacritic, the film has an average score of 35 out of 100 based on…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-58813",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)",
+    "headline": "Resident Evil 2 — Reception",
+    "snippet": "Resident Evil 2 received \"universal acclaim\" for the PlayStation 4 and Xbox One versions, and \"generally favorable reviews\" for the Windows version from critics, according to review aggregator Metacritic. OpenCritic reports that 97% of 205 critic reviews recommend the game, with critics praising…",
+    "score": {
+      "value": 89,
+      "best": 100,
+      "label": "Metacritic 89/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-452649",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+    "headline": "Resident Evil Village — Reception",
+    "snippet": "Resident Evil Village received \"generally favorable\" reviews from critics, according to review aggregator website Metacritic.",
+    "score": {
+      "value": 83,
+      "best": 100,
+      "label": "Metacritic 83/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-460458",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil%3A_Welcome_to_Raccoon_City",
+    "headline": "Resident Evil: Welcome to Raccoon City — Reception",
+    "snippet": "On the review aggregator website Rotten Tomatoes, 30% of 92 critics' reviews are positive, with an average rating of 5/10. The website's consensus reads: \"Resident Evil: Welcome to Raccoon City is an affectionately faithful adaptation that further proves its source material is ill-suited to the…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-110642",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil%3A_Infinite_Darkness",
+    "headline": "Resident Evil: Infinite Darkness — Reception",
+    "snippet": "On Rotten Tomatoes, the show has an approval rating of 50% with an average rating of 5.5/10, based on 22 critic reviews. The website's critics consensus reads, \"Resident Evil: Infinite Darkness's superb animation captures the visceral thrills of its terrifying source material–if only the story…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-108296",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_(TV_series)",
+    "headline": "Resident Evil — Reception",
+    "snippet": "The review aggregator website Rotten Tomatoes reported a 54% approval rating based on 52 critic reviews, with an average rating of 5.8/10. The website's critics consensus reads, \"While Resident Evil comes closer than previous adaptations to honoring the beloved video games' labyrinthine lore, this…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-795632",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_4_(2023_video_game)",
+    "headline": "Resident Evil 4 — Reception",
+    "snippet": "Resident Evil 4 received \"universal acclaim\" from critics, according to review aggregator website Metacritic. The website states that it \"modernizes the graphics, controls, and story while retaining much of what made the original a survival horror classic.\" 98% of 193 critic reviews recommend the…",
+    "score": {
+      "value": 91,
+      "best": 100,
+      "label": "Metacritic 91/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-41494",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Cyberpunk_2077",
+    "headline": "Cyberpunk 2077 — Reception",
+    "snippet": "The PC, PlayStation 5 and Xbox Series releases of Cyberpunk 2077 received \"generally favorable\" reviews from critics, according to review aggregator website Metacritic. The PlayStation 4 and Xbox One versions of the game received \"mixed or average\" reviews. The Switch 2 version of the Ultimate…",
+    "score": {
+      "value": 85,
+      "best": 100,
+      "label": "Metacritic 85/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-105248",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Cyberpunk%3A_Edgerunners",
+    "headline": "Cyberpunk: Edgerunners — Reception",
+    "snippet": "Cyberpunk: Edgerunners was acclaimed by critics and fans. On the review aggregator website Rotten Tomatoes, 100% of 16 critics' reviews are positive, with an average rating of 8.8/10. The website's consensus reads: \"Booting up Night City with frenetic action and awe-inspiring visual flair…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-326243",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Elden_Ring",
+    "headline": "Elden Ring — Reception",
+    "snippet": "Elden Ring received \"universal acclaim\" according to review aggregator website Metacritic. Fellow review aggregator OpenCritic assessed that the game received \"mighty\" approval, being recommended by 98% of critics. It has been cited as one of the best video games of all time.",
+    "score": {
+      "value": 94,
+      "best": 100,
+      "label": "Metacritic 94/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-58175",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "headline": "God of War — Reception",
+    "snippet": "God of War received \"universal acclaim\" from critics, according to review aggregator website Metacritic, tying it with the original God of War for the highest score in the franchise. It has the fourth-highest score of all-time for a PlayStation 4 game, and the highest score for an original…",
+    "score": {
+      "value": 94,
+      "best": 100,
+      "label": "Metacritic 94/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-274755",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Hades_(video_game)",
+    "headline": "Hades — Reception",
+    "snippet": "Hades received \"universal acclaim\", according to review aggregator website Metacritic. Fellow review aggregator OpenCritic assessed that the game received \"mighty\" approval, being recommended by 99% of critics. Critics praised Hades for its story, characters, gameplay and soundtrack. IGN praised…",
+    "score": {
+      "value": 93,
+      "best": 100,
+      "label": "Metacritic 93/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-28",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2",
+    "headline": "Red Dead Redemption 2 — Reception",
+    "snippet": "Red Dead Redemption 2 received \"universal acclaim\" from critics, according to review aggregator Metacritic. It is one of the highest-rated games on Metacritic, and the highest-rated PlayStation 4 and Xbox One game alongside Rockstar's Grand Theft Auto V. Reviewers praised the story, characters…",
+    "score": {
+      "value": 97,
+      "best": 100,
+      "label": "Metacritic 97/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-324997",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
+    "headline": "Baldur's Gate 3 — Reception",
+    "snippet": "According to review aggregator website Metacritic, Baldur's Gate 3 received \"universal acclaim\" from critics, with 98% of critics recommending the game on aggregator OpenCritic. Critics praised the game's detail and scope, with several comparing the studio to a gracious dungeon master, and…",
+    "score": {
+      "value": 96,
+      "best": 100,
+      "label": "Metacritic 96/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-9767",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Hollow_Knight",
+    "headline": "Hollow Knight — Reception",
+    "snippet": "Hollow Knight's PC, PlayStation 4, and Xbox One versions received \"generally favorable\" reviews and the Nintendo Switch version received \"universal acclaim\", according to review aggregator website Metacritic. OpenCritic determined that 97% of critics recommended the game. Jed Whitaker of…",
+    "score": {
+      "value": 87,
+      "best": 100,
+      "label": "Metacritic 87/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-22121",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+    "headline": "Celeste — Reception",
+    "snippet": "According to review aggregate website Metacritic, Celeste received \"universal acclaim\" on consoles, and \"generally favorable reviews\" on PC. Fellow review aggregator OpenCritic assessed that the game received \"mighty\" approval, being recommended by 99% of critics. Many reviewers described the game…",
+    "score": {
+      "value": 92,
+      "best": 100,
+      "label": "Metacritic 92/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-262382",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Disco_Elysium",
+    "headline": "Disco Elysium — Reception",
+    "snippet": "Disco Elysium received \"universal acclaim\" according to review aggregator website Metacritic, with it being praised for its narrative and conversational systems. Fellow review aggregator OpenCritic assessed that the game received \"mighty\" approval, being recommended by 96% of critics.",
+    "score": {
+      "value": 91,
+      "best": 100,
+      "label": "Metacritic 91/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-4200",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Portal_2",
+    "headline": "Portal 2 — Reception",
+    "snippet": "Portal 2 was a strong favorite of gaming journalists during closed-door previews at the E3 2010 convention. The Game Critics Awards, selected by journalists and critics, awarded Portal 2 the title of Best PC Game and Best Action/Adventure Game, and nominated the game for Best of Show and Best…",
+    "score": {
+      "value": 95,
+      "best": 100,
+      "label": "Metacritic 95/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "game-4806",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Mass_Effect_2",
+    "headline": "Mass Effect 2 — Reception",
+    "snippet": "Upon release, Mass Effect 2 received critical acclaim from video game publications. Substantial praise was given to the game's diverse characters, interactive storytelling, voice acting and art design. IGN reviewer Erik Brudvig called Mass Effect 2 a personal game with much emotion. He praised the…",
+    "score": {
+      "value": 94,
+      "best": 100,
+      "label": "Metacritic 94/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-603",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Matrix",
+    "headline": "The Matrix — Reception",
+    "snippet": "The Matrix was praised by many critics, as well as filmmakers, and authors of science fiction, especially for its \"spectacular action\" scenes and its \"groundbreaking special effects\". Some have described The Matrix as one of the best science fiction films of all time; Entertainment Weekly called…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-27205",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Inception",
+    "headline": "Inception — Reception",
+    "snippet": "On Rotten Tomatoes, Inception holds an approval rating of 87% based on 363 reviews, with an average rating of 8.40/10. The website's critical consensus reads: \"Smart, innovative, and thrilling, Inception is that rare summer blockbuster that succeeds viscerally as well as intellectually.\"…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-496243",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+    "headline": "Parasite — Reception",
+    "snippet": "On review aggregator Rotten Tomatoes, Parasite has an approval rating of 99% based on 485 reviews, with an average rating of 9.40/10. The website's critics consensus reads: \"An urgent, brilliantly layered look at timely social themes, Parasite finds writer-director Bong Joon Ho in near-total…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-129",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Spirited_Away",
+    "headline": "Spirited Away — Reception",
+    "snippet": "On review aggregator Rotten Tomatoes, the film holds a 96% approval rating based on 226 reviews, with an average rating of 8.8/10. The website's critics consensus reads, \"Spirited Away is a dazzling, enchanting, and gorgeously drawn fairy tale that will leave viewers a little more curious and…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-438631",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Dune_(2021_film)",
+    "headline": "Dune — Reception",
+    "snippet": "On the review aggregator website Rotten Tomatoes, 83% of 512 critics' reviews are positive, with an average rating of 7.7/10. The website's consensus reads: \"Dune occasionally struggles with its unwieldy source material, but those issues are largely overshadowed by the scope and ambition of this…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-693134",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Two",
+    "headline": "Dune: Part Two — Reception",
+    "snippet": "Dune: Part Two was well received in the media. The American Film Institute cited it as one of the top ten films of 2024, with the organization's write up saying the film \"unleashes all the powers of the art form to fulfill the prophecy of its predecessor.\" Dune: Part Two drew near unanimous praise…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-545611",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+    "headline": "Everything Everywhere All at Once — Reception",
+    "snippet": "The film garnered widespread critical acclaim. On the review aggregator website Rotten Tomatoes, 93% of 407 critics' reviews are positive, with an average rating of 8.5/10. The website's consensus reads: \"Led by an outstanding Michelle Yeoh, Everything Everywhere All at Once lives up to its title…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-76341",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Mad_Max%3A_Fury_Road",
+    "headline": "Mad Max: Fury Road — Reception",
+    "snippet": "On the review aggregator website Rotten Tomatoes, 97% of 440 critics' reviews are positive, with an average rating of 8.70/10. The website's \"critics consensus\" reads: \"With exhilarating action and a surprising amount of narrative heft, Mad Max: Fury Road brings George Miller's post-apocalyptic…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-329865",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Arrival_(film)",
+    "headline": "Arrival — Reception",
+    "snippet": "On Rotten Tomatoes, the film has an approval rating of 94% based on 439 reviews, with an average rating of 8.40/10. The website's critical consensus reads, \"Arrival delivers a must-see experience for fans of thinking person's sci-fi that anchors its heady themes with genuinely affecting emotion…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-335984",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+    "headline": "Blade Runner 2049 — Reception",
+    "snippet": "Blade Runner 2049 was well received by the American press, and various US publications included the film in their end-of-2017 lists. Critics who saw the film before its release were asked by Villeneuve not to reveal certain characters and plot points in those early reviews.",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-157336",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+    "headline": "Interstellar — Reception",
+    "snippet": "On review aggregator website Rotten Tomatoes, 73% of 373 critic reviews are positive, with an average of 7.1/10. The site's critics consensus reads, \"Interstellar represents more of the thrilling, thought-provoking, and visually resplendent filmmaking moviegoers have come to expect from…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-238",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Godfather",
+    "headline": "The Godfather — Reception",
+    "snippet": "The Godfather has received widespread critical acclaim and is seen as one of the greatest and most influential films of all time, particularly of the gangster genre. On review aggregator Rotten Tomatoes, the film holds an approval rating of 97% based on 155 reviews, with an average rating of…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-872585",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+    "headline": "Oppenheimer — Reception",
+    "snippet": "Oppenheimer received critical acclaim. Critics praised the film primarily for its screenplay, cast performances, and visuals. It was frequently ranked as one of Nolan's best films, and one of the best of 2023. On review aggregation website Rotten Tomatoes, 93% of 509 critics' reviews are positive…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "movie-324857",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Spider-Man%3A_Into_the_Spider-Verse",
+    "headline": "Spider-Man: Into the Spider-Verse — Reception",
+    "snippet": "On Rotten Tomatoes, the film has an approval rating of 97% based on 399 reviews, with an average rating of 8.8/10. The website's critical consensus reads, \"Spider-Man: Into the Spider-Verse matches bold storytelling with striking animation for a purely enjoyable adventure with heart, humor, and…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-1396",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Breaking_Bad",
+    "headline": "Breaking Bad — Reception",
+    "snippet": "Breaking Bad received universal acclaim and has been praised by many critics as one of the greatest television shows of all time. The series has also developed a cult following. The series has an overall rating of 87 of out 100 on Metacritic. The American Film Institute listed Breaking Bad as one…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-1399",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Game_of_Thrones",
+    "headline": "Game of Thrones — Reception",
+    "snippet": "Game of Thrones, particularly the first six seasons, received critical acclaim, although the series's frequent use of nudity and violence were criticized. The series has an overall rating of 89% on Rotten Tomatoes and a score of 86 on Metacritic. Some critics and publications have called the show…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-94605",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Arcane_(TV_series)",
+    "headline": "Arcane — Reception",
+    "snippet": "On review aggregator website Rotten Tomatoes, Arcane's first season has a 100% approval rating, with an average rating of 9.20/10, based on 30 reviews. The site's critical consensus reads, \"Arcane makes an arresting first impression, combining a spectacular mix of 2D and 3D animation with an…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-95396",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Severance_(TV_series)",
+    "headline": "Severance — Reception",
+    "snippet": "Both seasons of Severance have received critical acclaim. On the review aggregator website Rotten Tomatoes, the overall series holds an approval rating of 95%. Meanwhile, on Metacritic, which uses a weighted average, the overall series has received a score of 85 out of 100.",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-136315",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Bear_(TV_series)",
+    "headline": "The Bear — Reception",
+    "snippet": "The Bear has received critical acclaim. On the review aggregator website Rotten Tomatoes, the overall series holds a 93% rating, with an average of rated reviews of 8.3/10. On Metacritic, which uses a weighted average, the overall series has received a score of 83 out of 100.",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-87108",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Chernobyl_(miniseries)",
+    "headline": "Chernobyl — Reception",
+    "snippet": "Chernobyl received widespread critical acclaim. On review aggregator Rotten Tomatoes, the series has an approval rating of 95% based on 103 reviews, with an average rating of 8.9/10. The website's critics consensus reads: \"Chernobyl rivets with a creeping dread that never dissipates, dramatizing a…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-67070",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Fleabag",
+    "headline": "Fleabag — Reception",
+    "snippet": "Both series of Fleabag received widespread acclaim from television critics. At review aggregation website Rotten Tomatoes, both series received approval ratings of 100%. The first series received an average rating of 8.5/10, based on 42 reviews, with the site's critical consensus reading: \"Clever…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-76331",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Succession_(TV_series)",
+    "headline": "Succession — Reception",
+    "snippet": "The series has received an average score of 95% on the review aggregator website Rotten Tomatoes and a score of 85 on Metacritic. In 2021, BBC Culture polled 206 \"critics, journalists, academics and industry figures\" from around the world to compile the 100 greatest television series of the 21st…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-60059",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Better_Call_Saul",
+    "headline": "Better Call Saul — Reception",
+    "snippet": "Better Call Saul received critical acclaim and is considered to be an outstanding example of how to successfully produce a prequel and spinoff work that defies expectations. Many critics have called Better Call Saul a worthy successor to Breaking Bad and some have even deemed it superior to its…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-126308",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Sh%C5%8Dgun_(2024_TV_series)",
+    "headline": "Shōgun — Reception",
+    "snippet": "Shōgun received critical acclaim in the United States and Japan. On review aggregator Rotten Tomatoes, 99% of 137 critics gave the series a positive review, with an average rating of 8.7/10. The site's critical consensus reads: \"Visually sumptuous and enriched with cultural verisimilitude, Shōgun…",
+    "score": {
+      "value": 85,
+      "best": 100,
+      "label": "Metacritic 85/100"
+    },
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-2316",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
+    "headline": "The Office — Reception",
+    "snippet": "Before the show aired, Ricky Gervais acknowledged that there were feelings of hesitation from certain viewers. The first season of The Office was met with a mixed response from critics, with some of them comparing it to the short-lived NBC series Coupling, which was also based on a British…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-106379",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Fallout_(American_TV_series)",
+    "headline": "Fallout — Reception",
+    "snippet": "Fallout has an average approval rating of 94% on review aggregator Rotten Tomatoes and a weighted average score of 73/100 on Metacritic, indicating \"generally favorable reviews\".",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  },
+  {
+    "mediaKey": "tv-83867",
+    "source": "WIKIPEDIA",
+    "kind": "CRITIC",
+    "url": "https://en.wikipedia.org/wiki/Andor_(TV_series)",
+    "headline": "Andor — Reception",
+    "snippet": "The review aggregator website Rotten Tomatoes reported an approval rating of 96% with an average rating of 8.45/10 based on 606 critic reviews. The website's critics consensus reads, \"A gritty adventure told from the ground perspective of the Empire's reign, Andor is an exceptionally mature and…",
+    "score": null,
+    "author": null,
+    "publishedAt": null
+  }
+]

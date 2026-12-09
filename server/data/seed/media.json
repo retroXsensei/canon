@@ -1,0 +1,1681 @@
+[
+  {
+    "mediaKey": "game-3990",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 3990,
+    "title": "The Last Of Us",
+    "releaseDate": "2013-06-14T00:00:00.000Z",
+    "year": 2013,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "originalTitle": "The Last Of Us",
+    "overview": "The population of the Earth almost disappeared as a result of a pandemic caused by a mutated fungus. The disease causes irreversible changes in the human body, a person loses his mind and behaves aggressively, like a zombie. Civilization no longer exists, few survivors live in isolation under the protection of the military.\nCities outside the zones are dangerous ruins inhabited by infected people and people who have almost lost humanity.\nHeroes, the smuggler Joel and teenage girl Ellie, are trying to cross the continent, colliding in depopulated cities with all the set of dangers. The game requires hidden actions, the combat capability and the number of ammunition of the heroes are small, and it is best for them to avoid fighting. For most of the game, the player controls Joel, while Ellie and Joel's other companions are controlled by artificial intelligence.\nThe levels of the game are very extensive, at each level the task is the same - to reach a certain point alive.\n\nCharacters have something like a shotgun pistol, bow and arrow, as well as improvised items - pipes, sticks, baseball bats.\nFrom time to time, it is necessary to solve the problem of perceptiveness.\nArtificial intelligence, which controls opponents, can behave differently depending on the situation.",
+    "posterUrl": "https://media.rawg.io/media/games/a5a/a5a7fb8d9cb8063a8b42ee002b410db6.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/9e8/9e8cd224affbce3c910c0fef47fdb929.jpg",
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4"
+    ],
+    "developers": [
+      "Naughty Dog"
+    ],
+    "avgPlaytimeHours": 15
+  },
+  {
+    "mediaKey": "game-51325",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 51325,
+    "title": "The Last of Us Part II",
+    "releaseDate": "2020-06-19T00:00:00.000Z",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Shooter",
+      "Adventure"
+    ],
+    "originalTitle": "The Last of Us Part II",
+    "overview": "The Last of Us Part II is the sequel to the post-apocalyptic zombie game The Last of Us.\n\nPlot\n\nThe game follows Ellie, the girl who was the secondary protagonist and the player character's companion in The Last of Us. The game is set five years after the ending of the original. Both Ellie (who is by 19 now) and Joel survived and live in Jackson, Wyoming, where Ellie is dating another girl, Dina. However, the characters have to deal with the evil cult called the Seraphites, who try to sacrifice their former members. A matter of revenge forces Ellie and her friends to undertake a trip to Seattle, Washington, to kill their enemies. The major theme of the plot is Ellie's dealing with her hate issues.\n\nGameplay\n\nUnlike in the original game, the player controls Ellie instead of Joel, who now becomes her AI-controlled companion. The game features improved controls that include new options such as crawling, dodging, and a jump button. A new AI system allows the human adversaries to communicate share information with each other. The game also introduces multiplayer.",
+    "posterUrl": "https://media.rawg.io/media/games/909/909974d1c7863c2027241e265fe7011f.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/75b/75b04439f728fa38cc16e59515a4d66d.jpg",
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 5"
+    ],
+    "developers": [
+      "Naughty Dog"
+    ],
+    "avgPlaytimeHours": 0
+  },
+  {
+    "mediaKey": "game-799265",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 799265,
+    "title": "The Last of Us Part I",
+    "releaseDate": "2022-09-02T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Shooter",
+      "Adventure"
+    ],
+    "originalTitle": "The Last of Us Part I",
+    "overview": "Revisit the game that set a new bar for single-player narrative storytelling with The Last of Us™ and explore a ravaged and hardened world, where every action has a brutal consequence for Joel and Ellie.\n\nExperience the emotional storytelling and unforgettable characters in The Last of Us™, winner of over 200 Game of the Year awards.\n\nIn a ravaged civilization, where infected and hardened survivors run rampant, Joel, a weary protagonist, is hired to smuggle 14-year-old Ellie out of a military quarantine zone. However, what starts as a small job soon transforms into a brutal cross-country journey.",
+    "posterUrl": "https://media.rawg.io/media/games/71d/71df9e759b2246f9769126c98ac997fc.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/ba2/ba2f7e998444d79b37fd352ab92d6b65.jpg",
+    "platforms": [
+      "PC",
+      "PlayStation 5"
+    ],
+    "developers": [
+      "Naughty Dog"
+    ],
+    "avgPlaytimeHours": 13
+  },
+  {
+    "mediaKey": "tv-100088",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 100088,
+    "title": "The Last of Us",
+    "releaseDate": "2023-01-15T00:00:00.000Z",
+    "year": 2023,
+    "genres": [
+      "Drama"
+    ],
+    "originalTitle": "The Last of Us",
+    "overview": "Twenty years after modern civilization has been destroyed, Joel, a hardened survivor, is hired to smuggle Ellie, a 14-year-old girl, out of an oppressive quarantine zone. What starts as a small job soon becomes a brutal, heartbreaking journey, as they both must traverse the United States and depend on each other for survival.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/lY2DhbA7Hy44fAKddr06UrXWWaQ.jpg",
+    "seasonCount": 2,
+    "episodeCount": 16,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 9,
+        "airDate": "2023-01-15T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 7,
+        "airDate": "2025-04-13T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "game-35358",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 35358,
+    "title": "The Witcher",
+    "releaseDate": "2007-10-24T00:00:00.000Z",
+    "year": 2007,
+    "genres": [
+      "RPG"
+    ],
+    "originalTitle": "The Witcher",
+    "overview": "The Witcher is the very first instalment of the series that follows the story of Geralt from Rivia. Being found unconscious on the battlefield he must retrieve his memory and help the emperor's daughter, Adda to stop her from turning in to a feral monster. Facing the biggest enemy, Salamander, Geralt must also help all the fractions around the world to find peace between each other.\nThe fighting system is very flexible. Choosing from three different styles, you can adapt Geralt for any kind of a combat situation. Fast style of fighting gives you an opportunity to strike your opponents with your speed. The strong style focuses itself on destroying your enemies with powerful attacks, while sweeping style is very good when facing a number of foes. You can also craft some potions to gain important benefits such as seeing in the dark or having a larger amount HP. Plot style is unique as well. The game never gives a precise definition of evil, which leads the player to convenient situations where the choice is quite bad anyway.",
+    "posterUrl": "https://media.rawg.io/media/screenshots/2f7/2f70e8bf43b0d6223823aa644b0a2854.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/eb2/eb2ada1b5e1701c56b1556071d78bcba.jpg",
+    "platforms": [
+      "PC"
+    ],
+    "developers": [
+      "CD PROJEKT RED"
+    ],
+    "avgPlaytimeHours": 15
+  },
+  {
+    "mediaKey": "game-28454",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 28454,
+    "title": "The Witcher 2: Assassins of Kings",
+    "releaseDate": "2011-05-17T00:00:00.000Z",
+    "year": 2011,
+    "genres": [
+      "RPG"
+    ],
+    "originalTitle": "The Witcher 2: Assassins of Kings",
+    "overview": "The Games on Demand version supports English.  Download the manual for this game by locating the game on http://marketplace.xbox.com and selecting “See Game Manual\".  The Witcher 2: Assassins of Kings features a thoroughly engrossing, mature storyline that defines a new standard for realistic,non-linear game narration. In addition to an epic story, the game features a complex combat system that uniquely combines deep tactical elements with dynamic action.",
+    "posterUrl": "https://media.rawg.io/media/games/bba/bba9dff323894856be2b2638f2b8aed0.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/20f/20f89481b490441ca5c2a40409781ec3.jpg",
+    "platforms": [
+      "Xbox 360",
+      "PC",
+      "Xbox One"
+    ],
+    "developers": [
+      "CD PROJEKT RED"
+    ],
+    "avgPlaytimeHours": 41
+  },
+  {
+    "mediaKey": "game-3328",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 3328,
+    "title": "The Witcher 3: Wild Hunt",
+    "releaseDate": "2015-05-18T00:00:00.000Z",
+    "year": 2015,
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "originalTitle": "The Witcher 3: Wild Hunt",
+    "overview": "The third game in a series, it holds nothing back from the player. Open world adventures of the renowned monster slayer Geralt of Rivia are now even on a larger scale. Following the source material more accurately, this time Geralt is trying to find the child of the prophecy, Ciri while making a quick coin from various contracts on the side. Great attention to the world building above all creates an immersive story, where your decisions will shape the world around you.\n\nCD Project Red are infamous for the amount of work they put into their games, and it shows, because aside from classic third-person action RPG base game they provided 2 massive DLCs with unique questlines and 16 smaller DLCs, containing extra quests and items.\n\nPlayers praise the game for its atmosphere and a wide open world that finds the balance between fantasy elements and realistic and believable mechanics, and the game deserved numerous awards for every aspect of the game, from music to direction.",
+    "posterUrl": "https://media.rawg.io/media/games/618/618c2031a07bbff6b4f611f10b6bcdbc.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/3e4/3e4576a772b3df47bfc52b86e4cf7e03.jpg",
+    "platforms": [
+      "PlayStation 5",
+      "Xbox Series S/X",
+      "macOS",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "PC",
+      "Xbox One"
+    ],
+    "developers": [
+      "CD PROJEKT RED"
+    ],
+    "avgPlaytimeHours": 43
+  },
+  {
+    "mediaKey": "tv-71912",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 71912,
+    "title": "The Witcher",
+    "releaseDate": "2019-12-20T00:00:00.000Z",
+    "year": 2019,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure"
+    ],
+    "originalTitle": "The Witcher",
+    "overview": "Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world where people often prove more wicked than beasts.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/AoGsDM02UVt0npBA8OvpDcZbaMi.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/foGkPxpw9h8zln81j63mix5B7m8.jpg",
+    "seasonCount": 4,
+    "episodeCount": 32,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 8,
+        "airDate": "2019-12-20T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 8,
+        "airDate": "2021-12-17T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 8,
+        "airDate": "2023-06-29T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 8,
+        "airDate": "2025-10-30T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-666243",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 666243,
+    "title": "The Witcher: Nightmare of the Wolf",
+    "releaseDate": "2021-08-22T00:00:00.000Z",
+    "year": 2021,
+    "genres": [
+      "Animation",
+      "Action",
+      "Fantasy"
+    ],
+    "originalTitle": "The Witcher: Nightmare of the Wolf",
+    "overview": "Escaping from poverty to become a witcher, Vesemir slays monsters for coin and glory, but when a new menace rises, he must face the demons of his past.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/3sLz2yv6vBDWqBbd8rdnNeoJ2kJ.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/orGlr1vHTgbDkGJPwuBjd8ncVjQ.jpg",
+    "runtimeMinutes": 83,
+    "directors": [
+      "Han Kwang Il"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-106541",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 106541,
+    "title": "The Witcher: Blood Origin",
+    "releaseDate": "2022-12-25T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure",
+      "Drama"
+    ],
+    "originalTitle": "The Witcher: Blood Origin",
+    "overview": "More than a thousand years before the world of The Witcher, seven outcasts in the elven world unite in a blood quest against an unstoppable power.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vpfJK9F0UJNcAIIeC42oJyKMnZQ.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/hoVuI69nygLQBJ4FqgRKnukDeKt.jpg",
+    "seasonCount": 1,
+    "episodeCount": 4,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 4,
+        "airDate": "2022-12-25T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-1576",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 1576,
+    "title": "Resident Evil",
+    "releaseDate": "2002-03-15T00:00:00.000Z",
+    "year": 2002,
+    "genres": [
+      "Horror",
+      "Action",
+      "Science Fiction"
+    ],
+    "originalTitle": "Resident Evil",
+    "overview": "When a virus leaks from a top-secret facility, turning all resident researchers into ravenous zombies and their lab animals into mutated hounds from hell, the government sends in an elite military task force to contain the outbreak.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/lYz5UzMJX6pNtu8yAOBxQ32L9Nm.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/WcmrlndXAPw3a2l9VJw9hHeKOo.jpg",
+    "runtimeMinutes": 100,
+    "directors": [
+      "Paul W. S. Anderson"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "game-58813",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 58813,
+    "title": "Resident Evil 2",
+    "releaseDate": "2019-01-25T00:00:00.000Z",
+    "year": 2019,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "originalTitle": "Resident Evil 2",
+    "overview": "Resident Evil 2 is the remake of the 1998 game of the same name. \n\n###Plot\nThe plot of the remake is identical to that of the original game. The story follows the survivors of a zombie virus outbreak in the fictional Raccoon City. There are two protagonists: Claire Redfield, a high school student, and Leon Kennedy, a policeman. They both search for the ways to escape the infested city. Companions, such as Ada Wong and Sherry, occasionally follow the protagonists. The characters eventually uncover the dark secrets of the Umbrella Corporation, which created the virus as a biological weapon, and fight its monsters, such as the Tyrant.\n\n###Gameplay\nThe player controls either Leon or Claire from the third person view in a 3D environment. The two protagonists' storylines are intertwined. The player can complete the scenario playing one of the protagonists, and then replay it from the other character's POV, with all his previous actions taken into account. The game combines puzzle solving with zombie fights. Both protagonists use firearms as their main weapon; however, ammo is scarce.\n\n###Changes from the original\nBesides the updated graphics, the remake features a new camera and controls. In the original game, the controls were relative to the position of the player's character rather than the camera. The remake uses an over the shoulder camera, and the movements are relative to its angle. There's also no more loading screens, and the characters move between locations seamlessly.",
+    "posterUrl": "https://media.rawg.io/media/games/053/053fc543bf488349610f1ae2d0c1b51b.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/944/9440edf6e27efb8ff84722e36f334af1.jpg",
+    "platforms": [
+      "Xbox One",
+      "Nintendo Switch",
+      "PlayStation 5",
+      "PlayStation 4",
+      "PC",
+      "macOS"
+    ],
+    "developers": [
+      "Capcom"
+    ],
+    "avgPlaytimeHours": 11
+  },
+  {
+    "mediaKey": "game-452649",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 452649,
+    "title": "Resident Evil: Village",
+    "releaseDate": "2021-05-07T00:00:00.000Z",
+    "year": 2021,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "originalTitle": "Resident Evil: Village",
+    "overview": "Experience survival horror like never before in the eighth major installment in the storied Resident Evil franchise - Resident Evil Village.\n\nSet a few years after the horrifying events in the critically acclaimed Resident Evil 7 biohazard, the all-new storyline begins with Ethan Winters and his wife Mia living peacefully in a new location, free from their past nightmares. Just as they are building their new life together, tragedy befalls them once again.",
+    "posterUrl": "https://media.rawg.io/media/games/6cc/6cc23249972a427f697a3d10eb57a820.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/a81/a8138cefde08a11c7bb1131e8eb6e13a.jpg",
+    "platforms": [
+      "Xbox Series S/X",
+      "PC",
+      "iOS",
+      "PlayStation 5",
+      "Nintendo Switch",
+      "Xbox One",
+      "PlayStation 4"
+    ],
+    "developers": [
+      "Capcom"
+    ],
+    "avgPlaytimeHours": 15
+  },
+  {
+    "mediaKey": "movie-460458",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 460458,
+    "title": "Resident Evil: Welcome to Raccoon City",
+    "releaseDate": "2021-11-24T00:00:00.000Z",
+    "year": 2021,
+    "genres": [
+      "Action",
+      "Horror",
+      "Science Fiction"
+    ],
+    "originalTitle": "Resident Evil: Welcome to Raccoon City",
+    "overview": "Once the booming home of pharmaceutical giant Umbrella Corporation, Raccoon City is now a dying Midwestern town. The company’s exodus left the city a wasteland…with great evil brewing below the surface. When that evil is unleashed, the townspeople are forever…changed…and a small group of survivors must work together to uncover the truth behind Umbrella and make it through the night.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/7uRbWOXxpWDMtnsd2PF3clu65jc.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/wYtEvBmpBRXPdwGgr1gcWiwJSI7.jpg",
+    "runtimeMinutes": 107,
+    "directors": [
+      "Johannes Roberts"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-110642",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 110642,
+    "title": "RESIDENT EVIL: Infinite Darkness",
+    "releaseDate": "2021-07-08T00:00:00.000Z",
+    "year": 2021,
+    "genres": [
+      "Animation",
+      "Drama",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "originalTitle": "バイオハザード: インフィニット ダークネス",
+    "overview": "Years after the horrors of Raccoon City, Leon and Claire find themselves consumed by a dark conspiracy when a viral attack ravages the White House.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/wWwTjKER5a8LRUGHrw86VU0gUy1.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/uPHXbrh9jlq2XgfjjTFlkJfgtOQ.jpg",
+    "seasonCount": 1,
+    "episodeCount": 4,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 4,
+        "airDate": "2021-07-08T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "ja"
+  },
+  {
+    "mediaKey": "tv-108296",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 108296,
+    "title": "Resident Evil",
+    "releaseDate": "2022-07-14T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "originalTitle": "Resident Evil",
+    "overview": "Years after a viral outbreak caused a global apocalypse, Jade Wesker vows to bring down those responsible while fighting to survive against the Infected.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/rmLvn4w4HMdxobPkjmIqrhJiXDO.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/pRJ1K2c4lkQCKgclUTFWGk7JABb.jpg",
+    "seasonCount": 1,
+    "episodeCount": 8,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 8,
+        "airDate": "2022-07-14T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "game-795632",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 795632,
+    "title": "Resident Evil 4",
+    "releaseDate": "2023-03-24T00:00:00.000Z",
+    "year": 2023,
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "originalTitle": "Resident Evil 4",
+    "overview": "Survival is just the beginning\n\nResident Evil 4 is a remake of the 2005 original Resident Evil 4.\n\nReimagined for 2023 to bring state-of-the-art survival horror.\n\nResident Evil 4 preserves the essence of the original game, while introducing modernized gameplay, a reimagined storyline,\nand vividly detailed graphics to make this the latest survival horror game where life and death, terror and catharsis intersect.",
+    "posterUrl": "https://media.rawg.io/media/games/51a/51a404b9918a0b19fc704a3ca248c69f.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/58d/58d69f93b54816b5b9964b0e1363a08e.jpg",
+    "platforms": [
+      "PlayStation 4",
+      "PC",
+      "iOS",
+      "PlayStation 5",
+      "Xbox Series S/X"
+    ],
+    "developers": [
+      "Capcom"
+    ],
+    "avgPlaytimeHours": 24
+  },
+  {
+    "mediaKey": "game-41494",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 41494,
+    "title": "Cyberpunk 2077",
+    "releaseDate": "2020-12-10T00:00:00.000Z",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Shooter",
+      "RPG"
+    ],
+    "originalTitle": "Cyberpunk 2077",
+    "overview": "Cyberpunk 2077 is a science fiction game loosely based on the role-playing game Cyberpunk 2020.\r\n\r\n###Setting\r\nThe game is set in the year 2077 in a fictional futuristic metropolis Night City in California. In the world of the game, there are developed cybernetic augmentations that enhance people's strength, agility, and memory. The city is governed by corporations. Many jobs are taken over by the robots, leaving a lot of people poor and homeless. Night City has a roaring underworld, with black markets, underground surgeons, drug dealers, and street gangs abound.\r\n\r\n###Characters\r\nThe main protagonist is fully customizable, including his or her sex and appearance, and goes by the nickname V. He or she is an underground mercenary who does “dirty business” for the various contractors. An NPC companion named Jackie joins the protagonist early at the game, and various other companions may join the player on certain missions as the plot demands. However, the game has no parties and no companion system.\r\n\r\n###Gameplay\r\nThe player controls V from the first person view, with the third-person view used for cutscenes only. The protagonist can travel across the city on feet or using various vehicles, in a manner some observers compared to GTA series. There are many options for the character customization, including three character classes, and a variety of augmentations V can install to enhance his or her abilities.",
+    "posterUrl": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/d14/d14e45904ec4e2f184428315a3810417.jpg",
+    "platforms": [
+      "Nintendo Switch",
+      "PlayStation 4",
+      "PC",
+      "Xbox Series S/X",
+      "PlayStation 5",
+      "Xbox One"
+    ],
+    "developers": [
+      "CD PROJEKT RED",
+      "CD PROJEKT"
+    ],
+    "avgPlaytimeHours": 29
+  },
+  {
+    "mediaKey": "tv-105248",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 105248,
+    "title": "Cyberpunk: Edgerunners",
+    "releaseDate": "2022-09-13T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Crime"
+    ],
+    "originalTitle": "Cyberpunk: Edgerunners",
+    "overview": "In a dystopia riddled with corruption and cybernetic implants, a talented but reckless street kid strives to become a mercenary outlaw — an edgerunner.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/bknKZO7DWVYKeByuJMnGI46PFZg.jpg",
+    "seasonCount": 2,
+    "episodeCount": 20,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 10,
+        "airDate": "2022-09-13T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 10,
+        "airDate": "2026-10-20T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "game-326243",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 326243,
+    "title": "Elden Ring",
+    "releaseDate": "2022-02-25T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "originalTitle": "Elden Ring",
+    "overview": "The Golden Order has been broken.\n\nRise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.\n\nIn the Lands Between ruled by Queen Marika the Eternal, the Elden Ring, the source of the Erdtree, has been shattered.\n\nMarika's offspring, demigods all, claimed the shards of the Elden Ring known as the Great Runes, and the mad taint of their newfound strength triggered a war: The Shattering. A war that meant abandonment by the Greater Will.\n\nAnd now the guidance of grace will be brought to the Tarnished who were spurned by the grace of gold and exiled from the Lands Between. Ye dead who yet live, your grace long lost, follow the path to the Lands Between beyond the foggy sea to stand before the Elden Ring.",
+    "posterUrl": "https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/ac2/ac2d75c1b2ed0db7f12528a77a15fcea.jpg",
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "PlayStation 5"
+    ],
+    "developers": [
+      "FromSoftware"
+    ],
+    "avgPlaytimeHours": 62
+  },
+  {
+    "mediaKey": "game-58175",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 58175,
+    "title": "God of War (2018)",
+    "releaseDate": "2018-04-20T00:00:00.000Z",
+    "year": 2018,
+    "genres": [
+      "Action"
+    ],
+    "originalTitle": "God of War (2018)",
+    "overview": "It is a new beginning for Kratos. Living as a man outside the shadow of the gods, he ventures into the brutal Norse wilds with his son Atreus, fighting to fulfill a deeply personal quest. \r\n\r\nHis vengeance against the Gods of Olympus years behind him, Kratos now lives as a man in the realm of Norse Gods and monsters. It is in this harsh, unforgiving world that he must fight to survive… And teach his son to do the same. This startling reimagining of God of War deconstructs the core elements that defined the series—satisfying combat; breathtaking scale; and a powerful narrative—and fuses them anew. \r\n\r\nKratos is a father again. As mentor and protector to Atreus, a son determined to earn his respect, he is forced to deal with and control the rage that has long defined him while out in a very dangerous world with his son. \r\n\r\nFrom the marble and columns of ornate Olympus to the gritty forests, mountains, and caves of Pre-Viking Norse lore, this is a distinctly new realm with its own pantheon of creatures, monsters, and gods. With an added emphasis on discovery and exploration, the world will draw players in to explore every inch of God of War’s breathtakingly threatening landscape—by far the largest in the franchise. \r\n\r\nWith an over the shoulder free camera that brings the player closer to the action than ever before, fights in God of War mirror the pantheon of Norse creatures Kratos will face: grand, gritty, and grueling. A new main weapon and new abilities retain the defining spirit of God of War while presenting a vision of violent conflict that forges new ground in the genre",
+    "posterUrl": "https://media.rawg.io/media/games/4be/4be6a6ad0364751a96229c56bf69be59.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/e2e/e2e16b63691fab32fa20d99f3e6895a0.jpeg",
+    "platforms": [
+      "PC",
+      "PlayStation 4"
+    ],
+    "developers": [
+      "Santa Monica Studio"
+    ],
+    "avgPlaytimeHours": 15
+  },
+  {
+    "mediaKey": "game-274755",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 274755,
+    "title": "Hades",
+    "releaseDate": "2020-09-17T00:00:00.000Z",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Indie"
+    ],
+    "originalTitle": "Hades",
+    "overview": "Hades is a rogue-like dungeon crawler that combines the best aspects of Supergiant's critically acclaimed titles, including the fast-paced action of Bastion, the rich atmosphere and depth of Transistor, and the character-driven storytelling of Pyre.\n\nBATTLE OUT OF HELL\nAs the immortal Prince of the Underworld, you'll wield the powers and mythic weapons of Olympus to break free from the clutches of the god of the dead himself, while growing stronger and unraveling more of the story with each unique escape attempt.\n\nUNLEASH THE FURY OF OLYMPUS\nThe Olympians have your back! Meet Zeus, Athena, Poseidon, and many more, and choose from their dozens of powerful Boons that enhance your abilities. There are thousands of viable character builds to discover as you go.\n\nBEFRIEND GODS, GHOSTS, AND MONSTERS\nA fully-voiced cast of colorful, larger-than-life characters is waiting to meet you! Grow your relationships with them, and experience hundreds of unique story events as you learn about what's really at stake for this big, dysfunctional family.\n\nBUILT FOR REPLAYABILITY\nNew surprises await each time you delve into the ever-shifting Underworld, whose guardian bosses will remember you. Use the powerful Mirror of Night to grow permanently stronger, and give yourself a leg up the next time you run away from home.\n\nNOTHING IS IMPOSSIBLE\nPermanent upgrades mean you don't have to be a god yourself to experience the exciting combat and gripping story. Though, if you happen to be one, crank up the challenge and get ready for some white-knuckle action that will put your well-practiced skills to the test.\n\nSIGNATURE SUPERGIANT STYLE\nThe rich, atmospheric presentation and unique melding of gameplay and narrative that's been core to Supergiant's games is here in full force: spectacular hand-painted Underworld environments and a blood-pumping original score bring the Underworld to life.",
+    "posterUrl": "https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/256/2565225aa66cb2d213315135da2279e0.jpg",
+    "platforms": [
+      "PlayStation 5",
+      "Xbox Series S/X",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "PC",
+      "Xbox One"
+    ],
+    "developers": [
+      "Supergiant Games"
+    ],
+    "avgPlaytimeHours": 10
+  },
+  {
+    "mediaKey": "game-28",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 28,
+    "title": "Red Dead Redemption 2",
+    "releaseDate": "2018-10-26T00:00:00.000Z",
+    "year": 2018,
+    "genres": [
+      "Action"
+    ],
+    "originalTitle": "Red Dead Redemption 2",
+    "overview": "America, 1899. The end of the wild west era has begun as lawmen hunt down the last remaining outlaw gangs. Those who will not surrender or succumb are killed. \r\n\r\nAfter a robbery goes badly wrong in the western town of Blackwater, Arthur Morgan and the Van der Linde gang are forced to flee. With federal agents and the best bounty hunters in the nation massing on their heels, the gang must rob, steal and fight their way across the rugged heartland of America in order to survive. As deepening internal divisions threaten to tear the gang apart, Arthur must make a choice between his own ideals and loyalty to the gang who raised him.\r\n\r\nFrom the creators of Grand Theft Auto V and Red Dead Redemption, Red Dead Redemption 2 is an epic tale of life in America at the dawn of the modern age.",
+    "posterUrl": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/f3d/f3d6c0eaf1db2bdbb44ad84f15e43f4f.jpg",
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "developers": [
+      "Rockstar Games"
+    ],
+    "avgPlaytimeHours": 21
+  },
+  {
+    "mediaKey": "game-324997",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 324997,
+    "title": "Baldur's Gate III",
+    "releaseDate": "2023-08-03T00:00:00.000Z",
+    "year": 2023,
+    "genres": [
+      "Adventure",
+      "RPG",
+      "Strategy"
+    ],
+    "originalTitle": "Baldur's Gate III",
+    "overview": "Gather your party, and return to the Forgotten Realms in a tale of fellowship and betrayal, sacrifice and survival, and the lure of absolute power.\r\n\r\nMysterious abilities are awakening inside you, drawn from a Mind Flayer parasite planted in your brain. Resist, and turn darkness against itself. Or embrace corruption, and become ultimate evil.\r\n\r\nFrom the creators of Divinity: Original Sin 2 comes a next-generation RPG, set in the world of Dungeons and Dragons.\r\n\r\nChoose from a wide selection of D&D races and classes, or play as an origin character with a hand-crafted background. Adventure, loot, battle and romance as you journey through the Forgotten Realms and beyond. Play alone, and select your companions carefully, or as a party of up to four in multiplayer.\r\n\r\nAbducted, infected, lost. You are turning into a monster, but as the corruption inside you grows, so does your power. That power may help you to survive, but there will be a price to pay, and more than any ability, the bonds of trust that you build within your party could be your greatest strength. Caught in a conflict between devils, deities, and sinister otherworldly forces, you will determine the fate of the Forgotten Realms together.\r\n\r\nForged with the new Divinity 4.0 engine, Baldur’s Gate 3 gives you unprecedented freedom to explore, experiment, and interact with a world that reacts to your choices. A grand, cinematic narrative brings you closer to your characters than ever before, as you venture through our biggest world yet.\r\n\r\nThe Forgotten Realms are a vast, detailed and diverse world, and there are secrets to be discovered all around you -- verticality is a vital part of exploration. Sneak, dip, shove, climb, and jump as you journey from the depths of the Underdark to the glittering rooftops of the Upper City. How you survive, and the mark you leave on the world, is up to you.",
+    "posterUrl": "https://media.rawg.io/media/games/699/69907ecf13f172e9e144069769c3be73.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/b15/b15ec0f9865be48fc6651773cd06a69a.jpg",
+    "platforms": [
+      "macOS",
+      "PC",
+      "Xbox Series S/X",
+      "PlayStation 5"
+    ],
+    "developers": [
+      "Larian Studios"
+    ],
+    "avgPlaytimeHours": 20
+  },
+  {
+    "mediaKey": "game-9767",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 9767,
+    "title": "Hollow Knight",
+    "releaseDate": "2017-02-23T00:00:00.000Z",
+    "year": 2017,
+    "genres": [
+      "Action",
+      "Indie",
+      "Platformer"
+    ],
+    "originalTitle": "Hollow Knight",
+    "overview": "Hollow Knight is a Metroidvania-type game developed by an indie studio named Team Cherry.\r\n\r\nMost of the game's story is told through the in-world items, tablets, and thoughts of other characters. Many plot aspects are told to the player indirectly or through the secret areas that provide a bit of lore in addition to an upgrade. At the beginning of the game, the player visits a town of Dirtmouth. A town built above the ruins of Hallownest. The players descend down into the ruins to find some answers to his questions.\r\n\r\nThe game revolves mainly around the exploration of the in-game world, which requires the players to have some platforming skills. The players have to find secrets that are scattered around the level and battle their enemies. There is a certain degree of backtracking in the game as some areas are locked until the player defeats a certain boss or picks up a specific item. Each area changes as the plot advances so it may be surprising to come back in a certain area. \r\n\r\nThe Protagonist uses a nail which serves as a replacement for a sword. Players can attack in four directions. The nail is upgradable.",
+    "posterUrl": "https://media.rawg.io/media/games/4cf/4cfc6b7f1850590a4634b08bfab308ab.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/ca4/ca4909c2379c114977b8b3309244e52a.jpg",
+    "platforms": [
+      "PlayStation 4",
+      "Linux",
+      "macOS",
+      "PC",
+      "Nintendo Switch",
+      "Xbox One"
+    ],
+    "developers": [
+      "Team Cherry"
+    ],
+    "avgPlaytimeHours": 7
+  },
+  {
+    "mediaKey": "game-22121",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 22121,
+    "title": "Celeste",
+    "releaseDate": "2018-01-25T00:00:00.000Z",
+    "year": 2018,
+    "genres": [
+      "Indie",
+      "Platformer"
+    ],
+    "originalTitle": "Celeste",
+    "overview": "Celeste is a platformer about climbing a mountain, from the creators of TowerFall.\nExplore a sprawling mountain with over 500 levels bursting with secrets, across 8 unique areas. Unlock a hardcore Remix for each area, with completely new levels that will push your climbing skills to the limit.\nMadeline can air-dash and climb any surface to gain ground. Controls are simple and accessible, but super tight and expressive with layers of depth to master. Deaths are sudden and respawns are fast. You'll die a lot, but you'll learn something every time.\nMeet peculiar characters and climb through a personal story of breaking through your self-doubt to find yourself, set in the present-day Pacific Northwest. Uncover the mystery of the mountain's power and outrun your reflection on your journey to reach the top.",
+    "posterUrl": "https://media.rawg.io/media/games/594/59487800889ebac294c7c2c070d02356.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/7be/7be234128bb2d9b90b68954a05698066.jpg",
+    "platforms": [
+      "Xbox One",
+      "PC",
+      "macOS",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "Linux"
+    ],
+    "developers": [
+      "Matt Makes Games",
+      "Extremely OK Games",
+      "Noel"
+    ],
+    "avgPlaytimeHours": 6
+  },
+  {
+    "mediaKey": "game-262382",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 262382,
+    "title": "Disco Elysium",
+    "releaseDate": "2019-10-14T00:00:00.000Z",
+    "year": 2019,
+    "genres": [
+      "Adventure",
+      "RPG",
+      "Indie"
+    ],
+    "originalTitle": "Disco Elysium",
+    "overview": "Disco Elysium is a groundbreaking blend of hardboiled cop show and isometric RPG. Solve a massive, open ended case in a unique urban fantasy setting. Kick in doors, interrogate suspects, or just get lost exploring the gorgeously rendered city of Revachol and unraveling its mysteries. Tough choices need to be made. What kind of cop you are — is up to you.\r\n\r\nYou play a disgraced lieutenant detective in Revachol West, a shore town where corruption’s out of control, murders go unsolved, and the kids just wanna dance. Kick in doors, interrogate suspects, or get lost exploring a gorgeously rendered city and unraveling its mysteries. All the while, tensions rise around you as Revachol threatens to explode.\r\n\r\nDisco Elysium’s completely original skill system makes your innermost feelings, doubts, and memories an integral part of every conversation. Level up your rational faculties, sharpen your wits, or give in to your basest instincts. What kind of cop you are is up to you.",
+    "posterUrl": "https://media.rawg.io/media/games/840/8408ad3811289a6a5830cae60fb0b62a.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/a72/a72577c18749a50155da13dcc62b3687.jpg",
+    "platforms": [
+      "PC",
+      "macOS",
+      "Xbox One",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "Xbox Series S/X",
+      "PlayStation 5"
+    ],
+    "developers": [
+      "ZA/UM"
+    ],
+    "avgPlaytimeHours": 6
+  },
+  {
+    "mediaKey": "game-4200",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 4200,
+    "title": "Portal 2",
+    "releaseDate": "2011-04-18T00:00:00.000Z",
+    "year": 2011,
+    "genres": [
+      "Shooter",
+      "Puzzle"
+    ],
+    "originalTitle": "Portal 2",
+    "overview": "Portal 2 is a first-person puzzle game developed by Valve Corporation and released on April 19, 2011 on Steam, PS3 and Xbox 360. It was published by Valve Corporation in digital form and by Electronic Arts in physical form. \n\nIts plot directly follows the first game's, taking place in the Half-Life universe. You play as Chell, a test subject in a research facility formerly ran by the company Aperture Science, but taken over by an evil AI that turned upon its creators, GladOS. After defeating GladOS at the end of the first game but failing to escape the facility, Chell is woken up from a stasis chamber by an AI personality core, Wheatley, as the unkempt complex is falling apart. As the two attempt to navigate through the ruins and escape, they stumble upon GladOS, and accidentally re-activate her...\n\nPortal 2's core mechanics are very similar to the first game's ; the player must make their way through several test chambers which involve puzzles. For this purpose, they possess a Portal Gun, a weapon capable of creating teleportation portals on white surfaces. This seemingly simple mechanic and its subtleties coupled with the many different puzzle elements that can appear in puzzles allows the game to be easy to start playing, yet still feature profound gameplay. The sequel adds several new puzzle elements, such as gel that can render surfaces bouncy or allow you to accelerate when running on them.\n\nThe game is often praised for its gameplay, its memorable dialogue and writing and its aesthetic. Both games in the series are responsible for inspiring most puzzle games succeeding them, particularly first-person puzzle games. The series, its characters and even its items such as the portal gun and the companion cube have become a cultural icon within gaming communities.\n\nPortal 2 also features a co-op mode where two players take on the roles of robots being led through tests by GladOS, as well as an in-depth level editor.",
+    "posterUrl": "https://media.rawg.io/media/games/2ba/2bac0e87cf45e5b508f227d281c9252a.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/9a9/9a995e75aba0f9ce01a341f506fc4e13.jpg",
+    "platforms": [
+      "PlayStation 3",
+      "PC",
+      "Xbox 360",
+      "Linux",
+      "macOS",
+      "Xbox One"
+    ],
+    "developers": [
+      "Valve Software"
+    ],
+    "avgPlaytimeHours": 11
+  },
+  {
+    "mediaKey": "game-4806",
+    "type": "GAME",
+    "source": "RAWG",
+    "externalId": 4806,
+    "title": "Mass Effect 2",
+    "releaseDate": "2010-01-26T00:00:00.000Z",
+    "year": 2010,
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "originalTitle": "Mass Effect 2",
+    "overview": "Mass Effect II is a sequel to Mass Effect one, following the story of Captain Shepard in his or her journey in saving the Galaxy from Reapers. Just after the fight against Saren, Shepard dies and drifts in open space. Being collected by Cerberus and the lead man, The Illusive Man, Shepard has to investigate attacks on human colonies around the Milky Way, and discover that now the Reapers using some new insectoid called the Collectors. \r\n\r\nYou can choose from different classes to play, for example, a Soldier, Adept or Vanguard. A cover system is the main mechanic in the fight, as you have to think about fighting your enemy strategically. Your talents have a global CDR, so choose wisely. With one little addition, now your weapon has a loaded magazine of bullets, and you can run out of ammo if not using your weapon properly. \r\n\r\nBioWare sticks to the tradition of dialogue and reputation system, as your actions still affect your position in the world. If you act like a hero and help everyone you meet, people will like you and your reputation will be Paragon. Do the exact opposite and a Renegade. Whom will you be?",
+    "posterUrl": "https://media.rawg.io/media/games/3cf/3cff89996570cf29a10eb9cd967dcf73.jpg",
+    "backdropUrl": "https://media.rawg.io/media/screenshots/676/676fe906344cb73349e67c13ae053008.jpg",
+    "platforms": [
+      "PC",
+      "Xbox One",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "developers": [
+      "BioWare"
+    ],
+    "avgPlaytimeHours": 22
+  },
+  {
+    "mediaKey": "movie-603",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 603,
+    "title": "The Matrix",
+    "releaseDate": "1999-03-31T00:00:00.000Z",
+    "year": 1999,
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "originalTitle": "The Matrix",
+    "overview": "The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now rule the earth.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+    "runtimeMinutes": 136,
+    "directors": [
+      "Lana Wachowski",
+      "Lilly Wachowski"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-27205",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 27205,
+    "title": "Inception",
+    "releaseDate": "2010-07-15T00:00:00.000Z",
+    "year": 2010,
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Crime"
+    ],
+    "originalTitle": "Inception",
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+    "runtimeMinutes": 148,
+    "directors": [
+      "Christopher Nolan"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-496243",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 496243,
+    "title": "Parasite",
+    "releaseDate": "2019-05-30T00:00:00.000Z",
+    "year": 2019,
+    "genres": [
+      "Comedy",
+      "Thriller",
+      "Drama"
+    ],
+    "originalTitle": "기생충",
+    "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+    "runtimeMinutes": 133,
+    "directors": [
+      "Bong Joon Ho"
+    ],
+    "originalLanguage": "ko"
+  },
+  {
+    "mediaKey": "movie-129",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 129,
+    "title": "Spirited Away",
+    "releaseDate": "2001-07-20T00:00:00.000Z",
+    "year": 2001,
+    "genres": [
+      "Animation",
+      "Family",
+      "Fantasy",
+      "Adventure"
+    ],
+    "originalTitle": "千と千尋の神隠し",
+    "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+    "runtimeMinutes": 125,
+    "directors": [
+      "Hayao Miyazaki"
+    ],
+    "originalLanguage": "ja"
+  },
+  {
+    "mediaKey": "movie-438631",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 438631,
+    "title": "Dune",
+    "releaseDate": "2021-09-15T00:00:00.000Z",
+    "year": 2021,
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "originalTitle": "Dune",
+    "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/xS0g3s4blsiPmtpjjb7chFjI1ip.jpg",
+    "runtimeMinutes": 155,
+    "directors": [
+      "Denis Villeneuve"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-693134",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 693134,
+    "title": "Dune: Part Two",
+    "releaseDate": "2024-02-27T00:00:00.000Z",
+    "year": 2024,
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "originalTitle": "Dune: Part Two",
+    "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+    "runtimeMinutes": 167,
+    "directors": [
+      "Denis Villeneuve"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-545611",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 545611,
+    "title": "Everything Everywhere All at Once",
+    "releaseDate": "2022-03-24T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "originalTitle": "Everything Everywhere All at Once",
+    "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what's important to her by connecting with the lives she could have led in other universes.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
+    "runtimeMinutes": 140,
+    "directors": [
+      "Daniel Scheinert",
+      "Daniel Kwan"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-76341",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 76341,
+    "title": "Mad Max: Fury Road",
+    "releaseDate": "2015-05-13T00:00:00.000Z",
+    "year": 2015,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "originalTitle": "Mad Max: Fury Road",
+    "overview": "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken, and most everyone is crazed fighting for the necessities of life. Within this world exist two rebels on the run who just might be able to restore order.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/uT895WNwm0aIJRtGizcQhrejWUo.jpg",
+    "runtimeMinutes": 121,
+    "directors": [
+      "George Miller"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-329865",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 329865,
+    "title": "Arrival",
+    "releaseDate": "2016-11-10T00:00:00.000Z",
+    "year": 2016,
+    "genres": [
+      "Drama",
+      "Science Fiction",
+      "Mystery"
+    ],
+    "originalTitle": "Arrival",
+    "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+    "runtimeMinutes": 116,
+    "directors": [
+      "Denis Villeneuve"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-335984",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 335984,
+    "title": "Blade Runner 2049",
+    "releaseDate": "2017-10-04T00:00:00.000Z",
+    "year": 2017,
+    "genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "originalTitle": "Blade Runner 2049",
+    "overview": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+    "runtimeMinutes": 164,
+    "directors": [
+      "Denis Villeneuve"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-157336",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 157336,
+    "title": "Interstellar",
+    "releaseDate": "2014-11-04T00:00:00.000Z",
+    "year": 2014,
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "originalTitle": "Interstellar",
+    "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+    "runtimeMinutes": 169,
+    "directors": [
+      "Christopher Nolan"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-238",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 238,
+    "title": "The Godfather",
+    "releaseDate": "1972-03-14T00:00:00.000Z",
+    "year": 1972,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "originalTitle": "The Godfather",
+    "overview": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody revenge.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg",
+    "runtimeMinutes": 175,
+    "directors": [
+      "Francis Ford Coppola"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-872585",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 872585,
+    "title": "Oppenheimer",
+    "releaseDate": "2023-07-19T00:00:00.000Z",
+    "year": 2023,
+    "genres": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "originalTitle": "Oppenheimer",
+    "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+    "runtimeMinutes": 181,
+    "directors": [
+      "Christopher Nolan"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "movie-324857",
+    "type": "MOVIE",
+    "source": "TMDB",
+    "externalId": 324857,
+    "title": "Spider-Man: Into the Spider-Verse",
+    "releaseDate": "2018-12-06T00:00:00.000Z",
+    "year": 2018,
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "originalTitle": "Spider-Man: Into the Spider-Verse",
+    "overview": "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radioactive spider and develops unfathomable powers just like the one and only Spider-Man. While wrestling with the implications of his new abilities, Miles discovers a super collider created by the madman Wilson \"Kingpin\" Fisk, causing others from across the Spider-Verse to be inadvertently transported to his dimension.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+    "runtimeMinutes": 117,
+    "directors": [
+      "Bob Persichetti",
+      "Peter Ramsey",
+      "Rodney Rothman"
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-1396",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 1396,
+    "title": "Breaking Bad",
+    "releaseDate": "2008-01-20T00:00:00.000Z",
+    "year": 2008,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "originalTitle": "Breaking Bad",
+    "overview": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+    "seasonCount": 5,
+    "episodeCount": 62,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 7,
+        "airDate": "2008-01-20T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 13,
+        "airDate": "2009-03-08T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 13,
+        "airDate": "2010-03-21T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 13,
+        "airDate": "2011-07-17T00:00:00.000Z"
+      },
+      {
+        "number": 5,
+        "episodeCount": 16,
+        "airDate": "2012-07-15T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-1399",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 1399,
+    "title": "Game of Thrones",
+    "releaseDate": "2011-04-17T00:00:00.000Z",
+    "year": 2011,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Action & Adventure"
+    ],
+    "originalTitle": "Game of Thrones",
+    "overview": "Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north. Amidst the war, a neglected military order of misfits, the Night's Watch, is all that stands between the realms of men and icy horrors beyond.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+    "seasonCount": 8,
+    "episodeCount": 73,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 10,
+        "airDate": "2011-04-17T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 10,
+        "airDate": "2012-04-01T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 10,
+        "airDate": "2013-03-31T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 10,
+        "airDate": "2014-04-06T00:00:00.000Z"
+      },
+      {
+        "number": 5,
+        "episodeCount": 10,
+        "airDate": "2015-04-12T00:00:00.000Z"
+      },
+      {
+        "number": 6,
+        "episodeCount": 10,
+        "airDate": "2016-04-24T00:00:00.000Z"
+      },
+      {
+        "number": 7,
+        "episodeCount": 7,
+        "airDate": "2017-07-16T00:00:00.000Z"
+      },
+      {
+        "number": 8,
+        "episodeCount": 6,
+        "airDate": "2019-04-14T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-94605",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 94605,
+    "title": "Arcane",
+    "releaseDate": "2021-11-06T00:00:00.000Z",
+    "year": 2021,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "originalTitle": "Arcane",
+    "overview": "Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg",
+    "seasonCount": 2,
+    "episodeCount": 18,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 9,
+        "airDate": "2021-11-06T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 9,
+        "airDate": "2024-11-09T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-95396",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 95396,
+    "title": "Severance",
+    "releaseDate": "2022-02-17T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "originalTitle": "Severance",
+    "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+    "seasonCount": 3,
+    "episodeCount": 19,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 9,
+        "airDate": "2022-02-17T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 10,
+        "airDate": "2025-01-16T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 0,
+        "airDate": null
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-136315",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 136315,
+    "title": "The Bear",
+    "releaseDate": "2022-06-23T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "originalTitle": "The Bear",
+    "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+    "seasonCount": 5,
+    "episodeCount": 46,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 8,
+        "airDate": "2022-06-23T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 10,
+        "airDate": "2023-06-22T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 10,
+        "airDate": "2024-06-26T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 10,
+        "airDate": "2025-06-25T00:00:00.000Z"
+      },
+      {
+        "number": 5,
+        "episodeCount": 8,
+        "airDate": "2026-06-25T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-87108",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 87108,
+    "title": "Chernobyl",
+    "releaseDate": "2019-05-06T00:00:00.000Z",
+    "year": 2019,
+    "genres": [
+      "Drama"
+    ],
+    "originalTitle": "Chernobyl",
+    "overview": "The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save Europe from unimaginable disaster.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg",
+    "seasonCount": 1,
+    "episodeCount": 5,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 5,
+        "airDate": "2019-05-06T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-67070",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 67070,
+    "title": "Fleabag",
+    "releaseDate": "2016-07-21T00:00:00.000Z",
+    "year": 2016,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "originalTitle": "Fleabag",
+    "overview": "A portrait into the mind of a dry-witted, sexual, angry, porn-watching, grief-riddled woman, trying to make sense of the world. As she hurls herself headlong at modern living, Fleabag is thrown roughly up against the walls of contemporary London, with all its frenetic energy, late nights, and bright lights.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/hXdQ4MWsEOX6qg6VydKrLb3YJ4g.jpg",
+    "seasonCount": 2,
+    "episodeCount": 12,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 6,
+        "airDate": "2016-07-21T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 6,
+        "airDate": "2019-03-04T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-76331",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 76331,
+    "title": "Succession",
+    "releaseDate": "2018-06-03T00:00:00.000Z",
+    "year": 2018,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "originalTitle": "Succession",
+    "overview": "Follow the lives of the Roy family as they contemplate their future once their aging father begins to step back from the media and entertainment conglomerate they control.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/d87JXX3DLkRJMfm5StCmmnmhHuX.jpg",
+    "seasonCount": 4,
+    "episodeCount": 39,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 10,
+        "airDate": "2018-06-03T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 10,
+        "airDate": "2019-08-11T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 9,
+        "airDate": "2021-10-17T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 10,
+        "airDate": "2023-03-26T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-60059",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 60059,
+    "title": "Better Call Saul",
+    "releaseDate": "2015-02-08T00:00:00.000Z",
+    "year": 2015,
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "originalTitle": "Better Call Saul",
+    "overview": "Six years before Saul Goodman meets Walter White. We meet him when the man who will become Saul Goodman is known as Jimmy McGill, a small-time lawyer searching for his destiny, and, more immediately, hustling to make ends meet. Working alongside, and, often, against Jimmy, is “fixer” Mike Ehrmantraut. The series tracks Jimmy’s transformation into Saul Goodman, the man who puts “criminal” in “criminal lawyer\".",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/rfxryDIv8huejujg4JueDJx8zCz.jpg",
+    "seasonCount": 6,
+    "episodeCount": 63,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 10,
+        "airDate": "2015-02-08T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 10,
+        "airDate": "2016-02-15T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 10,
+        "airDate": "2017-04-10T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 10,
+        "airDate": "2018-08-06T00:00:00.000Z"
+      },
+      {
+        "number": 5,
+        "episodeCount": 10,
+        "airDate": "2020-02-23T00:00:00.000Z"
+      },
+      {
+        "number": 6,
+        "episodeCount": 13,
+        "airDate": "2022-04-18T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-126308",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 126308,
+    "title": "Shōgun",
+    "releaseDate": "2024-02-27T00:00:00.000Z",
+    "year": 2024,
+    "genres": [
+      "Drama",
+      "War & Politics"
+    ],
+    "originalTitle": "Shōgun",
+    "overview": "In Japan in the year 1600, at the dawn of a century-defining civil war, Lord Yoshii Toranaga is fighting for his life as his enemies on the Council of Regents unite against him, when a mysterious European ship is found marooned in a nearby fishing village.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/bwSmgmd90hCWwqOKQYTEraeOZhJ.jpg",
+    "seasonCount": 1,
+    "episodeCount": 10,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 10,
+        "airDate": "2024-02-27T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-2316",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 2316,
+    "title": "The Office",
+    "releaseDate": "2005-03-24T00:00:00.000Z",
+    "year": 2005,
+    "genres": [
+      "Comedy"
+    ],
+    "originalTitle": "The Office",
+    "overview": "The everyday lives of office employees in the Scranton, Pennsylvania branch of the fictional Dunder Mifflin Paper Company.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/bY2J2Jq8rSrKm5xCFtzYzqFh44o.jpg",
+    "seasonCount": 9,
+    "episodeCount": 186,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 6,
+        "airDate": "2005-03-24T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 22,
+        "airDate": "2005-09-20T00:00:00.000Z"
+      },
+      {
+        "number": 3,
+        "episodeCount": 23,
+        "airDate": "2006-09-21T00:00:00.000Z"
+      },
+      {
+        "number": 4,
+        "episodeCount": 14,
+        "airDate": "2007-09-27T00:00:00.000Z"
+      },
+      {
+        "number": 5,
+        "episodeCount": 26,
+        "airDate": "2008-09-25T00:00:00.000Z"
+      },
+      {
+        "number": 6,
+        "episodeCount": 24,
+        "airDate": "2009-09-17T00:00:00.000Z"
+      },
+      {
+        "number": 7,
+        "episodeCount": 24,
+        "airDate": "2010-09-23T00:00:00.000Z"
+      },
+      {
+        "number": 8,
+        "episodeCount": 24,
+        "airDate": "2011-09-22T00:00:00.000Z"
+      },
+      {
+        "number": 9,
+        "episodeCount": 23,
+        "airDate": "2012-09-20T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-106379",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 106379,
+    "title": "Fallout",
+    "releaseDate": "2024-04-10T00:00:00.000Z",
+    "year": 2024,
+    "genres": [
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "originalTitle": "Fallout",
+    "overview": "The story of haves and have-nots in a world in which there's almost nothing left to have. 200 years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated hellscape their ancestors left behind — and are shocked to discover an incredibly complex, gleefully weird, and highly violent universe waiting for them.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/coaPCIqQBPUZsOnJcWZxhaORcDT.jpg",
+    "seasonCount": 2,
+    "episodeCount": 16,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 8,
+        "airDate": "2024-04-10T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 8,
+        "airDate": "2025-12-16T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  },
+  {
+    "mediaKey": "tv-83867",
+    "type": "TV",
+    "source": "TMDB",
+    "externalId": 83867,
+    "title": "Andor",
+    "releaseDate": "2022-09-21T00:00:00.000Z",
+    "year": 2022,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure",
+      "War & Politics"
+    ],
+    "originalTitle": "Andor",
+    "overview": "In an era filled with danger, deception and intrigue, Cassian Andor will discover the difference he can make in the struggle against the tyrannical Galactic Empire. He embarks on a path that is destined to turn him into a rebel hero.",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/khZqmwHQicTYoS7Flreb9EddFZC.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/ajztm40qDPqMONaSJhQ2PaNe2Xd.jpg",
+    "seasonCount": 2,
+    "episodeCount": 24,
+    "seasons": [
+      {
+        "number": 1,
+        "episodeCount": 12,
+        "airDate": "2022-09-21T00:00:00.000Z"
+      },
+      {
+        "number": 2,
+        "episodeCount": 12,
+        "airDate": "2025-04-22T00:00:00.000Z"
+      }
+    ],
+    "originalLanguage": "en"
+  }
+]
