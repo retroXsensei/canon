@@ -66,7 +66,12 @@ function Hero({ media, onLog, viewerLog }) {
             </div>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" className="btn btn-primary" onClick={onLog}>
+            {media.playable && (
+              <Link to={`/play/${media.playable.slug}`} className="btn btn-play">
+                Play in Canon
+              </Link>
+            )}
+            <button type="button" className={`btn ${media.playable ? 'btn-ghost' : 'btn-primary'}`} onClick={onLog}>
               {!user ? 'Log in to track this' : viewerLog ? 'Edit your log' : `Add to your ${TYPES[media.type].label.toLowerCase()} shelf`}
             </button>
             {viewerLog && (

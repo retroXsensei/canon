@@ -53,17 +53,18 @@ ApiCache (standalone, TTL)          sessions (connect-mongo, TTL)
 |---|---|---|
 | `mediaKey` | String | required, unique, `^(game\|movie\|tv)-\d+$` |
 | `type` | `'GAME'\|'MOVIE'\|'TV'` | discriminator key |
-| `source` | `'RAWG'\|'TMDB'` | GAME→RAWG, MOVIE/TV→TMDB |
+| `source` | `'RAWG'\|'TMDB'\|'CANON'` | GAME→RAWG, MOVIE/TV→TMDB. `CANON` = a self-hosted arcade game with no upstream record (see `playable`) |
 | `externalId` | Number | required |
 | `title` | String | required, ≤ 300 |
 | `originalTitle` | String \| null | ≤ 300 |
 | `releaseDate` | Date \| null | |
 | `year` | Number \| null | derived from `releaseDate` in `pre('validate')` |
 | `overview` | String | ≤ 2000 (truncated on ingest) |
-| `posterUrl` | String \| null | absolute `https://` URL or `null`. Never an empty string |
+| `posterUrl` | String \| null | absolute `https://` URL or `null`. Never an empty string. Arcade entries may use a self-hosted cover: `^/assets/arcade/[a-z0-9-]+\.(webp\|png\|jpg)$` |
 | `backdropUrl` | String \| null | same |
 | `genres` | [String] | ≤ 10 |
 | `syncedAt` | Date | last successful upstream fetch. Used for the 7-day staleness check |
+| `playable` | subdoc \| absent | Canon Arcade only. `{ slug: ^[a-z0-9-]{2,40}$, entryUrl: "/arcade/<slug>/index.html" (must match slug), controls: [String] (1–8, each ≤ 80), license: String ≤ 40 (SPDX id), author: String ≤ 120, repoUrl: https:// URL }`, all required. An item with `playable` is never refreshed from upstream |
 
 > ⚠️ **No field may be named `language`.** MongoDB text indexes treat it as a per-document language override, and invalid values make inserts fail. Store TMDB's value as `originalLanguage`.
 
@@ -79,6 +80,7 @@ ApiCache (standalone, TTL)          sessions (connect-mongo, TTL)
 |---|---|
 | `{ mediaKey: 1 }` unique | every API lookup + idempotent upsert target |
 | `{ type: 1, releaseDate: -1 }` | browse/filter by type, newest first |
+| `{ 'playable.slug': 1 }` unique, partial (`playable.slug` exists) | `GET /api/media/playable` and `/play/:slug` lookups |
 | **Text** `{ title: 'text', originalTitle: 'text', genres: 'text', overview: 'text' }`, weights `{ title: 10, originalTitle: 5, genres: 2, overview: 1 }`, `default_language: 'english'`, name `media_text` | cross-media search (one text index per collection: this is it) |
 
 **Upstream validation.** TMDB and RAWG responses are untrusted. `services/tmdb.js` and `services/rawg.js` normalise them into the shape above: wrong types become `null`, posters that aren't `https` become `null`, strings are trimmed and truncated. The model's validators then run on upsert (`runValidators: true`).
@@ -268,6 +270,7 @@ The results of `explain('executionStats')` for search, profile tabs and the lead
 |---|---|
 | `media.json` | ~60 normalised `MediaItem` docs (all hub items + popular titles across 3 types), captured by `seed:snapshot` |
 | `franchises.json` | 4 hubs referencing `mediaKey`s, resolved to ObjectIds at seed time |
+| `arcade.json` | Hand-written `Game` docs for the Canon Arcade (`source: 'CANON'`, `playable` set, covers under `/assets/arcade/`). `mediaKey`s use the reserved range `game-9000000001`+, far above any RAWG id. Inserted after the generated activity, so the PRNG output for `media.json` is unchanged and no demo user has logged them yet |
 | `users.json` | 8 demo users (incl. `demo`). Passwords come from `DEMO_PASSWORD` and are hashed at seed time |
 | _(generated)_ | Logs, reviews, likes and lists are generated in `seed.js` by a seeded PRNG (deterministic). Dates are **offsets from now**, so trending stays alive on any demo date |
 | `../signals.fallback.json` | Fallback `ScrapedSignal` docs keyed by `mediaKey`: at least 1 per seeded item, using real captured editorial excerpts (≤ 300 chars) with source, URL and score. `matchMethod: 'CURATED'`, `status: 'FALLBACK'` |

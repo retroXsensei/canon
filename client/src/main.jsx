@@ -13,6 +13,8 @@ const MediaPage = lazy(() => import('./pages/MediaPage.jsx'));
 const FranchisesPage = lazy(() => import('./pages/FranchisesPage.jsx'));
 const FranchisePage = lazy(() => import('./pages/FranchisePage.jsx'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage.jsx'));
+const ArcadePage = lazy(() => import('./pages/ArcadePage.jsx'));
+const PlayPage = lazy(() => import('./pages/PlayPage.jsx'));
 const LoginPage = lazy(() => import('./pages/AuthPages.jsx').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('./pages/AuthPages.jsx').then((m) => ({ default: m.RegisterPage })));
 
@@ -29,6 +31,8 @@ createRoot(document.getElementById('root')).render(
               <Route path="franchises" element={<FranchisesPage />} />
               <Route path="franchises/:slug" element={<FranchisePage />} />
               <Route path="profile/:username" element={<ProfilePage />} />
+              <Route path="arcade" element={<ArcadePage />} />
+              <Route path="play/:slug" element={<PlayPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
               <Route path="*" element={<NotFoundPage />} />

@@ -10,11 +10,13 @@ const fixture = (path) => JSON.parse(readFileSync(new URL(`../data/${path}`, imp
 const media = fixture('seed/media.json');
 const franchises = fixture('seed/franchises.json');
 const signals = fixture('signals.fallback.json');
+const arcade = fixture('seed/arcade.json');
 
 const PASSWORD = 'seed-test-password';
 const count = async () => ({
   users: await User.countDocuments(),
-  media: await MediaItem.countDocuments(),
+  media: await MediaItem.countDocuments({ source: { $ne: 'CANON' } }),
+  arcade: await MediaItem.countDocuments({ source: 'CANON' }),
   logs: await LogEntry.countDocuments(),
   reviews: await Review.countDocuments(),
   lists: await CustomList.countDocuments(),
@@ -49,6 +51,14 @@ describe('offline seed', () => {
     expect(c.lists).toBeGreaterThanOrEqual(3);
     const withSignal = await ScrapedSignal.distinct('mediaId');
     expect(withSignal).toHaveLength(media.length);
+  });
+
+  it('adds the Canon Arcade games as playable, self-hosted items with no generated activity', async () => {
+    expect(first.arcade).toBe(arcade.length);
+    const games = await MediaItem.find({ source: 'CANON' }).lean();
+    expect(games.map((g) => g.playable.slug).sort()).toEqual(arcade.map((g) => g.playable.slug).sort());
+    for (const g of games) expect(g.playable.entryUrl).toBe(`/arcade/${g.playable.slug}/index.html`);
+    expect(await LogEntry.countDocuments({ mediaId: { $in: games.map((g) => g._id) } })).toBe(0);
   });
 
   it('is idempotent: a second run gives the same counts', async () => {

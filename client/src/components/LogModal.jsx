@@ -38,15 +38,17 @@ function StarInput({ value, onChange, disabled, fieldProps }) {
   );
 }
 
-function initialState(media, log, review) {
+function initialState(media, log, review, addHours) {
   const p = log?.progress ?? {};
+  // An arcade session adds its time to the hours already logged (to 0.1 h, at least 0.1 h once played).
+  const hours = (p.hoursPlayed ?? 0) + (addHours > 0 ? Math.max(0.1, addHours) : 0);
   return {
     status: log?.status ?? (media.type === 'MOVIE' ? 'COMPLETED' : 'IN_PROGRESS'),
     rating: log?.rating ?? 0,
     startedOn: log?.startedOn ?? '',
     finishedOn: log?.finishedOn ?? '',
     platform: p.platform ?? '',
-    hours: p.hoursPlayed ? String(p.hoursPlayed) : '',
+    hours: hours ? String(Math.round(hours * 10) / 10) : '',
     watchedOn: p.lastWatchedOn ?? '',
     rewatch: p.rewatchCount ? String(p.rewatchCount) : '',
     season: String(p.currentSeason ?? media.details.seasons?.[0]?.number ?? 1),
@@ -72,10 +74,10 @@ function buildBody(s, type) {
   return body;
 }
 
-function LogForm({ media, log, review, onSaved, onClose }) {
+function LogForm({ media, log, review, addHours, onSaved, onClose }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const [s, setS] = useState(() => initialState(media, log, review));
+  const [s, setS] = useState(() => initialState(media, log, review, addHours));
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState(/** @type {string|null} */ (null));
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -248,12 +250,12 @@ function LogForm({ media, log, review, onSaved, onClose }) {
 
 /**
  * Quick log: one PUT upserts the viewer's single log for this item; an optional review rides along.
- * @param {{ open: boolean, onClose: () => void, media: object, log: object|null, review?: object|null, onSaved: (log: object|null) => void }} props
+ * @param {{ open: boolean, onClose: () => void, media: object, log: object|null, review?: object|null, addHours?: number, onSaved: (log: object|null) => void }} props
  */
-export function LogModal({ open, onClose, media, log, review = null, onSaved }) {
+export function LogModal({ open, onClose, media, log, review = null, addHours = 0, onSaved }) {
   return (
     <Modal open={open} onClose={onClose} title={`${log ? 'Edit' : 'Log'} ${media?.title ?? ''}`}>
-      {media && <LogForm media={media} log={log} review={review} onSaved={onSaved} onClose={onClose} />}
+      {media && <LogForm media={media} log={log} review={review} addHours={addHours} onSaved={onSaved} onClose={onClose} />}
     </Modal>
   );
 }

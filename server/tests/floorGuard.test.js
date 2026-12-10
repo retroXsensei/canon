@@ -24,6 +24,11 @@ describe('floor-guard lineViolations', () => {
     expect(lineViolations('server/app.js', j('it.', 'skip is only a problem in tests'))).toEqual([]);
     expect(lineViolations('server/tests/a.test.js', j("expect(lineViolations('x', 'SESSION_SECRET=", "')).toEqual([]);"))).toEqual([]);
   });
+
+  it('skips code rules in vendored arcade games but still scans them for secrets', () => {
+    expect(lineViolations('client/public/arcade/hexgl/launch.js', j('console.', 'log("x"); // TO', 'DO'))).toEqual([]);
+    expect(lineViolations('client/public/arcade/hexgl/launch.js', j('const k = "mongodb://admin:', 'hunter2@db:27017/x"'))).toEqual(['secret-in-source']);
+  });
 });
 
 describe('floor-guard diffFindings', () => {

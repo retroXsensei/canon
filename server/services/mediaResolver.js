@@ -25,7 +25,8 @@ export async function upsertMedia(data) {
 export async function resolveMedia(mediaKey, config) {
   if (!isMediaKey(mediaKey)) throw notFound('Media');
   const existing = await MediaItem.findOne({ mediaKey });
-  const fresh = existing && Date.now() - existing.syncedAt.getTime() < STALE_MS;
+  // Arcade games have no upstream record (SPEC §7.5), so they never go stale.
+  const fresh = existing && (existing.source === 'CANON' || Date.now() - existing.syncedAt.getTime() < STALE_MS);
   if (fresh) return { media: existing, isStale: false };
   if (config.offlineMode) {
     if (existing) return { media: existing, isStale: true };

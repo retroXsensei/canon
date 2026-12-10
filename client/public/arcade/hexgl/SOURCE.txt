@@ -1,0 +1,14 @@
+HexGL
+
+Author:   Thibaut Despoulain (BKcore)
+Upstream: https://github.com/BKcore/HexGL
+Commit:   6addc95a2fce3bf05f4d751823cc054c61a16d68
+License:  MIT (see LICENSE in this folder)
+
+Vendored unmodified for Canon Arcade, except:
+- removed the Google Analytics snippet and pointed the favicon at the local copy (offline-safe);
+- dropped package.zip, Firefox OS manifests, cache.appcache, libs/Editor* and libs/Three.r53.js (unused by index.html);
+- audio/*.ogg renamed to audio/*.dat (same Ogg Vorbis bytes; bkcore/hexgl/tracks/Cityscape.js updated) so
+  download managers such as IDM that capture .ogg URLs can't swallow the requests.
+
+Sound effects and music have their own credits (CC BY 3.0 / public domain): see audio/LICENSE (file names there say .ogg).

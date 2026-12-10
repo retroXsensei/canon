@@ -30,24 +30,40 @@ const userSchema = new Schema(
 export const User = model('User', userSchema);
 
 // ── mediaitems (discriminated by type) ──────────────────────────────────────
+const ARCADE_COVER = /^\/assets\/arcade\/[a-z0-9-]+\.(webp|png|jpg)$/;
+const posterUrl = { validator: (v) => httpsOrNull.validator(v) || ARCADE_COVER.test(v), message: '{PATH} must be an https:// URL or an /assets/arcade/ cover' };
+// Canon Arcade: a vendored open-source game served from client/public/arcade/<slug>/ (SPEC §5).
+const playableSchema = new Schema(
+  {
+    slug: { type: String, required: true, match: /^[a-z0-9-]{2,40}$/ },
+    entryUrl: { type: String, required: true, validate: { validator: function (v) { return v === `/arcade/${this.slug}/index.html`; }, message: 'entryUrl must be /arcade/<slug>/index.html' } },
+    controls: { type: [{ type: String, trim: true, maxlength: 80 }], validate: { validator: (arr) => arr.length >= 1 && arr.length <= 8, message: '1–8 control hints' } },
+    license: { type: String, required: true, trim: true, maxlength: 40 },
+    author: { type: String, required: true, trim: true, maxlength: 120 },
+    repoUrl: { type: String, required: true, validate: httpsOrNull },
+  },
+  { _id: false, strict: 'throw' },
+);
 const mediaSchema = new Schema(
   {
     mediaKey: { type: String, required: true, unique: true, match: /^(game|movie|tv)-[1-9]\d{0,9}$/ },
-    source: { type: String, enum: ['RAWG', 'TMDB'], required: true },
+    source: { type: String, enum: ['RAWG', 'TMDB', 'CANON'], required: true },
     externalId: { type: Number, required: true },
     title: { type: String, required: true, maxlength: 300 },
     originalTitle: nullableString(300),
     releaseDate: { type: Date, default: null },
     year: { type: Number, default: null },
     overview: { type: String, default: '', maxlength: 2000 },
-    posterUrl: { type: String, default: null, validate: httpsOrNull },
-    backdropUrl: { type: String, default: null, validate: httpsOrNull },
+    posterUrl: { type: String, default: null, validate: posterUrl },
+    backdropUrl: { type: String, default: null, validate: posterUrl },
     genres: { type: [String], validate: maxItems(10) },
     syncedAt: { type: Date, default: Date.now },
+    playable: { type: playableSchema, default: undefined },
   },
   { ...opts, discriminatorKey: 'type' },
 );
 mediaSchema.index({ type: 1, releaseDate: -1 });
+mediaSchema.index({ 'playable.slug': 1 }, { unique: true, partialFilterExpression: { 'playable.slug': { $exists: true } } });
 // MongoDB treats a field named `language` as a per-document text-index language override; point it at a field we never write.
 mediaSchema.index(
   { title: 'text', originalTitle: 'text', genres: 'text', overview: 'text' },

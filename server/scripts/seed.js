@@ -214,10 +214,15 @@ export async function seedDatabase({ password = DEFAULT_DEMO_PASSWORD, now = new
     { userId: users[5]._id, title: 'Sci-fi essentials', description: '', isPublic: true, items: ['movie-603', 'movie-335984', 'movie-329865', 'movie-438631', 'movie-157336'].filter((k) => byKey.has(k)).map((k) => ({ mediaId: key(k), note: '' })) },
   ]);
 
+  // Canon Arcade games go in last: the PRNG above never sees them, so the generated activity stays identical.
+  await MEDIA_MODELS.GAME.insertMany(readJson('seed/arcade.json').map((m) => ({ ...m, syncedAt: now })));
+
   const counts = {};
   for (const [name, Model] of Object.entries({ users: User, media: MediaItem, logs: LogEntry, reviews: Review, lists: CustomList, hubs: FranchiseHub, signals: ScrapedSignal })) {
     counts[name] = await Model.countDocuments();
   }
+  counts.arcade = await MediaItem.countDocuments({ source: 'CANON' }); // reported apart from the catalogue
+  counts.media -= counts.arcade;
   return counts;
 }
 

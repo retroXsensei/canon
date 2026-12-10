@@ -108,6 +108,8 @@ Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned
 
 **F11. Leaderboards.** The home page leaderboard has a **Trending / Ranked** toggle and a type filter (All, Games, Movies, TV). Each row shows rank, poster, score and a "why" tooltip with the component breakdown. The algorithm is explained on the page itself.
 
+**F13. Play in Canon.** `/arcade` (navbar link, plus a strip on `/`) lists the self-hosted open-source games. A game's media page shows a primary "Play in Canon" button → `/play/:slug` runs it in a sandboxed iframe with a session timer that counts only while the tab is visible. "Finish & Log Session" opens the LogModal with the played time added to the viewer's hours (rounded to 0.1 h); guests are sent to `/login?next=/play/:slug` instead. Saving is the usual `PUT /api/logs/:mediaKey` upsert.
+
 **F12. Offline demo.** With `OFFLINE_MODE=true`, or with no network: seed → run → flows F1–F11 work on seeded data. External search returns local results only and shows the notice "External search unavailable offline".
 
 ---
@@ -122,7 +124,11 @@ Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned
 | `/franchises/:slug` | Hub detail + live completion bar | public (progress needs auth) |
 | `/profile/:username` | Profile: Recharts stats, shelf (filter/sort), lists, Compare Taste panel | public (compare needs auth) |
 | `/login`, `/register` | Auth forms (redirect away if already logged in) | guest |
+| `/arcade` | Canon Arcade: every playable open-source game (`GET /media/playable`) | public |
+| `/play/:slug` | Theater: sandboxed same-origin `<iframe src="/arcade/<slug>/index.html">`, session timer, controls, fullscreen, restart, "Finish & Log Session" (opens LogModal with the played time added to hours), license + upstream credit | public (logging needs auth) |
 | `*` | 404 page | — |
+
+**Arcade games** are vendored static builds under `client/public/arcade/<slug>/`, each with its upstream `LICENSE` and a `SOURCE.txt` (author, repo, commit, local changes). They make no third-party requests (analytics, ads and CDN tags are stripped). The iframe uses `sandbox="allow-scripts allow-same-origin allow-pointer-lock"` + `allow="fullscreen; autoplay"` (pointer lock comes from the sandbox token; Chrome rejects `pointer-lock` as an `allow` feature): no top navigation, popups or forms, while `allow-same-origin` keeps the games' `localStorage` high scores working (safe only because the code is vendored and reviewed, never user-supplied). It is same-origin with the client (Vite on :5173). The API's Helmet headers (`X-Frame-Options: SAMEORIGIN`, CSP `frame-ancestors 'self'`) apply to `/api` only and do not affect the game pages.
 
 Deferred from V1 UI (the API endpoints exist): a separate `/search` page and `/leaderboard` page (both folded into `/`), list detail and list editor pages, `/settings`, and a standalone compare route (now a panel on the profile).
 
@@ -201,9 +207,17 @@ All of them are visible through `GET /api/auth/me`, which makes the "session var
     | { platforms: ["PC","PS5"], developers: ["CD PROJEKT RED"], avgPlaytimeHours: 46 }   // GAME
     | { runtimeMinutes: 136, directors: ["Lana Wachowski","Lilly Wachowski"] }            // MOVIE
     | { seasonCount: 2, episodeCount: 16, seasons: [{ number: 1, episodeCount: 9 }] },     // TV
+  playable: Playable | null,                        // set only for Canon Arcade games
   community: { ratingAvg: 8.4 | null, ratingCount: 31, logCount: 57, reviewCount: 12 },
   franchises: [{ slug: "the-witcher", name: "The Witcher" }],
   viewerLog: LogEntry | null }                      // null when logged out or not logged
+
+/** Playable (Canon Arcade) */
+{ slug: "hexgl", entryUrl: "/arcade/hexgl/index.html", controls: ["Arrow keys: steer and throttle", …],
+  license: "MIT", author: "Thibaut Despoulain (BKcore)", repoUrl: "https://github.com/BKcore/HexGL" }
+
+/** PlayableGame = MediaSummary + */
+{ overview: "…", playable: Playable }
 
 /** LogEntry */
 { id, mediaKey, type, status, rating: 1..10 | null,
@@ -278,6 +292,8 @@ Rate limit: 10 requests / 15 min / IP on `register` + `login`.
 | `GET /media/:mediaKey/reviews` | `sort=popular\|recent`, `page`, `pageSize` | `200 Paginated<Review>` | |
 | `POST /media/:mediaKey/reviews` | `{ body, containsSpoilers }` | `201 Review` | auth. 409 with `details.reviewId` if one already exists |
 | `GET /media/:mediaKey/signals` | — | `200 { data: Signal[] }` (newest first, max 5. Shape in §8.3) | read-only, never scrapes inline |
+| `GET /media/playable` | — | `200 { data: PlayableGame[] }` (sorted by title, not paginated: the arcade is a small fixed set) | only items with `playable`. Declared before `/:mediaKey` |
+| `GET /media/playable/:slug` | — | `200 PlayableGame` | 404 for an unknown or malformed slug. `/play/:slug` uses it to find the `mediaKey` |
 
 **Search rules**
 - `local`: MongoDB `$text` over `MediaItem`, sorted by `{ score: { $meta: "textScore" } }`. Franchises come from `FranchiseHub` `$text` (max 5, page 1 only).
@@ -290,6 +306,7 @@ Rate limit: 10 requests / 15 min / IP on `register` + `login`.
 - Stale or missing → fetch upstream (8 s timeout) → validate the shape → upsert → serve.
 - Upstream fails with a cached copy → serve it with `isStale: true`.
 - Upstream fails with no copy → `503`.
+- Arcade items (`source: 'CANON'`, have `playable`) have no upstream record: they are always served from MongoDB and never refreshed.
 
 ### 7.6 Logs: `/api/logs` (all auth)
 

@@ -7,7 +7,8 @@ const browserGlobals = Object.fromEntries(
 );
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**'] },
+  // public/arcade/** is vendored third-party game code (see each game's SOURCE.txt), served as-is.
+  { ignores: ['dist/**', 'node_modules/**', 'public/arcade/**'] },
   js.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat['jsx-runtime'],

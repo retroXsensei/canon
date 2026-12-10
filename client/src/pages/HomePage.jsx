@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { SearchBar } from '../components/SearchBar.jsx';
 import { Leaderboard } from '../components/Leaderboard.jsx';
+import { ArcadeStrip } from '../components/ArcadeStrip.jsx';
 
 export default function HomePage() {
   const { user } = useAuth();
@@ -51,6 +52,7 @@ export default function HomePage() {
           </div>
         </motion.div>
       </section>
+      <ArcadeStrip />
       <Leaderboard />
     </>
   );

@@ -1,0 +1,10 @@
+Astray
+
+Author:   Rye Terrell (wwwtyro)
+Upstream: https://github.com/wwwtyro/Astray
+Commit:   d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0
+License:  Unlicense (public domain) (see License.md in this folder)
+
+Vendored unmodified for Canon Arcade, except:
+- index.html loads ball.png, concrete.png and brick.png relative to the page instead of from the
+  site root (upstream assumes it is served at "/").

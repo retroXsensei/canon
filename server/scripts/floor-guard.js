@@ -24,6 +24,8 @@ const isTest = (f) => /\.(test|spec)\.|(^|\/)tests\//.test(f);
 const isConstraints = (f) => /CONSTRAINTS\.md$/.test(f);
 // console.log is fine in CLI scripts and tests (eslint allows it there too).
 const consoleAllowed = (f) => /(^|\/)(scripts|tests)\//.test(f);
+// Third-party open-source games served as-is (SPEC §5 /arcade): our code rules don't apply, the secret scan still does.
+const isVendored = (f) => /(^|\/)client\/public\/arcade\//.test(f);
 const IGNORED_DIRS = new Set(['node_modules', 'coverage', 'dist', '.git', '.claude']);
 const isEnvFile = (f) => /(^|\/)\.env(\.|$)|\.env$/.test(f) && !f.endsWith('.env.example');
 
@@ -37,7 +39,7 @@ export function lineViolations(file, text) {
   if (file === SELF || isEnvFile(file) || !TEXT.test(file)) return [];
   const rules = [];
   if (SECRETS.some((re) => re.test(text))) rules.push('secret-in-source');
-  if (!CODE.test(file)) return rules;
+  if (!CODE.test(file) || isVendored(file)) return rules;
   if (SUPPRESSIONS.test(text)) rules.push('silenced-checker');
   if (STUBS.test(text)) rules.push('unfinished-work');
   if (isTest(file) && SKIPS.test(text)) rules.push('test-made-easier');

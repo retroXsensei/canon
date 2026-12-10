@@ -18,13 +18,16 @@ function SiteHeader() {
   const { ready, user, logout } = useAuth();
   const navigate = useNavigate();
   const navClass = ({ isActive }) =>
-    `inline-flex min-h-11 items-center whitespace-nowrap rounded-[8px] px-2.5 text-sm transition-colors duration-150 ${isActive ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`;
+    `inline-flex min-h-11 items-center whitespace-nowrap rounded-[8px] px-2 text-sm transition-colors sm:px-2.5 duration-150 ${isActive ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
-      <div className="wrap flex h-16 items-center justify-between gap-3">
+      <div className="wrap flex h-16 items-center justify-between gap-2 sm:gap-3">
         <Brand />
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3">
+        <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-3">
+          <NavLink to="/arcade" className={navClass}>
+            Arcade
+          </NavLink>
           <NavLink to="/franchises" className={navClass}>
             Franchises
           </NavLink>
@@ -51,7 +54,7 @@ function SiteHeader() {
               <NavLink to="/login" className={navClass}>
                 Log in
               </NavLink>
-              <Link to="/register" className="btn btn-primary min-h-11 whitespace-nowrap px-3 text-sm">
+              <Link to="/register" className="btn btn-primary min-h-11 whitespace-nowrap px-2.5 text-sm sm:px-3">
                 Join Canon
               </Link>
             </>

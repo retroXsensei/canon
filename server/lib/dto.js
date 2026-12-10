@@ -19,14 +19,20 @@ const DETAILS = {
   TV: (m) => ({ seasonCount: m.seasonCount ?? 0, episodeCount: m.episodeCount ?? 0, seasons: (m.seasons ?? []).map((s) => ({ number: s.number, episodeCount: s.episodeCount })) }),
 };
 
+const toPlayable = (p) => (p ? { slug: p.slug, entryUrl: p.entryUrl, controls: [...p.controls], license: p.license, author: p.author, repoUrl: p.repoUrl } : null);
+
 export const toMediaDetail = (m, extra) => ({
   ...toMediaSummary(m),
   overview: m.overview ?? '',
   releaseDate: isoDay(m.releaseDate),
   backdropUrl: m.backdropUrl ?? null,
   details: DETAILS[m.type](m),
+  playable: toPlayable(m.playable),
   ...extra,
 });
+
+/** SPEC §7.2 PlayableGame */
+export const toPlayableGame = (m) => ({ ...toMediaSummary(m), overview: m.overview ?? '', playable: toPlayable(m.playable) });
 
 const PROGRESS = {
   GAME: (l) => ({ platform: l.platform ?? null, hoursPlayed: l.hoursPlayed ?? 0 }),

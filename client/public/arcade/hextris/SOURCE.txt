@@ -1,0 +1,11 @@
+Hextris
+
+Author:   Logan Engstrom, Garrett Finucane, Noah Moroze, Michael Yang
+Upstream: https://github.com/Hextris/hextris
+Commit:   3f4847dc8fd7dab3d1c87e6324b9159d92fbd396
+License:  GPL-3.0 (see LICENSE.md in this folder)
+
+Vendored unmodified for Canon Arcade, except:
+- removed Google Analytics (index.html, js/initialization.js), the AdSense tag, the remote
+  hextris.io/a.js loader (js/main.js) and the Google Fonts link; deleted the empty a.js and CNAME;
+- js/initialization.js saves on "pagehide" instead of jQuery .unload() (Chrome blocks unload listeners).

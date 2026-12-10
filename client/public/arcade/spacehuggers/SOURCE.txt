@@ -1,0 +1,9 @@
+Space Huggers
+
+Author:   Frank Force (KilledByAPixel)
+Upstream: https://github.com/KilledByAPixel/SpaceHuggers
+Commit:   c31a5aaa116842bed4b7385921eaef54dea9681d
+License:  GPL-3.0 (see LICENSE in this folder)
+
+Vendored unmodified for Canon Arcade, except:
+- nothing; the full source is included as published.

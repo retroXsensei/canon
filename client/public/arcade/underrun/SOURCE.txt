@@ -1,0 +1,10 @@
+UNDERRUN
+
+Author:   Dominic Szablewski (phoboslab)
+Upstream: https://github.com/phoboslab/underrun
+Commit:   f933e29152d7fc1ca61d4b3eaa8b29551d7d7a62
+License:  MIT (see LICENSE.md in this folder)
+
+Vendored unmodified for Canon Arcade, except:
+- index.html is the upstream index-debug.html (loads source/*.js directly, no build step);
+- dropped build.sh, shrinkit.js, package.json and build/ (js13k packing tools).

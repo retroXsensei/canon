@@ -129,6 +129,14 @@
   .btn-primary:hover {
     background: #ffffff;
   }
+  /* Canon Arcade: the game accent marks the one "play" action on a screen (#0e1014 on #83ab30 ≈ 7:1). */
+  .btn-play {
+    background: var(--color-game);
+    color: var(--color-canvas);
+  }
+  .btn-play:hover {
+    background: #96c23a;
+  }
   .btn-ghost {
     border: 1px solid var(--color-line-strong);
     background: rgba(29, 34, 43, 0.45);

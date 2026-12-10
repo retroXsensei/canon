@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { MEDIA_TYPES, validateReview } from '../../shared/validation.js';
 import { ApiError, badRequest, notFound, unwrap } from '../lib/errors.js';
 import { enumParam, intParam, paging, paginated } from '../lib/http.js';
-import { toMediaDetail, toMediaSummary, toLogDto, toReviewDto, toSignalDto } from '../lib/dto.js';
+import { toMediaDetail, toMediaSummary, toLogDto, toReviewDto, toSignalDto, toPlayableGame } from '../lib/dto.js';
 import { MediaItem, FranchiseHub, LogEntry, Review, ScrapedSignal } from '../models/index.js';
 import { resolveMedia, cachedExternalSearch } from '../services/mediaResolver.js';
 import { communityStats } from '../services/queries.js';
@@ -88,6 +88,19 @@ export function mediaRouter({ searchLimiter }) {
       }
     }
     res.json({ data: { media, franchises }, pagination: paginated([], pageInfo, totalItems).pagination, meta });
+  });
+
+  // Before /:mediaKey. "playable" can never be a mediaKey, but route order keeps that obvious.
+  router.get('/playable', async (_req, res) => {
+    const games = await MediaItem.find({ 'playable.slug': { $exists: true } }).sort({ title: 1 }).lean();
+    res.json({ data: games.map(toPlayableGame) });
+  });
+
+  router.get('/playable/:slug', async (req, res) => {
+    const { slug } = req.params;
+    const game = /^[a-z0-9-]{2,40}$/.test(slug) ? await MediaItem.findOne({ 'playable.slug': slug }).lean() : null;
+    if (!game) throw notFound('Game');
+    res.json(toPlayableGame(game));
   });
 
   router.get('/:mediaKey', async (req, res) => {

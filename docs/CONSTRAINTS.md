@@ -24,6 +24,8 @@ Last reviewed: 2026-12-09 · Status: **approved (Phase 0 locked 2026-12-09)**
 
 Checked by `server/scripts/floor-guard.js`, a grep over the files changed in `git diff` (all source files while the project has no git repo yet), adapted from the constraint-driven-development `floor-guard` reference, run inside `npm run check`.
 
+**Vendored games (approved by the user 2026-12-10).** `client/public/arcade/**` holds unmodified third-party open-source games (Canon Arcade, see each `SOURCE.txt`). They are excluded from ESLint and from floor-guard's code-style rules (suppressions, stubs, `console.log`), but the **secret scan still runs on them**. Canon's own code gets no such exemption.
+
 ---
 
 ## Non-negotiable engineering rules
