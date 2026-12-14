@@ -6,7 +6,7 @@ import { Poster } from './Poster.jsx';
 export function ArcadeStrip() {
   const { data, error } = useApi('/media/playable');
   if (error || data?.data.length === 0) return null;
-  const games = data?.data ?? [];
+  const games = data?.data.slice(0, 5) ?? []; // a teaser row; /arcade lists them all
 
   return (
     <section aria-labelledby="arcade-strip-title" className="border-b border-line">

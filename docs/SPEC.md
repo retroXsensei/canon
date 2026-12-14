@@ -1,6 +1,6 @@
 # Spec: Canon — V1 (MVP)
 
-Status: **approved (Phase 0 locked 2026-12-09)** · Last updated: 2026-12-09
+Status: **approved (Phase 0 locked 2026-12-09)** · Last updated: 2026-12-12 (Canon Arcade: 10-game roster, STACKBREAKER proxy, self-hosted EmulatorJS + cross-origin isolation)
 Companion docs: [SCHEMA.md](SCHEMA.md) (data model) · [CONSTRAINTS.md](CONSTRAINTS.md) (quality bar)
 
 > **Name: Canon** (locked). Short and ownable, and it doubles as the franchise-hub idea ("what's canon to you").
@@ -108,7 +108,7 @@ Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned
 
 **F11. Leaderboards.** The home page leaderboard has a **Trending / Ranked** toggle and a type filter (All, Games, Movies, TV). Each row shows rank, poster, score and a "why" tooltip with the component breakdown. The algorithm is explained on the page itself.
 
-**F13. Play in Canon.** `/arcade` (navbar link, plus a strip on `/`) lists the self-hosted open-source games. A game's media page shows a primary "Play in Canon" button → `/play/:slug` runs it in a sandboxed iframe with a session timer that counts only while the tab is visible. "Finish & Log Session" opens the LogModal with the played time added to the viewer's hours (rounded to 0.1 h); guests are sent to `/login?next=/play/:slug` instead. Saving is the usual `PUT /api/logs/:mediaKey` upsert.
+**F13. Play in Canon.** `/arcade` (navbar link, plus a strip on `/` showing the first 5) lists the 10 self-hosted games: our original **STACKBREAKER** (C++17 DSA engine + React/WebGL client, badged "Original · C++ DSA" and featured first), 5 open-source HTML5/WebGL games, and 4 classic slots on Canon's self-hosted EmulatorJS player (§7.12): **DOOM** (plays the bundled Freedoom: Phase 1 out of the box) and three bring-your-own-ROM slots, **Metal Slug**, **Street Fighter III: 3rd Strike** and **Tekken 5: Dark Resurrection**, each with a status pill: "Ready" when its file is in `server/arcade-roms/`, otherwise "BYO ROM" (drag-and-drop in the player). Games whose `playable.healthUrl` is set (STACKBREAKER) are health-checked before the theater loads; `/play/:slug` asks with `?ensure=1`, so Canon starts the backend itself ("Starting STACKBREAKER engine…" while it boots); only if that fails does it show a "STACKBREAKER backend is offline" card with "Try again" instead of a broken game. A game's media page shows a primary "Play in Canon" button → `/play/:slug` runs it in a sandboxed iframe with a session timer that counts only while the tab is visible. "Finish & Log Session" opens the LogModal with the played time added to the viewer's hours (rounded to 0.1 h); guests are sent to `/login?next=/play/:slug` instead. Saving is the usual `PUT /api/logs/:mediaKey` upsert.
 
 **F12. Offline demo.** With `OFFLINE_MODE=true`, or with no network: seed → run → flows F1–F11 work on seeded data. External search returns local results only and shows the notice "External search unavailable offline".
 
@@ -124,11 +124,11 @@ Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned
 | `/franchises/:slug` | Hub detail + live completion bar | public (progress needs auth) |
 | `/profile/:username` | Profile: Recharts stats, shelf (filter/sort), lists, Compare Taste panel | public (compare needs auth) |
 | `/login`, `/register` | Auth forms (redirect away if already logged in) | guest |
-| `/arcade` | Canon Arcade: every playable open-source game (`GET /media/playable`) | public |
-| `/play/:slug` | Theater: sandboxed same-origin `<iframe src="/arcade/<slug>/index.html">`, session timer, controls, fullscreen, restart, "Finish & Log Session" (opens LogModal with the played time added to hours), license + upstream credit | public (logging needs auth) |
+| `/arcade` | Canon Arcade: every playable game (`GET /media/playable`), badged games first and full-width; BYO-ROM slots show Ready / BYO ROM from `GET /api/arcade/roms/status` | public |
+| `/play/:slug` | Theater: sandboxed same-origin `<iframe src="/arcade/<slug>/index.html">` (an emulator slot's `index.html` hands off to `/arcade/emulatorjs/player.html?slot=<slug>`), session timer, controls, fullscreen, restart, "Finish & Log Session" (opens LogModal with the played time added to hours), license + upstream credit | public (logging needs auth) |
 | `*` | 404 page | — |
 
-**Arcade games** are vendored static builds under `client/public/arcade/<slug>/`, each with its upstream `LICENSE` and a `SOURCE.txt` (author, repo, commit, local changes). They make no third-party requests (analytics, ads and CDN tags are stripped). The iframe uses `sandbox="allow-scripts allow-same-origin allow-pointer-lock"` + `allow="fullscreen; autoplay"` (pointer lock comes from the sandbox token; Chrome rejects `pointer-lock` as an `allow` feature): no top navigation, popups or forms, while `allow-same-origin` keeps the games' `localStorage` high scores working (safe only because the code is vendored and reviewed, never user-supplied). It is same-origin with the client (Vite on :5173). The API's Helmet headers (`X-Frame-Options: SAMEORIGIN`, CSP `frame-ancestors 'self'`) apply to `/api` only and do not affect the game pages.
+**Arcade games** (exactly 10: stackbreaker, doom, metal-slug, sf3-3rd-strike, tekken-5-dr, hexgl, underrun, astray, hextris, radius-raid). The native ones are vendored static builds under `client/public/arcade/<slug>/`; each emulator slot's folder holds only an `index.html` hand-off plus `SOURCE.txt`/`LICENSE.txt` notices, and all 4 share `client/public/arcade/emulatorjs/` (EmulatorJS 4.2.3 runtime + 4 cores, §7.12) and DOOM's content lives in `client/public/arcade/freedoom/`. Every folder keeps its upstream `LICENSE` and a `SOURCE.txt` (author, repo, version or commit, local changes). No commercial ROM, disc image or BIOS is ever downloaded or bundled. They make no third-party requests (analytics, ads and CDN tags are stripped; CDN libraries and web fonts are vendored locally). `stackbreaker/` is a production Vite build (`--base=/arcade/stackbreaker/`) of `../dsa-project/frontend` whose API base is the same-origin `/stackbreaker-api` (§7.11). The theater stage (`.arcade-stage`) fills the viewport below the toolbar, so every game fits on one screen without page scrolling; Fullscreen puts that stage (not the page) on pure black. While a game is focused, scroll keys (arrows, Space, PageUp/PageDown) never scroll the page: the theater adds a capture-phase `keydown` guard inside the game document that only calls `preventDefault` (the game still gets every key; editable fields and Ctrl/Alt/Meta shortcuts are left alone), plus a guard on Canon's own window that is off while the Controls panel or LogModal is open. Fixed-ratio games are fitted on black: Underrun 16:9 and Hextris 4:3 by sizing the frame, Radius Raid's 820×620 playfield by scaling it, and HexGL's race canvases are letterboxed (`client/src/lib/arcadeFrame.js`). The iframe uses `sandbox="allow-scripts allow-same-origin allow-pointer-lock"` + `allow="fullscreen; autoplay"` (pointer lock comes from the sandbox token; Chrome rejects `pointer-lock` as an `allow` feature): no top navigation, popups or forms (STACKBREAKER alone also gets `allow-forms`: its title screen starts a run from a `<form>` whose handler calls `preventDefault`, and a sandbox without it stops Chrome from ever firing `submit`), while `allow-same-origin` keeps the games' `localStorage` high scores working (safe only because the code is vendored and reviewed, never user-supplied). It is same-origin with the client (Vite on :5173). The API's Helmet headers (`X-Frame-Options: SAMEORIGIN`, CSP `frame-ancestors 'self'`) apply to `/api` only and do not affect the game pages. Both servers send `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Resource-Policy: same-origin` (Express via Helmet; Vite via `server.headers`/`preview.headers`), so every page and game iframe is cross-origin isolated (§7.12).
 
 Deferred from V1 UI (the API endpoints exist): a separate `/search` page and `/leaderboard` page (both folded into `/`), list detail and list editor pages, `/settings`, and a standalone compare route (now a panel on the profile).
 
@@ -214,7 +214,10 @@ All of them are visible through `GET /api/auth/me`, which makes the "session var
 
 /** Playable (Canon Arcade) */
 { slug: "hexgl", entryUrl: "/arcade/hexgl/index.html", controls: ["Arrow keys: steer and throttle", …],
-  license: "MIT", author: "Thibaut Despoulain (BKcore)", repoUrl: "https://github.com/BKcore/HexGL" }
+  license: "MIT", author: "Thibaut Despoulain (BKcore)", repoUrl: "https://github.com/BKcore/HexGL",
+  badge: "Original · C++ DSA" | null,                    // set = featured first on /arcade
+  healthUrl: "/api/arcade/stackbreaker/health" | null,  // set = /play checks it before loading (always /api/arcade/<slug>/health)
+  byoRom: false }                                         // true = emulator slot waiting for a local ROM/disc (§7.12)
 
 /** PlayableGame = MediaSummary + */
 { overview: "…", playable: Playable }
@@ -292,7 +295,7 @@ Rate limit: 10 requests / 15 min / IP on `register` + `login`.
 | `GET /media/:mediaKey/reviews` | `sort=popular\|recent`, `page`, `pageSize` | `200 Paginated<Review>` | |
 | `POST /media/:mediaKey/reviews` | `{ body, containsSpoilers }` | `201 Review` | auth. 409 with `details.reviewId` if one already exists |
 | `GET /media/:mediaKey/signals` | — | `200 { data: Signal[] }` (newest first, max 5. Shape in §8.3) | read-only, never scrapes inline |
-| `GET /media/playable` | — | `200 { data: PlayableGame[] }` (sorted by title, not paginated: the arcade is a small fixed set) | only items with `playable`. Declared before `/:mediaKey` |
+| `GET /media/playable` | — | `200 { data: PlayableGame[] }` (badged games first, then by title; not paginated: the arcade is a small fixed set) | only items with `playable`. Declared before `/:mediaKey` |
 | `GET /media/playable/:slug` | — | `200 PlayableGame` | 404 for an unknown or malformed slug. `/play/:slug` uses it to find the `mediaKey` |
 
 **Search rules**
@@ -363,6 +366,50 @@ Validation (422):
 |---|---|---|
 | `GET /leaderboards` | `mode=trending\|ranked`, `type=ALL\|GAME\|MOVIE\|TV`, `limit` (≤ 100, default 50) | `200 { mode, type, generatedAt, params: { m, priors: { GAME, MOVIE, TV }, halfLifeDays, windowDays, weights }, data: [{ rank, media: MediaSummary, score, components: { bayesian, engagement, recency } }] }` |
 | `GET /health` | — | `200 { status: "ok", db: "up"\|"down", offlineMode: boolean }` |
+
+### 7.11 STACKBREAKER bridge (added 2026-12-12)
+
+STACKBREAKER's rules run in a separate C++17 server. Canon builds its own copy from `../dsa-project` (`npm run sync:stackbreaker` → `server/.runtime/stackbreaker/canon-stackbreaker.exe`, statically linked, listening on `127.0.0.1:${STACKBREAKER_PORT}`) and starts it itself; nobody launches it by hand. Canon fronts it so the game page stays same-origin and works under the API's CORS policy. (Updated 2026-12-13: sync + automatic lifecycle.)
+
+| Method & path | Success | Errors |
+|---|---|---|
+| `GET\|POST /stackbreaker-api/api/*` (not under `/api`) | the C++ server's status, `Content-Type` and body, unchanged (its own `{ ok, state, events, telemetry }` shape) | `404 NOT_FOUND` path outside `/api/[a-z0-9/-]*` (+ simple query) · `405 METHOD_NOT_ALLOWED` · `413 PAYLOAD_TOO_LARGE` (> 100 kB) · `502 UPSTREAM_UNAVAILABLE` (server down or 10 s timeout) |
+| `GET /api/arcade/stackbreaker/health` | `200 { ok: true \| false }`: `true` only if the C++ `/api/health` answers `{ ok: true }` within 1 s. Side-effect free: never starts anything. Never errors | — |
+| `GET /api/arcade/stackbreaker/health?ensure=1` (used by `/play/stackbreaker`) | `200 { ok: true \| false }`: with auto-start on, starts the backend first if it is down (shared single attempt, ≤ 5 s once the startup sync is done); with auto-start off, the same as the bare check. Never errors | — |
+
+- **Reverse proxy** (`server/routes/stackbreaker.js`, Node `http` only, no new dependency): strips `/stackbreaker-api` and forwards to `http://127.0.0.1:${STACKBREAKER_PORT}`. The host is a constant, never read from the request (no SSRF); dots, `//` and encoded slashes are refused. It is mounted before `requireJson`, the JSON parser and the session, so bodyless game POSTs pass and Canon cookies are never forwarded. Only `Content-Type`/`Accept` go up; only `Content-Type`/`Content-Length`/`Cache-Control` come back (the C++ server's `Access-Control-Allow-Origin: *` is dropped). STACKBREAKER uses plain HTTP JSON, no WebSocket, so there is no `upgrade` handling.
+- **Auto-start** (`server/services/stackbreakerProcess.js`, on unless `NODE_ENV=test` or `STACKBREAKER_AUTOSTART=0`): at startup the API runs the sync in the background, then warm-starts the backend; a proxied request that finds no listener (`ECONNREFUSED`) starts it and is replayed once. One in-flight start is shared, so concurrent requests never spawn twice. A server Canon did not start is reused with a warning (it can hide fresh builds); a port held by anything else is reported, never fought over. On `SIGINT`/`SIGTERM`/`SIGHUP`/exit Canon kills only the process tree it spawned (`taskkill /PID … /T /F`).
+- **Sync** (`scripts/sync-stackbreaker.mjs`, run by `npm run demo` and at API startup; `--force` rebuilds): fingerprints the DSA frontend and backend sources (path + size + mtime) against `server/.runtime/stackbreaker/.sync-stamp.json`. A changed frontend is built from a scratch copy (API base → `/stackbreaker-api`, Google Fonts → self-hosted `scripts/stackbreaker-fonts/`; the build fails loudly if an expected pattern is gone) with `--base=/arcade/stackbreaker/`, and replaces `client/public/arcade/stackbreaker/` except `LICENSE.txt` (`SOURCE.txt` is regenerated). A changed backend is recompiled with `-static` from a scratch copy whose fixed `PORT` reads `STACKBREAKER_PORT`; compiler errors are printed in full and the stamp is left unchanged. `../dsa-project` is only read. A missing `STACKBREAKER_DIR` is a one-line notice, not an error.
+- **Caching:** Vite (dev and preview) sends `Cache-Control: no-store` for `/arcade/stackbreaker/` and its `index.html`, so a sync is never hidden by a cached entry page; the hashed chunks stay cacheable. (Express serves no client files.)
+- **Dev:** Vite (`server.proxy` and `preview.proxy`) forwards `/stackbreaker-api` to the API on :5000.
+- The game's own client maps a proxy `502` to its `OFFLINE` state (offline banner + health polling).
+- Tests use a Node stub upstream on an ephemeral port (`server/tests/api.stackbreaker.test.js`); the real C++ server is never needed.
+
+### 7.12 Emulator slots, local ROMs and cross-origin isolation (added 2026-12-12)
+
+DOOM, Metal Slug, 3rd Strike and Tekken 5: DR run in one self-hosted EmulatorJS page, `/arcade/emulatorjs/player.html?slot=<slug>`; each slot's `/arcade/<slug>/index.html` (its `entryUrl`, like every arcade game) just `location.replace`s to it. Two runtimes: `prboom`, `fbneo`, `pcsx_rearmed` (non-threaded) stay on EmulatorJS 4.2.3 (`EJS_pathtodata = '/arcade/emulatorjs/data/'`); `psp` alone loads an isolated 4.3.0-pre runtime with the newer **threaded** WebGL2 `ppsspp` core (`/arcade/emulatorjs-psp/data/`, both `EJS_pathtodata` and `loader.js`). `EJS_threads` is `true` only for `psp`, which also gets `EJS_defaultOptions` (hardware rendering, native 480x272, software skinning, fast memory, hardware transform, no texture scaling).
+
+| Slot | Core | Files in `server/arcade-roms/`, first match wins | With no file |
+|---|---|---|---|
+| `doom` | prboom | `DOOM.WAD`, `DOOM1.WAD` | bundled Freedoom: Phase 1 (BSD-3-Clause) |
+| `metal-slug` | fbneo (`arcade`) | `mslug.zip` + BIOS `neogeo.zip` | BYO ROM drop-in |
+| `sf3-3rd-strike` | fbneo | `sfiii3nr1.zip` (Japan 990512, NO CD), then `ssf2t.zip` (pill "Running Super SF II Turbo fallback") | BYO ROM drop-in |
+| `tekken-5-dr` | ppsspp (`psp`), threaded | `tekken5dr.cso`, `tekken5dr.iso`; then `tekken3.chd`/`.pbp`/`.iso` on pcsx_rearmed (pill "Running Tekken 3 (PS1) fallback") | BYO ROM drop-in |
+
+| Method & path | Success | Errors |
+|---|---|---|
+| `GET /api/arcade/roms/status` | `200 { slots: { [slug]: { variant, file, size } \| null }, bios: { neogeo: boolean } }`, always 200, so a slot with no file never logs a 404 | — |
+| `GET\|HEAD /api/arcade/rom/:slug` | the slot's first present file, `application/octet-stream`, `Content-Length`, `Accept-Ranges`/`Range` (206) | `404 NOT_FOUND` unknown slot or no file |
+| `GET\|HEAD /api/arcade/bios/:name` | `neogeo` → `neogeo.zip`, same headers | `404 NOT_FOUND` any other name or no file |
+
+- **Allowlist only** (`server/routes/arcadeRoms.js`): `:slug`/`:name` are lookup keys into constant tables (`Object.hasOwn`), never path parts, so traversal (`..%2F`, `secret.txt`, `constructor`) is a JSON 404. Files stream through `res.sendFile` (`fs` streams, Range/HEAD/ETag); nothing buffers, and no body limit or timeout applies to a response, so 700 MB–1.6 GB PSP images stream whole.
+- **Extensionless URLs** because IDM grabs `.zip`/`.7z`/`.iso`/`.cso`/`.bin`/`.ogg` URLs on localhost. The player passes the URL straight to EmulatorJS (no JS copy of the file) and supplies the filename the core needs (`mslug.zip`, `tekken5dr.iso`, …), which EmulatorJS otherwise takes from the URL: on 4.2.3 by overriding `getBaseFileName(true)`, on the 4.3.0-pre PSP runtime by streaming the ROM URL into one preallocated buffer under that name (4.3's own downloader builds a Blob of the whole body, which Chrome cannot read back at 1.75 GB). `neogeo.zip` is written next to the game as `/neogeo.zip` via `EJS_externalFiles`. `ppsspp-assets.zip` ships as `.dat` (`EJS_paths` maps it back).
+- **Drop-in:** with no local file the player shows a loader card (file picker + drag-and-drop, several files at once so `neogeo.zip` can come with `mslug.zip`); dropped files stay in browser memory. Keyboard and the HTML5 Gamepad API work through EmulatorJS; its bar holds controls and save states.
+- **Cache:** 2 GB IndexedDB ceiling so a PSP image can cache: `EJS_CacheLimit = 2147483648` on 4.2.3, `EJS_cacheConfig.cacheMaxSizeMB = 2048` on 4.3.0-pre (`EJS_CacheLimit` is deprecated there; it caches the PSP core and assets, while the ROM streams from Canon on each boot). A one-time migration (`localStorage` flag `canon_psp_runtime_v`) drops 4.2.3's saved Tekken 5 settings and its cached PPSSPP core and ROM before the first 4.3 boot.
+- **Cross-origin isolation:** the threaded PSP core needs `SharedArrayBuffer`, so Express (Helmet) and Vite send COOP `same-origin`, COEP `credentialless`, CORP `same-origin`. `credentialless` (not `require-corp`) lets TMDB/RAWG posters keep loading without CORP headers; the `canon.sid` cookie is same-site and unaffected. On `tekken-5-dr`, if `crossOriginIsolated` or WebGL2 is missing the player explains that PSP needs Chrome/Edge on localhost and offers the Tekken 3 PS1 drop-in instead. The pages carry no CSP of their own; Helmet's CSP covers `/api` responses only, so EmulatorJS's blob workers and WASM are not blocked.
+- **Why these titles:** Tekken 5: DR on PSP instead of Tekken 4 (no smooth browser PS2 / System 246 WASM core) or Tekken Tag Tournament arcade (MAME 2003-Plus runs it single-threaded and imperfectly). PSP is 1 player vs. CPU; 3rd Strike, Metal Slug and the Tekken 3 fallback support local 2-player.
+- **EmulatorJS edits** (listed in its `SOURCE.txt`): its localhost update check and "fetch the core from cdn.emulatorjs.org" failsafe are disabled, so the player makes zero third-party requests.
+- Tests use real files in a temp folder (`server/tests/api.arcadeRoms.test.js`).
 
 ---
 
@@ -507,7 +554,8 @@ The UI shows every signal as "Excerpt from {Source} · Read the full review ↗"
 ```bash
 npm install                       # root (npm workspaces: client, server)
 npm run dev                       # coding: server :5000 (node --watch) + client :5173 (Vite)
-npm run demo                      # live demo / QA: server :5000 (plain node, no watcher) + client :5173. Restart by hand after server edits
+npm run demo                      # live demo / QA: sync STACKBREAKER from ../dsa-project, then server :5000 (plain node, no watcher; warm-starts the STACKBREAKER backend) + client :5173. Restart by hand after server edits
+npm run sync:stackbreaker [-- --force]  # rebuild Canon's STACKBREAKER frontend/backend copies if ../dsa-project changed (§7.11)
 npm run seed                      # OFFLINE: wipes + loads server/data/seed/{media,franchises}.json, demo users + seeded-PRNG activity, fallback signals
 npm run seed:snapshot             # ONLINE, dev-only: refreshes seed JSON from TMDB/RAWG (commit the result)
 npm run scrape                    # controlled RSS review crawl (see §8.3 flags; no-op network-wise when OFFLINE_MODE=true)
@@ -532,6 +580,9 @@ npm run build && npm start        # production: Express serves client/dist on :5
 | `PORT` | default `5000` |
 | `NODE_ENV` | `development` for the demo. `production` only switches on the `secure` cookie, which would break login over http on localhost |
 | `DEMO_PASSWORD` | optional. Used by the seed for all demo users. The default is printed to the console |
+| `STACKBREAKER_PORT` | optional, default `8080`. Where Canon's synced backend listens and the §7.11 proxy and health check look (the unsynced `../dsa-project` binary only serves 8080). 1–65535, validated at startup |
+| `STACKBREAKER_DIR` | optional. The STACKBREAKER project, default `../dsa-project` (`D:\Workspace\dsa-project`). Missing → the sync is skipped with a notice |
+| `STACKBREAKER_AUTOSTART` | optional. `0` turns off the API's background sync and backend auto-start (`/play/stackbreaker` then shows its offline card unless a server is already running). Always off when `NODE_ENV=test` |
 
 ---
 
@@ -541,6 +592,7 @@ npm run build && npm start        # production: Express serves client/dist on :5
 web-project/
 ├─ CLAUDE.md · package.json (workspaces + root scripts) · .gitignore · .env.example
 ├─ docs/            SPEC.md · CONSTRAINTS.md · SCHEMA.md · qa/ (375px screenshots, a11y reports)
+├─ scripts/         sync-stackbreaker.mjs (§7.11 sync) · stackbreaker-fonts/ (self-hosted OFL fonts for that build)
 ├─ shared/          validation.js (types, statuses, limits, field rules + messages; used by client and server)
 ├─ client/
 │  └─ src/
@@ -553,12 +605,14 @@ web-project/
 └─ server/
    ├─ index.js (connect + listen) · app.js (createApp, no listen, so tests can import it) · config.js (env validation)
    ├─ lib/              errors.js (ApiError) · http.js (pagination, query parsing) · dto.js (response mappers)
-   ├─ routes/           auth.js · users.js · media.js · logs.js · reviews.js · lists.js · franchises.js · leaderboards.js
-   ├─ services/         upstream.js (TMDB + RAWG fetch/normalise) · mediaResolver.js · rankingEngine.js · compatibility.js · queries.js (DB aggregations)
+   ├─ routes/           auth.js · users.js · media.js · logs.js · reviews.js · lists.js · franchises.js · leaderboards.js · stackbreaker.js (§7.11 proxy + health ping) · arcadeRoms.js (§7.12 ROM status + streams)
+   ├─ services/         upstream.js (TMDB + RAWG fetch/normalise) · mediaResolver.js · rankingEngine.js · compatibility.js · queries.js (DB aggregations) · stackbreakerProcess.js (§7.11 backend lifecycle)
    │  └─ scraper/       robots.js · parse.js (feed/article/Wikipedia parsers) · matcher.js · crawler.js (polite fetch + run)
    ├─ models/           User · MediaItem · LogEntry · Review · CustomList · FranchiseHub · ScrapedSignal · ApiCache
    ├─ middleware/       requireAuth · errorHandler (incl. requireJson)
    ├─ scripts/          seed.js · snapshot.js · scrape.js · floor-guard.js
+   ├─ .runtime/         git-ignored: stackbreaker/ (canon-stackbreaker.exe + .sync-stamp.json)
+   ├─ arcade-roms/      git-ignored local ROMs/discs for the emulator slots (README.txt lists the filenames)
    ├─ data/             seed/catalog.json (snapshot input: titles, years, Wikipedia titles, hubs) · seed/media.json · seed/franchises.json · signals.fallback.json
    └─ tests/            *.test.js (unit + supertest)
 ```

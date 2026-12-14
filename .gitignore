@@ -5,3 +5,7 @@ node_modules/
 coverage/
 dist/
 .taste-skill/chrome-check/
+server/arcade-roms/*
+!server/arcade-roms/README.txt
+server/.runtime/
+~$*

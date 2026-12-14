@@ -1,0 +1,5 @@
+Tekken 5: Dark Resurrection: Canon Arcade emulator slot
+Runtime: EmulatorJS 4.2.3 (https://github.com/EmulatorJS/EmulatorJS), vendored in ../emulatorjs/ (see its SOURCE.txt)
+What runs: EmulatorJS PPSSPP core (threaded, WebGL2), PCSX ReARMed for the Tekken 3 fallback; bring-your-own disc.
+This folder holds only index.html, which hands off to /arcade/emulatorjs/player.html?slot=tekken-5-dr.
+No commercial ROM, disc image or BIOS is bundled; local files go in server/arcade-roms/ (git-ignored).

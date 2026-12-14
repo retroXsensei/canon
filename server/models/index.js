@@ -41,6 +41,10 @@ const playableSchema = new Schema(
     license: { type: String, required: true, trim: true, maxlength: 40 },
     author: { type: String, required: true, trim: true, maxlength: 120 },
     repoUrl: { type: String, required: true, validate: httpsOrNull },
+    badge: { type: String, default: null, trim: true, maxlength: 40 }, // set = featured first on /arcade
+    byoRom: { type: Boolean, default: false }, // emulator slot that waits for a local ROM/disc (server/arcade-roms/)
+    // Only for games with their own local backend: Canon's health route for this slug, never an arbitrary URL.
+    healthUrl: { type: String, default: null, validate: { validator: function (v) { return v === null || v === `/api/arcade/${this.slug}/health`; }, message: 'healthUrl must be /api/arcade/<slug>/health' } },
   },
   { _id: false, strict: 'throw' },
 );

@@ -1,0 +1,5 @@
+Street Fighter III: 3rd Strike: Canon Arcade emulator slot
+Runtime: EmulatorJS 4.2.3 (https://github.com/EmulatorJS/EmulatorJS), vendored in ../emulatorjs/ (see its SOURCE.txt)
+What runs: EmulatorJS FinalBurn Neo core, bring-your-own ROM.
+This folder holds only index.html, which hands off to /arcade/emulatorjs/player.html?slot=sf3-3rd-strike.
+No commercial ROM, disc image or BIOS is bundled; local files go in server/arcade-roms/ (git-ignored).

@@ -1,0 +1,13 @@
+Radius Raid: a space shoot-'em-up (js13k 2013)
+Author:  Jack Rugile
+Repo:    https://github.com/jackrugile/radius-raid-js13k
+Commit:  361ab5166570cfc8a29a4fc15c9afba566117b66 (2024-04-23)
+Licence: MIT (LICENSE.md). jsfxr (js/jsfxr.js) generates the sounds in the browser.
+
+Copied
+  index.html, js/, LICENSE.md   (the unminified build; dropped min.html, min.zip, README.md, .git)
+
+Local changes
+  - js/game.js: the menu's "JS13KGAMES" button used to set location.href to
+    http://js13kgames.com. That would navigate the sandboxed arcade frame to a third-party
+    site, so the navigation line is commented out; the button stays as a credit.

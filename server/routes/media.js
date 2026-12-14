@@ -93,6 +93,7 @@ export function mediaRouter({ searchLimiter }) {
   // Before /:mediaKey. "playable" can never be a mediaKey, but route order keeps that obvious.
   router.get('/playable', async (_req, res) => {
     const games = await MediaItem.find({ 'playable.slug': { $exists: true } }).sort({ title: 1 }).lean();
+    games.sort((a, b) => Boolean(b.playable.badge) - Boolean(a.playable.badge)); // stable: featured first, title order kept
     res.json({ data: games.map(toPlayableGame) });
   });
 

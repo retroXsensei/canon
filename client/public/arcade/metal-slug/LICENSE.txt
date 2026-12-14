@@ -1,0 +1,3 @@
+Metal Slug slot: licence notice
+GPL-3.0 (EmulatorJS runtime, full text: ../emulatorjs/LICENSE)
+No game data is bundled: the player loads the user's own mslug.zip + neogeo.zip.

@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c cyan,green \"npm run dev -w server\" \"npm run dev -w client\"",
-    "demo": "concurrently -k -n api,web -c cyan,green \"npm start -w server\" \"npm run dev -w client\"",
+    "demo": "node scripts/sync-stackbreaker.mjs && concurrently -k -n api,web -c cyan,green \"npm start -w server\" \"npm run dev -w client\"",
     "start": "npm start -w server",
     "build": "npm run build -w client",
     "preview": "npm run preview -w client",
@@ -17,7 +17,8 @@
     "scrape": "npm run scrape -w server --",
     "lint": "npm run lint -w server && npm run lint -w client",
     "test": "npm test -w server",
-    "check": "npm run lint -w client && npm run check -w server"
+    "check": "npm run lint -w client && npm run check -w server",
+    "sync:stackbreaker": "node scripts/sync-stackbreaker.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

@@ -1,0 +1,3 @@
+Street Fighter III: 3rd Strike slot: licence notice
+GPL-3.0 (EmulatorJS runtime, full text: ../emulatorjs/LICENSE)
+No game data is bundled: the player loads the user's own sfiii3nr1.zip (or ssf2t.zip).

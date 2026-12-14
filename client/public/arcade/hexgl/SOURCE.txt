@@ -10,5 +10,7 @@ Vendored unmodified for Canon Arcade, except:
 - dropped package.zip, Firefox OS manifests, cache.appcache, libs/Editor* and libs/Three.r53.js (unused by index.html);
 - audio/*.ogg renamed to audio/*.dat (same Ogg Vorbis bytes; bkcore/hexgl/tracks/Cityscape.js updated) so
   download managers such as IDM that capture .ogg URLs can't swallow the requests.
+- libs/Three.dev.js: both lens-flare vertex shaders declare "uniform mediump int renderType" so its precision
+  matches the fragment shaders (modern ANGLE refuses to link the mismatch and logs WebGL warnings).
 
 Sound effects and music have their own credits (CC BY 3.0 / public domain): see audio/LICENSE (file names there say .ogg).

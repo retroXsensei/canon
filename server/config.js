@@ -6,6 +6,9 @@ export function loadConfig(env = process.env) {
   const errors = [];
   if (!env.MONGO_URI) errors.push('MONGO_URI is required');
   if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32) errors.push('SESSION_SECRET must be at least 32 characters');
+  // Canon's synced STACKBREAKER build listens here (the unsynced ../dsa-project binary is fixed to 8080).
+  const stackbreakerPort = env.STACKBREAKER_PORT ? Number(env.STACKBREAKER_PORT) : 8080;
+  if (!Number.isInteger(stackbreakerPort) || stackbreakerPort < 1 || stackbreakerPort > 65535) errors.push('STACKBREAKER_PORT must be a port number (1-65535)');
   if (errors.length) throw new Error(`Invalid environment:\n- ${errors.join('\n- ')}`);
 
   const tmdbApiKey = env.TMDB_API_KEY || null;
@@ -19,5 +22,8 @@ export function loadConfig(env = process.env) {
     tmdbApiKey,
     rawgApiKey,
     offlineMode: env.OFFLINE_MODE === 'true' || !tmdbApiKey || !rawgApiKey,
+    stackbreakerPort,
+    // Background sync + backend auto-start (SPEC §7.11). Never in tests: they must not spawn the real C++ server.
+    stackbreakerAutostart: env.NODE_ENV !== 'test' && env.STACKBREAKER_AUTOSTART !== '0',
   };
 }

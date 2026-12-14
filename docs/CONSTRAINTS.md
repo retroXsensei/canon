@@ -24,7 +24,7 @@ Last reviewed: 2026-12-09 · Status: **approved (Phase 0 locked 2026-12-09)**
 
 Checked by `server/scripts/floor-guard.js`, a grep over the files changed in `git diff` (all source files while the project has no git repo yet), adapted from the constraint-driven-development `floor-guard` reference, run inside `npm run check`.
 
-**Vendored games (approved by the user 2026-12-10).** `client/public/arcade/**` holds unmodified third-party open-source games (Canon Arcade, see each `SOURCE.txt`). They are excluded from ESLint and from floor-guard's code-style rules (suppressions, stubs, `console.log`), but the **secret scan still runs on them**. Canon's own code gets no such exemption.
+**Vendored games (approved by the user 2026-12-10; the 10-game roster of 2026-12-12).** `client/public/arcade/**` holds third-party open-source games, the self-hosted EmulatorJS 4.2.3 runtime (GPL-3.0, 4 cores) with Freedoom: Phase 1 (BSD-3-Clause), plus the compiled build of our own STACKBREAKER (`../dsa-project`), unmodified except for the edits listed in each `SOURCE.txt` (Canon Arcade). Every game folder keeps its licence file and makes **zero third-party requests**: CDN scripts and web fonts are vendored locally. A game is only vendored if its licence allows redistribution (BounceBack was rejected on 2026-12-12 for an all-rights-reserved LICENSE). **No commercial ROM, disc image or BIOS is ever downloaded, bundled or committed:** those slots load the user's own files from the git-ignored `server/arcade-roms/` or a browser drop-in, and nothing there is copied into `client/dist/`. Static asset URLs avoid `.ogg`/`.bin`/`.zip`/`.7z`/`.iso`/`.cso` (IDM intercepts them on localhost); rename to `.dat` and note it in `SOURCE.txt`. They are excluded from ESLint and from floor-guard's code-style rules (suppressions, stubs, `console.log`), but the **secret scan still runs on them**. Canon's own code gets no such exemption.
 
 ---
 
@@ -86,6 +86,9 @@ Checked by `server/scripts/floor-guard.js`, a grep over the files changed in `gi
 - Rate limits: auth 10 per 15 min per IP, external search 30 per min.
 - User-generated text is rendered as text, and `dangerouslySetInnerHTML` is banned via ESLint `react/no-danger`.
 - Errors never expose stack traces or Mongo messages to the client. `errorHandler` maps everything to the SPEC §7.1 shape.
+- **STACKBREAKER proxy (SPEC §7.11).** `/stackbreaker-api/*` only ever reaches `127.0.0.1:${STACKBREAKER_PORT}` (constant host, no SSRF), only `GET`/`POST` to `/api/[a-z0-9/-]*`, bodies ≤ 100 kB, no Canon cookies forwarded, upstream CORS headers dropped, and a dead upstream is a `502` JSON error, never a hang (10 s timeout; the health check gives up after 1 s). Built on Node `http`, no new dependency.
+- **Local ROM routes (SPEC §7.12).** `/api/arcade/rom/:slug` and `/api/arcade/bios/:name` serve only files named in a constant allowlist (params are lookup keys, never path parts); anything else is a JSON 404. Responses stream (`res.sendFile`), never buffer.
+- **Cross-origin isolation.** Express and Vite both send COOP `same-origin`, COEP `credentialless`, CORP `same-origin` (tested). Do not switch COEP to `require-corp` (it would block TMDB/RAWG posters) or drop it (the threaded PSP core needs `SharedArrayBuffer`).
 - Third-party responses (TMDB, RAWG, the RSS feeds, article pages, Wikipedia) are treated as untrusted, then normalised and validated before storage. Scraped text is stored as plain text and rendered as text.
 
 ### R7. Attribution (TMDB + RAWG free-tier terms)

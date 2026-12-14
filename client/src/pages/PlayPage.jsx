@@ -4,6 +4,7 @@ import { useApi } from '../lib/useApi.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { LogModal } from '../components/LogModal.jsx';
 import { ErrorState, PageSkeleton } from '../components/States.jsx';
+import { FRAME_QUIRKS, fitFrame, isScrollKey, prepareFrame } from '../lib/arcadeFrame.js';
 
 const MAX_SESSION_S = 24 * 3600;
 const pad = (n) => String(n).padStart(2, '0');
@@ -39,6 +40,12 @@ function BarButton({ icon, label, ...rest }) {
   );
 }
 
+/** Puts keyboard focus inside the game document. */
+function focusFrame(iframe) {
+  iframe?.focus();
+  iframe?.contentWindow?.focus();
+}
+
 function Theater({ game, media, onLogged }) {
   const { slug, entryUrl, controls, license, author, repoUrl } = game.playable;
   const { ready, user } = useAuth();
@@ -55,30 +62,84 @@ function Theater({ game, media, onLogged }) {
   const [saved, setSaved] = useState(false);
   // ?t= carries a guest's time through the login redirect.
   const [seconds, setSeconds] = useSessionTimer(Math.min(MAX_SESSION_S, Math.max(0, Number.parseInt(params.get('t') ?? '', 10) || 0)), started && !logOpen);
+  const quirk = FRAME_QUIRKS[slug];
+  const [frameStyle, setFrameStyle] = useState(() => fitFrame(quirk, ...(quirk?.box ?? [0, 0])));
+  const unguard = useRef(() => {});
+
+  const focusGame = () => {
+    setStarted(true);
+    focusFrame(frame.current);
+  };
 
   useEffect(() => {
     // Focus moving into the iframe blurs this window; check where it went once the event settles.
     const sync = () => setTimeout(() => setFocused(document.activeElement === frame.current), 0);
-    const onFull = () => setFull(document.fullscreenElement === stage.current);
+    const onFull = () => {
+      const full = (document.fullscreenElement ?? document.webkitFullscreenElement) === stage.current;
+      setFull(full);
+      // Let WebGL/canvas games re-measure in both directions: now, next frame, and once layout has settled.
+      const kick = () => {
+        const win = frame.current?.contentWindow;
+        win?.dispatchEvent(new win.Event('resize'));
+      };
+      kick();
+      requestAnimationFrame(kick);
+      setTimeout(kick, 120);
+      if (!full) return;
+      setStarted(true);
+      focusFrame(frame.current);
+    };
     window.addEventListener('blur', sync);
     window.addEventListener('focus', sync);
     document.addEventListener('fullscreenchange', onFull);
+    document.addEventListener('webkitfullscreenchange', onFull);
     return () => {
       window.removeEventListener('blur', sync);
       window.removeEventListener('focus', sync);
       document.removeEventListener('fullscreenchange', onFull);
+      document.removeEventListener('webkitfullscreenchange', onFull);
+      unguard.current();
     };
   }, []);
 
-  const focusGame = () => {
-    setStarted(true);
-    frame.current?.focus();
-    frame.current?.contentWindow?.focus();
+  // Fixed-ratio games: keep the iframe fitted to the stage (windowed and fullscreen).
+  useEffect(() => {
+    if (!quirk?.aspect && !quirk?.box) return undefined;
+    const ro = new window.ResizeObserver(([entry]) => setFrameStyle(fitFrame(quirk, entry.contentRect.width, entry.contentRect.height)));
+    ro.observe(stage.current);
+    return () => ro.disconnect();
+  }, [quirk]);
+
+  // Safety net on Canon's own window: while the game is engaged, scroll keys never scroll the page behind it.
+  useEffect(() => {
+    if (!focused || logOpen || showControls) return undefined;
+    const onKey = (e) => {
+      const el = document.activeElement;
+      if (isScrollKey(e) && (!el || el === document.body || el === stage.current || el === frame.current)) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [focused, logOpen, showControls]);
+
+  const onFrameLoad = () => {
+    unguard.current();
+    const win = frame.current?.contentWindow;
+    if (!win?.document?.body) return;
+    unguard.current = prepareFrame(win, quirk, () => setStarted(true));
+    focusFrame(frame.current);
   };
-  const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : stage.current.requestFullscreen().then(focusGame)).catch(() => setFull(false));
-  const restart = () => {
+  // Toolbar actions drop focus first, so Space/Enter mid-game can't press the same button again.
+  const toggleFull = (e) => {
+    e.currentTarget.blur();
+    if (document.fullscreenElement) return document.exitFullscreen().catch(() => setFull(false));
+    const el = stage.current;
+    const req = el.requestFullscreen ?? el.webkitRequestFullscreen;
+    Promise.resolve(req.call(el)).catch(() => setFull(false));
+  };
+  const restart = (e) => {
+    e.currentTarget.blur();
     setRun((n) => n + 1);
-    setFocused(false);
+    setFocused(false); // the reloaded frame takes focus again in onFrameLoad
   };
   const finish = () => {
     if (user) return setLogOpen(true);
@@ -125,14 +186,18 @@ function Theater({ game, media, onLogged }) {
         </div>
       </div>
 
-      <div ref={stage} className="relative h-[calc(100dvh-7.75rem)] min-h-80 w-full bg-black">
+      {/* The stage fills the viewport below the toolbar, so the whole game is visible without scrolling. Clicking the
+          black letterbox around a fixed-ratio game hands focus back to it. Fullscreen styles: .arcade-stage in index.css. */}
+      <div ref={stage} onPointerDown={focusGame} className="arcade-stage relative flex h-[calc(100dvh-7.75rem)] min-h-[30rem] w-full items-center justify-center overflow-hidden overscroll-contain bg-black">
         <iframe
           key={run}
           ref={frame}
           src={entryUrl}
           title={`${game.title} (game)`}
-          className="absolute inset-0 size-full border-0"
-          sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+          onLoad={onFrameLoad}
+          style={frameStyle}
+          className={frameStyle ? 'shrink-0 border-0' : 'size-full border-0'}
+          sandbox={`allow-scripts allow-same-origin allow-pointer-lock${quirk?.forms ? ' allow-forms' : ''}`}
           allow="fullscreen; autoplay"
         />
         {!focused && (
@@ -166,11 +231,46 @@ function Theater({ game, media, onLogged }) {
   );
 }
 
+/** While Canon boots the game's local backend (health?ensure=1, SPEC F13): usually under a second, longer right after a sync. */
+function BackendStarting({ game }) {
+  return (
+    <div className="wrap py-16" role="status" aria-busy="true">
+      <div className="skeleton aspect-video w-full max-w-4xl rounded-[10px]" />
+      <p className="mt-4 text-sm text-ink-2">Starting {game.title} engine…</p>
+    </div>
+  );
+}
+
+/** Shown instead of a broken game when its local backend could not be started (SPEC F13). */
+function BackendOffline({ game, checking, onRetry }) {
+  return (
+    <div className="wrap py-16">
+      <div role="alert" className="card max-w-xl px-5 py-6">
+        <h1 className="text-2xl">{game.title} backend is offline</h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink-2">
+          {game.title} runs its game rules on a local C++ server, and Canon couldn’t start it. Run <code className="font-mono text-ink">npm run sync:stackbreaker</code> and check the API log, then try again.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button type="button" className="btn btn-play" onClick={onRetry} disabled={checking}>
+            {checking ? 'Starting…' : 'Try again'}
+          </button>
+          <Link to="/arcade" className="btn btn-ghost">
+            Back to the arcade
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PlayPage() {
   const { slug } = useParams();
   const game = useApi(`/media/playable/${encodeURIComponent(slug)}`);
   // The full MediaDetail (platforms, viewerLog) feeds the LogModal.
   const media = useApi(game.data ? `/media/${game.data.mediaKey}` : null);
+  // healthUrl is the full /api/... path; the api() base already ends in /api. ensure=1: Canon starts the backend if it is down (SPEC §7.11).
+  const healthPath = game.data?.playable.healthUrl?.replace(/^\/api/, '');
+  const health = useApi(healthPath ? `${healthPath}?ensure=1` : null);
 
   if (game.error) {
     return (
@@ -183,5 +283,9 @@ export default function PlayPage() {
     );
   }
   if (!game.data) return <PageSkeleton label="Loading game" />;
+  if (game.data.playable.healthUrl) {
+    if (!health.data && !health.error) return <BackendStarting game={game.data} />;
+    if (!health.data?.ok) return <BackendOffline game={game.data} checking={health.loading} onRetry={health.reload} />;
+  }
   return <Theater key={slug} game={game.data} media={media.data} onLogged={(log) => media.setData((d) => ({ ...d, viewerLog: log }))} />;
 }

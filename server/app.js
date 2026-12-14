@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -15,9 +16,12 @@ import { listsRouter } from './routes/lists.js';
 import { usersRouter } from './routes/users.js';
 import { franchisesRouter } from './routes/franchises.js';
 import { leaderboardsRouter } from './routes/leaderboards.js';
+import { pingStackbreaker, stackbreakerProxy } from './routes/stackbreaker.js';
+import { arcadeRomsRouter } from './routes/arcadeRoms.js';
 
 const SESSION_TTL_S = 7 * 24 * 3600;
 const MINUTE = 60 * 1000;
+const ROM_DIR = fileURLToPath(new URL('./arcade-roms/', import.meta.url));
 
 /** The session store must wait for mongoose to connect (asPromise() resolves early if connect() has not been called yet). */
 const mongoClient = () =>
@@ -28,9 +32,10 @@ const mongoClient = () =>
 /**
  * Builds the Express app without listening, so tests can drive it with supertest.
  * @param {ReturnType<import('./config.js').loadConfig>} config
- * @param {{ limits?: { auth?: number, search?: number, api?: number } }} [options] request caps per window
+ * @param {{ limits?: { auth?: number, search?: number, api?: number }, romDir?: string, stackbreaker?: { ensureRunning: () => Promise<boolean> } | null }} [options]
+ *   request caps per window; local ROM folder; the STACKBREAKER backend manager (null: never start it, as in tests)
  */
-export function createApp(config, { limits = {} } = {}) {
+export function createApp(config, { limits = {}, romDir = ROM_DIR, stackbreaker = null } = {}) {
   const max = { auth: 10, search: 30, api: 300, ...limits };
   const limiter = (windowMs, limit) =>
     rateLimit({
@@ -45,9 +50,19 @@ export function createApp(config, { limits = {} } = {}) {
 
   const app = express();
   app.locals.config = config;
-  app.use(helmet({ contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'https://image.tmdb.org', 'https://media.rawg.io'] } } }));
+  // Cross-origin isolation (SharedArrayBuffer) for the threaded PSP core; credentialless keeps TMDB/RAWG posters loading (SPEC §7.12).
+  app.use(
+    helmet({
+      contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'https://image.tmdb.org', 'https://media.rawg.io'] } },
+      crossOriginOpenerPolicy: { policy: 'same-origin' },
+      crossOriginEmbedderPolicy: { policy: 'credentialless' },
+      crossOriginResourcePolicy: { policy: 'same-origin' },
+    }),
+  );
   app.use(cors({ origin: (origin, cb) => cb(null, origin === config.clientUrl), credentials: true }));
   app.use('/api', limiter(15 * MINUTE, max.api));
+  // Before requireJson/json/session: raw bodies, no Canon cookies upstream (SPEC §7.11).
+  app.use('/stackbreaker-api', stackbreakerProxy(config.stackbreakerPort, { ensureRunning: stackbreaker?.ensureRunning }));
   app.use(requireJson);
   app.use(express.json({ limit: '100kb' }));
   app.use(
@@ -62,6 +77,12 @@ export function createApp(config, { limits = {} } = {}) {
   );
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down', offlineMode: config.offlineMode }));
+  app.use('/api/arcade', arcadeRomsRouter(romDir));
+  // Bare check: side-effect free. ?ensure=1 (the /play page) may start the backend first (SPEC §7.11).
+  app.get('/api/arcade/stackbreaker/health', async (req, res) => {
+    const ok = req.query.ensure === '1' && stackbreaker ? await stackbreaker.ensureRunning() : await pingStackbreaker(config.stackbreakerPort);
+    res.json({ ok });
+  });
   app.use('/api/auth', authRouter({ authLimiter: limiter(15 * MINUTE, max.auth), cookieOptions }));
   app.use('/api/media', mediaRouter({ searchLimiter: limiter(MINUTE, max.search) }));
   app.use('/api/logs', logsRouter());

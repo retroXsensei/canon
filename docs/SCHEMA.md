@@ -64,7 +64,7 @@ ApiCache (standalone, TTL)          sessions (connect-mongo, TTL)
 | `backdropUrl` | String \| null | same |
 | `genres` | [String] | ≤ 10 |
 | `syncedAt` | Date | last successful upstream fetch. Used for the 7-day staleness check |
-| `playable` | subdoc \| absent | Canon Arcade only. `{ slug: ^[a-z0-9-]{2,40}$, entryUrl: "/arcade/<slug>/index.html" (must match slug), controls: [String] (1–8, each ≤ 80), license: String ≤ 40 (SPDX id), author: String ≤ 120, repoUrl: https:// URL }`, all required. An item with `playable` is never refreshed from upstream |
+| `playable` | subdoc \| absent | Canon Arcade only. `{ slug: ^[a-z0-9-]{2,40}$, entryUrl: "/arcade/<slug>/index.html" (must match slug), controls: [String] (1–8, each ≤ 80), license: String ≤ 40 (SPDX id, or `Proprietary` for our own STACKBREAKER), author: String ≤ 120, repoUrl: https:// URL }`, all required, plus optional `badge: String ≤ 40 \| null` (featured first on `/arcade`) and `healthUrl: null \| "/api/arcade/<slug>/health"` (must match the slug; games with a local backend) and `byoRom: Boolean` (default `false`; `true` = emulator slot waiting for a local ROM, shown as Ready / BYO ROM). An item with `playable` is never refreshed from upstream |
 
 > ⚠️ **No field may be named `language`.** MongoDB text indexes treat it as a per-document language override, and invalid values make inserts fail. Store TMDB's value as `originalLanguage`.
 
@@ -270,7 +270,7 @@ The results of `explain('executionStats')` for search, profile tabs and the lead
 |---|---|
 | `media.json` | ~60 normalised `MediaItem` docs (all hub items + popular titles across 3 types), captured by `seed:snapshot` |
 | `franchises.json` | 4 hubs referencing `mediaKey`s, resolved to ObjectIds at seed time |
-| `arcade.json` | Hand-written `Game` docs for the Canon Arcade (`source: 'CANON'`, `playable` set, covers under `/assets/arcade/`). `mediaKey`s use the reserved range `game-9000000001`+, far above any RAWG id. Inserted after the generated activity, so the PRNG output for `media.json` is unchanged and no demo user has logged them yet |
+| `arcade.json` | Hand-written `Game` docs for the Canon Arcade (`source: 'CANON'`, `playable` set, covers under `/assets/arcade/`). Exactly 10 games (`game-9000000001`–`…014`; STACKBREAKER is `…006`; the emulator slots DOOM, Metal Slug, 3rd Strike and Tekken 5: DR are `…011`–`…014`; the ids of removed games are not reused), in a reserved range far above any RAWG id. Inserted after the generated activity, so the PRNG output for `media.json` is unchanged and no demo user has logged them yet |
 | `users.json` | 8 demo users (incl. `demo`). Passwords come from `DEMO_PASSWORD` and are hashed at seed time |
 | _(generated)_ | Logs, reviews, likes and lists are generated in `seed.js` by a seeded PRNG (deterministic). Dates are **offsets from now**, so trending stays alive on any demo date |
 | `../signals.fallback.json` | Fallback `ScrapedSignal` docs keyed by `mediaKey`: at least 1 per seeded item, using real captured editorial excerpts (≤ 300 chars) with source, URL and score. `matchMethod: 'CURATED'`, `status: 'FALLBACK'` |

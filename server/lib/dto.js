@@ -19,7 +19,7 @@ const DETAILS = {
   TV: (m) => ({ seasonCount: m.seasonCount ?? 0, episodeCount: m.episodeCount ?? 0, seasons: (m.seasons ?? []).map((s) => ({ number: s.number, episodeCount: s.episodeCount })) }),
 };
 
-const toPlayable = (p) => (p ? { slug: p.slug, entryUrl: p.entryUrl, controls: [...p.controls], license: p.license, author: p.author, repoUrl: p.repoUrl } : null);
+const toPlayable = (p) => (p ? { slug: p.slug, entryUrl: p.entryUrl, controls: [...p.controls], license: p.license, author: p.author, repoUrl: p.repoUrl, badge: p.badge ?? null, healthUrl: p.healthUrl ?? null, byoRom: p.byoRom ?? false } : null);
 
 export const toMediaDetail = (m, extra) => ({
   ...toMediaSummary(m),

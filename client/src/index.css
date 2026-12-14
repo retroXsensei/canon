@@ -266,3 +266,34 @@
     display: none;
   }
 }
+
+/* Arcade theater fullscreen: the stage (or a game's own fullscreen iframe) fills the screen on pure black. */
+.arcade-stage:fullscreen,
+.arcade-stage:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+.arcade-stage::backdrop,
+.arcade-stage iframe::backdrop {
+  background: #000;
+}
+.arcade-stage iframe {
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  overscroll-behavior: none;
+}

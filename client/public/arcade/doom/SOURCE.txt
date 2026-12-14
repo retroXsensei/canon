@@ -1,0 +1,6 @@
+DOOM: Canon Arcade emulator slot
+Runtime: EmulatorJS 4.2.3 (https://github.com/EmulatorJS/EmulatorJS), vendored in ../emulatorjs/ (see its SOURCE.txt)
+Content: https://github.com/freedoom/freedoom (see ../freedoom/SOURCE.txt)
+What runs: EmulatorJS PrBoom core playing ../freedoom/freedoom1.wad (Freedoom 0.13.0), or DOOM.WAD / DOOM1.WAD from server/arcade-roms/.
+This folder holds only index.html, which hands off to /arcade/emulatorjs/player.html?slot=doom.
+No commercial ROM, disc image or BIOS is bundled; local files go in server/arcade-roms/ (git-ignored).

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canon Arcade · EmulatorJS player</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/arcade/emulatorjs/player.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <p class="title" id="title">Canon Arcade</p>
+      <p class="pill" id="pill" hidden></p>
+      <p class="hint">Hover the game for the EmulatorJS bar: controls, gamepads, save states.</p>
+    </header>
+
+    <main class="stage">
+      <div id="game"></div>
+
+      <section class="card" id="card" hidden aria-labelledby="card-title">
+        <p class="eyebrow" id="card-eyebrow">Bring your own ROM</p>
+        <h1 id="card-title">Load your file</h1>
+        <p class="lede" id="card-lede"></p>
+        <ul class="files" id="card-files"></ul>
+        <label class="drop" id="drop">
+          <input type="file" id="picker" multiple />
+          <span class="drop-main">Drop files here or <u>choose files</u></span>
+          <span class="drop-sub" id="drop-sub"></span>
+        </label>
+        <p class="error" id="card-error" role="alert"></p>
+        <p class="fine">Dropped files stay in this browser tab's memory. Nothing is uploaded.</p>
+      </section>
+    </main>
+
+    <script src="/arcade/emulatorjs/player.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+Freedoom: Phase 1 (freedoom1.wad) for Canon Arcade's DOOM slot
+Version: 0.13.0 (released 2024-01-29)
+Source:  https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip
+         (project: https://github.com/freedoom/freedoom)
+License: BSD-3-Clause (LICENSE, copied from COPYING.txt). Contributors: CREDITS.txt.
+
+Files kept: freedoom1.wad (unmodified), COPYING.txt -> LICENSE, CREDITS.txt.
+Dropped: freedoom2.wad, manuals, README/NEWS html.
+Played by EmulatorJS's PrBoom core via /arcade/emulatorjs/player.html?slot=doom.
+If server/arcade-roms/ holds DOOM.WAD or DOOM1.WAD, that file is used instead.

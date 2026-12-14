@@ -1,0 +1,3 @@
+DOOM slot: licence notice
+GPL-3.0 (EmulatorJS runtime, full text: ../emulatorjs/LICENSE)
+BSD-3-Clause (Freedoom: Phase 1 content, full text: ../freedoom/LICENSE)

@@ -1,0 +1,13 @@
+Canon Arcade cover art (600x900 WebP). Box art and key art belong to their publishers and are
+shown only to identify each game in this non-commercial student project, as TMDB/RAWG posters are.
+
+metal-slug.webp      METAL SLUG Steam library art (SNK), store app 366250
+doom.webp            DOOM (1993) box art (id Software), via English Wikipedia
+sf3-3rd-strike.webp  Street Fighter III: 3rd Strike arcade flyer (Capcom), via English Wikipedia
+tekken-5-dr.webp     Tekken: Dark Resurrection PSP cover (Bandai Namco), via English Wikipedia; PSP band cropped
+hexgl.webp           HexGL title art + track backdrop from the game's own files (MIT, BKcore)
+astray.webp          Astray screenshot via RAWG (game: Unlicense, Rye Terrell); title added
+underrun.webp        Underrun screenshot from phoboslab.org (MIT, Dominic Szablewski); title added
+radius-raid.webp     Radius Raid gameplay + menu screenshots from jackrugile.com (MIT, Jack Rugile); stripes after the js13k art
+hextris.webp         Hextris icon from the game's own files (GPL-3.0); title added
+stackbreaker.webp    Original (our own game)

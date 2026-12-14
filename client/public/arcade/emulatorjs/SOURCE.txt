@@ -1,0 +1,35 @@
+EmulatorJS runtime for Canon Arcade
+Version: 4.2.3 (stable release, 2025-07-05)
+Source:  https://github.com/EmulatorJS/EmulatorJS (tag v4.2.3)
+         files fetched from the version-pinned mirror https://cdn.emulatorjs.org/4.2.3/data/
+License: GPL-3.0 (LICENSE). Each core carries its own licence inside its .data bundle
+         (PPSSPP GPL-2.0+, PrBoom GPL-2.0, FinalBurn Neo non-commercial, PCSX ReARMed GPL-2.0).
+
+Included (data/):
+  loader.js, emulator.min.js, emulator.min.css
+  compression/  extract7z.js, extractzip.js, libunrar.js, libunrar.wasm
+  cores/        ppsspp-thread-wasm.data   PSP, THREADED, WebGL2 (Tekken 5: DR)
+                ppsspp-assets.dat         PPSSPP runtime assets (upstream ppsspp-assets.zip)
+                prboom-wasm.data, prboom-legacy-wasm.data              non-threaded (DOOM / Freedoom)
+                fbneo-wasm.data, fbneo-legacy-wasm.data                non-threaded (Metal Slug, 3rd Strike / SSF2T)
+                pcsx_rearmed-wasm.data, pcsx_rearmed-legacy-wasm.data  non-threaded (Tekken 3 PS1 fallback)
+                reports/<core>.json       build stamps EmulatorJS reads before loading a core
+  Both WebGL2 and -legacy builds ship for the non-threaded cores because EmulatorJS picks one
+  per browser and per its WebGL2 setting. No other cores (no mame2003_plus).
+
+Canon edits (all in data/ unless noted):
+  1. emulator.min.js: the update check fetch("https://cdn.emulatorjs.org/stable/data/version.json")
+     is replaced by Promise.resolve({ok:false}). Upstream runs it on every localhost load.
+  2. emulator.min.js: the "core not found locally, try cdn.emulatorjs.org" failsafe is short-circuited
+     (a=-1||...), so a missing core shows EmulatorJS's own error instead of a third-party request.
+  3. cores/ppsspp-assets.zip renamed to cores/ppsspp-assets.dat (IDM intercepts .zip URLs on
+     localhost); player.js maps it back with EJS_paths.
+  Not shipped: localization/ (player.js sets EJS_disableAutoLang = false; en-US is built in),
+  version.json, docs.
+
+PSP routing: since 2026-12-13 player.js boots `psp` from ../emulatorjs-psp/ (EmulatorJS 4.3.0-pre, newer
+PPSSPP core). cores/ppsspp-thread-wasm.data and ppsspp-assets.dat stay here unchanged but are no longer loaded.
+
+Canon files (not upstream): player.html, player.css, player.js (the ?slot=<slug> host).
+Cache: EJS_CacheLimit = 2147483648 (2 GB). In 4.2.3 this is still the supported per-ROM cache
+ceiling (default 1 GB), so a full PSP image can cache in IndexedDB.

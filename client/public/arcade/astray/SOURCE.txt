@@ -8,3 +8,5 @@ License:  Unlicense (public domain) (see License.md in this folder)
 Vendored unmodified for Canon Arcade, except:
 - index.html loads ball.png, concrete.png and brick.png relative to the page instead of from the
   site root (upstream assumes it is served at "/").
+- Three.js: the lens-flare vertex shader declares "uniform mediump int renderType" so its precision
+  matches the fragment shader (modern ANGLE refuses to link the mismatch and logs WebGL warnings).

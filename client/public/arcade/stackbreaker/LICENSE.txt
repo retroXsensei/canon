@@ -1,0 +1,9 @@
+STACKBREAKER
+Copyright (c) 2026 retroXsensei. All rights reserved.
+
+Original work by the author of Canon, included in Canon Arcade by the author.
+No licence is granted to redistribute or modify this build outside Canon.
+
+Bundled third-party components keep their own licences:
+- React, react-dom, three.js, @react-three/fiber, framer-motion, lucide-react, Tailwind CSS: MIT / ISC
+- Chakra Petch, JetBrains Mono, Space Grotesk fonts: SIL Open Font License 1.1

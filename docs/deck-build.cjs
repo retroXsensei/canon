@@ -239,44 +239,46 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
 // 8. Canon Arcade
 {
   const s = pptx.addSlide({ masterName: 'CANON' });
-  title(s, 'Canon Arcade: five open-source games run inside Canon, and the play time logs itself');
-  card(s, M, 1.6, 5.75, 4.75);
-  text(s, 'Self-hosted, offline-safe', { x: M + 0.3, y: 1.8, w: 5.2, h: 0.45, fontSize: 20, bold: true, color: C.ink });
-  const games = [
-    ['HexGL', 'racer · BKcore', 'MIT'],
-    ['Underrun', 'shooter · phoboslab', 'MIT'],
-    ['Space Huggers', 'run-and-gun · Frank Force', 'GPL-3.0'],
-    ['Hextris', 'puzzler · Hextris team', 'GPL-3.0'],
-    ['Astray', 'maze · wwwtyro', 'Unlicense'],
+  title(s, 'Canon Arcade: 10 playable games, led by our own C++ DSA roguelite, and play time logs itself');
+  card(s, M, 1.6, 6.2, 4.75, { line: C.game, lineW: 1.5 });
+  text(s, 'Original · C++ DSA', { x: M + 0.3, y: 1.78, w: 2.4, h: 0.36, fontSize: 13, bold: true, color: C.game });
+  text(s, 'STACKBREAKER', { x: M + 0.3, y: 2.1, w: 5.6, h: 0.5, fontSize: 24, bold: true, color: C.ink });
+  text(s, 'Poker-hand roguelite: React 19 + WebGL client, every rule in a C++17 engine on 14 hand-written data structures', { x: M + 0.3, y: 2.6, w: 5.6, h: 0.65, fontSize: 14 });
+  const bridge = [
+    ['React/WebGL build', '/arcade/stackbreaker/ in a sandboxed iframe'],
+    ['Same-origin calls', '/stackbreaker-api/api/* (no CORS needed)'],
+    ['Express reverse proxy', 'Node http · host pinned to 127.0.0.1 · 502 if down'],
+    ['C++17 server :8080', 'GET /api/arcade/stackbreaker/health in 1 s → offline card'],
   ];
-  games.forEach(([name, what, lic], i) => {
-    const y = 2.4 + i * 0.62;
-    s.addShape(pptx.shapes.OVAL, { x: M + 0.3, y: y + 0.12, w: 0.16, h: 0.16, fill: { color: C.game }, line: { color: C.game, width: 0 } });
-    text(s, name, { x: M + 0.6, y, w: 1.75, h: 0.4, fontSize: 17, bold: true, color: C.ink });
-    text(s, what, { x: M + 2.35, y: y + 0.03, w: 2.15, h: 0.4, fontSize: 14 });
-    text(s, lic, { x: M + 4.5, y: y + 0.03, w: 0.95, h: 0.4, fontSize: 13, color: C.muted, align: 'right' });
+  bridge.forEach(([h, d], i) => {
+    const y = 3.35 + i * 0.68;
+    text(s, String(i + 1), { x: M + 0.3, y, w: 0.35, h: 0.36, fontSize: 16, bold: true, color: C.game, fontFace: 'Consolas' });
+    text(s, h, { x: M + 0.7, y, w: 2.3, h: 0.36, fontSize: 15, bold: true, color: C.ink });
+    text(s, d, { x: M + 3.0, y: y + 0.02, w: 2.95, h: 0.62, fontSize: 12, color: C.ink2, valign: 'top' });
   });
-  text(s, 'Each keeps its LICENSE + SOURCE.txt; analytics and ad tags stripped, so 0 third-party requests', { x: M + 0.3, y: 5.55, w: 5.2, h: 0.65, fontSize: 14, color: C.muted });
 
-  card(s, 6.75, 1.6, 5.98, 4.75);
-  text(s, 'From session to shelf', { x: 7.05, y: 1.8, w: 5.4, h: 0.45, fontSize: 20, bold: true, color: C.ink });
-  const steps = [
-    ['Play in Canon', '/play/:slug · sandboxed same-origin iframe'],
-    ['Session timer', 'counts only while the tab is visible'],
-    ['Finish & log session', 'LogModal opens with the hours already added'],
-    ['PUT /api/logs/:mediaKey', 'one upsert; guests keep their time through login'],
+  card(s, 7.05, 1.6, 5.68, 4.75);
+  text(s, 'Self-hosted EmulatorJS (WASM) + 5 open-source', { x: 7.35, y: 1.8, w: 5.2, h: 0.45, fontSize: 17, bold: true, color: C.ink });
+  const slots = [
+    ['DOOM', 'PrBoom core · Freedoom bundled (BSD-3)'],
+    ['Metal Slug', 'FinalBurn Neo · bring your own ROM'],
+    ['SF III: 3rd Strike', 'FinalBurn Neo · SSF2T fallback · BYO'],
+    ['Tekken 5: DR', 'PPSSPP, threaded WebGL2 · COOP + COEP'],
   ];
-  steps.forEach(([h, d], i) => {
-    const y = 2.4 + i * 0.78;
-    text(s, String(i + 1), { x: 7.05, y, w: 0.4, h: 0.4, fontSize: 18, bold: true, color: C.game, fontFace: 'Consolas' });
-    text(s, h, { x: 7.5, y, w: 4.9, h: 0.38, fontSize: 17, bold: true, color: C.ink });
-    text(s, d, { x: 7.5, y: y + 0.36, w: 4.9, h: 0.36, fontSize: 14 });
+  slots.forEach(([name, d], i) => {
+    const y = 2.35 + i * 0.4;
+    s.addShape(pptx.shapes.OVAL, { x: 7.35, y: y + 0.12, w: 0.13, h: 0.13, fill: { color: C.game }, line: { color: C.game, width: 0 } });
+    text(s, name, { x: 7.6, y, w: 1.95, h: 0.38, fontSize: 14, bold: true, color: C.ink });
+    text(s, d, { x: 9.55, y: y + 0.02, w: 3.05, h: 0.38, fontSize: 11, color: C.ink2 });
   });
+  text(s, 'HexGL · Underrun · Radius Raid (MIT) · Hextris (GPL-3.0) · Astray (Unlicense)', { x: 7.35, y: 3.98, w: 5.2, h: 0.5, fontSize: 13, color: C.ink });
+  text(s, 'Each keeps LICENSE + SOURCE.txt; no ROMs shipped (git-ignored server/arcade-roms/, extensionless streams)', { x: 7.35, y: 4.5, w: 5.2, h: 0.55, fontSize: 12, color: C.muted });
+  text(s, 'Timer counts only while visible → Finish & log session → PUT /api/logs/:mediaKey', { x: 7.35, y: 5.08, w: 5.1, h: 0.55, fontSize: 13, color: C.ink2 });
   text(s, [
-    { text: 'Chrome, 1440 + 375 px: ', options: { color: C.ink2 } },
-    { text: '0 console errors · 0 failed requests', options: { color: C.game, bold: true } },
-  ], { x: 7.05, y: 5.6, w: 5.5, h: 0.55, fontSize: 14 });
-  source(s, 'Source: docs/SPEC.md §5, F13, §7.5; client/public/arcade/*/SOURCE.txt; server/data/seed/arcade.json');
+    { text: 'Chrome, 1440 / 390 / 375 px: ', options: { color: C.ink2 } },
+    { text: '0 console errors · 0 failed requests · 0 third-party', options: { color: C.game, bold: true } },
+  ], { x: 7.35, y: 5.65, w: 5.2, h: 0.55, fontSize: 13 });
+  source(s, 'Source: docs/SPEC.md §5, F13, §7.11, §7.12; server/routes/stackbreaker.js, arcadeRoms.js; client/public/arcade/*/SOURCE.txt');
 }
 
 // 9. Metrics
@@ -284,12 +286,12 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
   const s = pptx.addSlide({ masterName: 'CANON' });
   title(s, 'Quality is measured, not asserted: every number here was re-run for this viva');
   const tiles = [
-    ['179 / 179', 'backend tests pass (18 files, Vitest + Supertest)', C.game],
-    ['98.4%', 'line coverage (97.09% statements · 90.23% branches)', C.game],
+    ['212 / 212', 'backend tests pass (21 files, Vitest + Supertest; proxy on a Node stub, ROM routes on temp files)', C.game],
+    ['98.5%', 'line coverage (97.08% statements · 90.24% branches)', C.game],
     ['100', 'Lighthouse accessibility (axe rules) on 5 routes, desktop + mobile', C.tv],
     ['0 px', 'horizontal overflow at 375, 390 and 1440 px on every route', C.tv],
     ['<Poster> only', 'raw <img> is an ESLint error; media art and avatars are centralised', C.star],
-    ['Offline-safe', 'seed: 6 users · 56 media · 5 arcade games · 197 logs; demo runs with no file watcher', C.movie],
+    ['Offline-safe', 'seed: 6 users · 56 media · 10 arcade games · 197 logs; demo runs with no file watcher', C.movie],
   ];
   tiles.forEach(([big, small, color], i) => {
     const col = i % 3, row = Math.floor(i / 3);
@@ -322,7 +324,7 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
     text(s, h, { x: M + 1.35, y: y + 0.15, w: 4.3, h: 0.45, fontSize: 18, bold: true, color: C.ink });
     text(s, d, { x: M + 5.8, y: y + 0.17, w: 6.25, h: 0.45, fontSize: 15 });
   });
-  text(s, 'Run with npm run demo (no watcher). If time: /arcade → play Hextris → Finish & log session. Backup: docs/architecture.html', { x: M, y: 6.5, w: W - 2 * M, h: 0.4, fontSize: 15, color: C.muted });
+  text(s, 'Run with npm run demo (no watcher). If time: /arcade → STACKBREAKER (C++ via /stackbreaker-api) → DOOM (EmulatorJS) → Finish & log session. Backup: docs/architecture.html', { x: M, y: 6.5, w: W - 2 * M, h: 0.4, fontSize: 15, color: C.muted });
 }
 
 pptx.writeFile({ fileName: OUT }).then((f) => process.stdout.write(`wrote ${f}\n`));

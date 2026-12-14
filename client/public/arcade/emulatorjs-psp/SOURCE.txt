@@ -1,0 +1,27 @@
+EmulatorJS PSP-only runtime for Canon Arcade (Tekken 5: DR)
+Version: 4.3.0-pre (nightly channel; emulator.min.js reports ejs_version "4.3.0-pre")
+Fetched: 2026-12-13 from https://cdn.emulatorjs.org/nightly/data/
+Source:  https://github.com/EmulatorJS/EmulatorJS (pre-release v4.3.0-pre)
+Core:    ppsspp-thread-wasm.data, PPSSPP libretro core build 2.0.3, built 2026-07-25
+         (build.json minimumEJSVersion 4.3.0; reports/ppsspp.json requireThreads + defaultWebGL2)
+License: GPL-3.0 (LICENSE). PPSSPP is GPL-2.0+ (license.txt inside the core bundle).
+
+Included (data/): loader.js, emulator.min.js, emulator.min.css,
+  compression/extract7z.js (core bundle), compression/extractzip.js (PPSSPP assets),
+  cores/ppsspp-thread-wasm.data, cores/ppsspp-assets.dat, cores/reports/ppsspp.json.
+  No other cores, no localization/, no libunrar. Only `psp` boots from here; every other core
+  stays on ../emulatorjs/ (4.2.3).
+
+Canon edits:
+  1. emulator.min.js: update check fetch("https://cdn.emulatorjs.org/stable/data/version.json")
+     replaced by Promise.resolve({ok:!1}).
+  2. emulator.min.js: CDN core failsafe disabled (if(!1&&-1===g&&...)), so a missing file errors
+     locally instead of requesting cdn.emulatorjs.org.
+  3. cores/ppsspp-assets.zip renamed to .dat (IDM grabs .zip URLs); player.js maps it via EJS_paths.
+
+SHA-256 of the upstream files (before edits):
+  emulator.min.js           6386797afc2ea5fc47ebe1a6efd374b8f039150e5ef0d4ab43f009b399863456
+  loader.js                 32371c536fa5c793ef80bb87a2b89e4022c891c68d9d4d562bd2818a26ce005d
+  emulator.min.css          183f83f82a85c7fbf212863506700efe62c0646dba4c4acafcac432de9235248
+  ppsspp-thread-wasm.data   46ba9d7a749b5114c76c2485fc1b88bc30ef705b1568af4c43cbef5618403825
+  ppsspp-assets.zip         046f52792a06e3b6d07c8ff3961f11271102080760be4b2c38b1a3260054bad4

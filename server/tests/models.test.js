@@ -10,7 +10,7 @@ describe('loadConfig', () => {
   it('reads the documented variables with defaults', () => {
     expect(loadConfig(env)).toEqual({
       port: 5000, isProduction: false, clientUrl: 'http://localhost:5173', mongoUri: env.MONGO_URI,
-      sessionSecret: env.SESSION_SECRET, tmdbApiKey: 't', rawgApiKey: 'r', offlineMode: false,
+      sessionSecret: env.SESSION_SECRET, tmdbApiKey: 't', rawgApiKey: 'r', offlineMode: false, stackbreakerPort: 8080, stackbreakerAutostart: true,
     });
     expect(loadConfig({ ...env, PORT: '6000', NODE_ENV: 'production', CLIENT_URL: 'http://localhost:3000' })).toMatchObject({ port: 6000, isProduction: true, clientUrl: 'http://localhost:3000' });
   });
@@ -23,6 +23,17 @@ describe('loadConfig', () => {
   it('refuses to start with a short secret or no database', () => {
     expect(() => loadConfig({ ...env, SESSION_SECRET: 'short' })).toThrow(/SESSION_SECRET/);
     expect(() => loadConfig({ ...env, MONGO_URI: '' })).toThrow(/MONGO_URI/);
+  });
+
+  it('never auto-starts STACKBREAKER in tests or when STACKBREAKER_AUTOSTART=0', () => {
+    expect(loadConfig({ ...env, NODE_ENV: 'test' }).stackbreakerAutostart).toBe(false);
+    expect(loadConfig({ ...env, STACKBREAKER_AUTOSTART: '0' }).stackbreakerAutostart).toBe(false);
+    expect(loadConfig({ ...env, NODE_ENV: 'development' }).stackbreakerAutostart).toBe(true);
+  });
+
+  it('reads STACKBREAKER_PORT and rejects anything that is not a port', () => {
+    expect(loadConfig({ ...env, STACKBREAKER_PORT: '5050' }).stackbreakerPort).toBe(5050);
+    for (const bad of ['abc', '0', '70000', '80.5', '127.0.0.1:80']) expect(() => loadConfig({ ...env, STACKBREAKER_PORT: bad })).toThrow(/STACKBREAKER_PORT/);
   });
 });
 
