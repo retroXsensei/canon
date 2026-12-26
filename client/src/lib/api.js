@@ -1,3 +1,5 @@
+import { sfx } from '../utils/soundEngine.js';
+
 // The one place the client talks to the Canon API. Session auth rides on the httpOnly cookie.
 const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
 
@@ -30,6 +32,7 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
     });
   } catch (err) {
     if (err.name === 'AbortError') throw err;
+    sfx('error');
     throw new ApiError(0, { code: 'NETWORK', message: 'Canon’s server is unreachable. Is the API running on port 5000?' });
   }
   if (res.status === 204) return null;

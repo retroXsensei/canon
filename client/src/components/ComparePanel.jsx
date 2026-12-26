@@ -1,21 +1,21 @@
-import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { useApi } from '../lib/useApi.js';
 import { TYPES } from '../lib/format.js';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { ErrorState, RowsSkeleton } from './States.jsx';
 import { ProgressBar, Stars } from './ui.jsx';
 
 function MiniMedia({ media, children }) {
   return (
     <li className="flex min-w-0 items-center gap-3">
-      <Link to={`/media/${media.mediaKey}`} className="w-11 shrink-0 overflow-hidden rounded" tabIndex={-1} aria-hidden="true">
+      <PosterLink to={`/media/${media.mediaKey}`} className="w-11 shrink-0 overflow-hidden rounded" tabIndex={-1} aria-hidden="true">
         <Poster src={media.posterUrl} title={media.title} type={media.type} decorative />
-      </Link>
+      </PosterLink>
       <div className="min-w-0 flex-1">
-        <Link to={`/media/${media.mediaKey}`} className="link-underline tap-target inline-block max-w-full truncate text-sm font-medium">
+        <PosterLink to={`/media/${media.mediaKey}`} className="link-underline tap-target inline-block max-w-full truncate text-sm font-medium">
           {media.title}
-        </Link>
+        </PosterLink>
         {children}
       </div>
     </li>

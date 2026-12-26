@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { AI_QUERY } from '@shared/validation.js';
 import { api } from '../lib/api.js';
 import { useApi } from '../lib/useApi.js';
+import { sfx } from '../utils/soundEngine.js';
 import { TypeTag } from './ui.jsx';
 
 const NAV = [
@@ -63,6 +64,7 @@ function Option({ item, id, selected, onPick, onHover }) {
     <div
       id={id}
       role="option"
+      data-sfx="self"
       aria-selected={selected}
       onMouseDown={(e) => e.preventDefault()} // keep focus in the input
       onClick={onPick}
@@ -113,6 +115,7 @@ function PaletteDialog({ onClose }) {
 
   const pick = (item) => {
     onClose();
+    if (item.play) sfx('arcadeLaunch');
     navigate(item.to);
   };
 
@@ -175,7 +178,7 @@ function PaletteDialog({ onClose }) {
             }}
             className="min-h-14 min-w-0 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-muted focus:outline-none"
           />
-          <button type="button" onClick={onClose} className="pressable shrink-0 rounded-[6px] border border-line px-2 py-1 font-mono text-xs text-muted hover:text-ink min-h-11 min-w-11" aria-label="Close search">
+          <button type="button" data-sfx="self" onClick={onClose} className="pressable shrink-0 rounded-[6px] border border-line px-2 py-1 font-mono text-xs text-muted hover:text-ink min-h-11 min-w-11" aria-label="Close search">
             Esc
           </button>
         </div>

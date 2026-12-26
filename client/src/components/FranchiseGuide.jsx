@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
 import { api } from '../lib/api.js';
+import { sfx } from '../utils/soundEngine.js';
 import { AiCore, Sparkle } from './AskStage.jsx';
 import { ErrorState } from './States.jsx';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { Pills, TypeTag } from './ui.jsx';
 
 const FOCUS = [
@@ -26,16 +27,16 @@ function StepCard({ step, index }) {
         {step.stage}
       </h3>
       <div className="mt-4 flex gap-4">
-        <Link to={href} tabIndex={-1} aria-hidden="true" className="media-tile-frame w-24 shrink-0 self-start overflow-hidden rounded-lg border border-white/10">
+        <PosterLink to={href} tabIndex={-1} aria-hidden="true" className="media-tile-frame w-24 shrink-0 self-start overflow-hidden rounded-lg border border-white/10">
           <span className="media-tile-img block">
             <Poster src={media.posterUrl} title={media.title} type={media.type} decorative eager />
           </span>
-        </Link>
+        </PosterLink>
         <div className="min-w-0 flex-1">
           <p className="text-base font-medium leading-snug text-ink [overflow-wrap:anywhere]">
-            <Link to={href} className="link-underline tap-target">
+            <PosterLink to={href} className="link-underline tap-target">
               {media.title}
-            </Link>
+            </PosterLink>
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted">
             <TypeTag type={media.type} />
@@ -91,7 +92,12 @@ function GuidePanel({ slug, name, options, focus, setFocus, answers, setAnswers 
   useEffect(() => {
     if (!wanted) return undefined;
     const ctrl = new AbortController();
-    const save = (answer) => !ctrl.signal.aborted && setAnswers((all) => ({ ...all, [focus]: answer }));
+    const save = (answer) => {
+      if (ctrl.signal.aborted) return;
+      setAnswers((all) => ({ ...all, [focus]: answer }));
+      sfx(answer.guide ? 'aiComplete' : 'error');
+    };
+    sfx('aiStart');
     api(`/ai/franchise-guide/${encodeURIComponent(slug)}`, { method: 'POST', body: { focus }, signal: ctrl.signal }).then(
       (data) => save({ guide: data }),
       (err) => save({ error: err }),
@@ -131,9 +137,9 @@ function GuidePanel({ slug, name, options, focus, setFocus, answers, setAnswers 
           {guide?.comingNext && (
             <p className="mt-5 text-sm text-muted">
               Coming next:{' '}
-              <Link to={`/media/${guide.comingNext.mediaKey}`} className="link-underline tap-target text-ink-2">
+              <PosterLink to={`/media/${guide.comingNext.mediaKey}`} className="link-underline tap-target text-ink-2">
                 {guide.comingNext.title}
-              </Link>
+              </PosterLink>
               {guide.comingNext.releaseWindow && ` (${guide.comingNext.releaseWindow})`}
             </p>
           )}

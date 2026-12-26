@@ -4,9 +4,11 @@ import { motion } from 'motion/react';
 import { api } from '../lib/api.js';
 import { useApi } from '../lib/useApi.js';
 import { useAuth } from '../lib/AuthContext.jsx';
+import { sfx } from '../utils/soundEngine.js';
 import { Avatar } from '../components/Avatar.jsx';
 import { CoopBracket } from '../components/CoopBracket.jsx';
 import { Poster } from '../components/Poster.jsx';
+import { PosterLink } from '../components/PosterLink.jsx';
 import { EmptyState, ErrorState, RowsSkeleton } from '../components/States.jsx';
 import { Pills, TypeTag } from '../components/ui.jsx';
 
@@ -81,13 +83,16 @@ export default function CoopPage() {
     setBusy(true);
     setError(null);
     setBracketOpen(false);
+    sfx('aiStart');
     try {
       const data = await api('/ai/coop-match', {
         method: 'POST',
         body: { userA, userB, medium, mood: mood.trim() },
       });
       setResult(data);
+      sfx('aiComplete');
     } catch (err) {
+      sfx('error');
       setError(err);
     } finally {
       setBusy(false);
@@ -229,9 +234,9 @@ export default function CoopPage() {
               {result.picks.map((pick) => (
                 <li key={pick.mediaKey} data-type={pick.media.type} className="card flex min-w-0 flex-col justify-between p-4 sm:p-5">
                   <div className="flex items-start gap-4">
-                    <Link to={`/media/${pick.mediaKey}`} className="w-24 shrink-0 overflow-hidden rounded-[8px] border border-white/10 sm:w-28">
+                    <PosterLink to={`/media/${pick.mediaKey}`} className="w-24 shrink-0 overflow-hidden rounded-[8px] border border-white/10 sm:w-28">
                       <Poster src={pick.media.posterUrl} title={pick.media.title} type={pick.media.type} />
-                    </Link>
+                    </PosterLink>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <TypeTag type={pick.media.type} />
@@ -239,9 +244,9 @@ export default function CoopPage() {
                           {pick.matchScore}% match
                         </span>
                       </div>
-                      <Link to={`/media/${pick.mediaKey}`} className="link-underline mt-2 inline-block max-w-full text-lg font-medium text-ink">
+                      <PosterLink to={`/media/${pick.mediaKey}`} className="link-underline mt-2 inline-block max-w-full text-lg font-medium text-ink">
                         {pick.media.title}
-                      </Link>
+                      </PosterLink>
                       <p className="mt-0.5 text-xs text-muted">
                         {[pick.media.year, ...(pick.media.genres ?? [])].filter(Boolean).join(' · ')}
                       </p>

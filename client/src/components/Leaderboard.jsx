@@ -5,6 +5,7 @@ import { useApi } from '../lib/useApi.js';
 import { TYPES, TYPE_FILTERS } from '../lib/format.js';
 import { Pills, ProgressBar, TypeTag } from './ui.jsx';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { ErrorState, RowsSkeleton } from './States.jsx';
 import { Reveal } from './Reveal.jsx';
 
@@ -91,7 +92,7 @@ function Row({ row, mode, params, index }) {
         ) : (
           <span className="w-7 shrink-0 text-center font-mono text-sm tabular-nums text-muted">{row.rank}</span>
         )}
-        <Link to={`/media/${media.mediaKey}`} className="group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-[8px] sm:gap-4">
+        <PosterLink to={`/media/${media.mediaKey}`} className="group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-[8px] sm:gap-4">
           <span className="w-10 shrink-0 overflow-hidden rounded-lg border border-white/10 sm:w-14">
             <span className="block transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-110">
               <Poster src={media.posterUrl} title={media.title} type={media.type} eager={row.rank <= 5} decorative />
@@ -106,7 +107,7 @@ function Row({ row, mode, params, index }) {
               {media.year && <span className="tabular-nums">{media.year}</span>}
             </span>
           </span>
-        </Link>
+        </PosterLink>
         <span className="score-badge shrink-0 rounded-full px-2 py-1 font-mono text-sm tabular-nums sm:px-3 sm:text-base">{mode === 'ranked' ? row.score.toFixed(2) : row.score.toFixed(1)}</span>
         <button
           type="button"

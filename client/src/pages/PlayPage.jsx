@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useApi } from '../lib/useApi.js';
 import { useAuth } from '../lib/AuthContext.jsx';
+import { useDocumentPiP } from '../hooks/useDocumentPiP.js';
 import { LogModal } from '../components/LogModal.jsx';
+import { TimerPip } from '../components/PipWidgets.jsx';
 import { ErrorState, PageSkeleton } from '../components/States.jsx';
 import { FRAME_QUIRKS, fitFrame, isScrollKey, prepareFrame } from '../lib/arcadeFrame.js';
 
@@ -10,32 +12,37 @@ const MAX_SESSION_S = 24 * 3600;
 const pad = (n) => String(n).padStart(2, '0');
 const clock = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}:` : '') + `${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
 
-/** Seconds of active play: ticks only while `running` and the tab is visible. */
-function useSessionTimer(initial, running) {
+/**
+ * Seconds of active play: ticks only while `running` and the tab is visible. A popped-out timer keeps counting while Canon's tab
+ * is hidden, on the floating window's own clock, because Chrome slows timers in hidden tabs.
+ */
+function useSessionTimer(initial, running, pipWin) {
   const [seconds, setSeconds] = useState(initial);
   useEffect(() => {
     if (!running) return undefined;
-    const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') setSeconds((s) => Math.min(s + 1, MAX_SESSION_S));
+    const host = pipWin ?? window;
+    const id = host.setInterval(() => {
+      if (pipWin || document.visibilityState === 'visible') setSeconds((s) => Math.min(s + 1, MAX_SESSION_S));
     }, 1000);
-    return () => window.clearInterval(id);
-  }, [running]);
+    return () => host.clearInterval(id);
+  }, [running, pipWin]);
   return [seconds, setSeconds];
 }
 
 const ICONS = {
   controls: 'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8',
   fullscreen: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  popout: 'M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9',
   restart: 'M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4',
 };
-/** Toolbar button: icon-only below 640 px, icon + label above; the label is always the accessible name. */
-function BarButton({ icon, label, ...rest }) {
+/** Toolbar button: icon-only below 640 px (1024 px with `wide`), icon + label above; the label is always the accessible name. */
+function BarButton({ icon, label, wide = false, ...rest }) {
   return (
     <button type="button" className="pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-[8px] px-2.5 text-sm text-ink-2 hover:bg-raised hover:text-ink" {...rest}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={ICONS[icon]} />
       </svg>
-      <span className="sr-only sm:not-sr-only">{label}</span>
+      <span className={wide ? 'sr-only lg:not-sr-only' : 'sr-only sm:not-sr-only'}>{label}</span>
     </button>
   );
 }
@@ -60,8 +67,10 @@ function Theater({ game, media, onLogged }) {
   const [isFull, setFull] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
   const [saved, setSaved] = useState(false);
+  const pip = useDocumentPiP();
+  const running = started && !logOpen;
   // ?t= carries a guest's time through the login redirect.
-  const [seconds, setSeconds] = useSessionTimer(Math.min(MAX_SESSION_S, Math.max(0, Number.parseInt(params.get('t') ?? '', 10) || 0)), started && !logOpen);
+  const [seconds, setSeconds] = useSessionTimer(Math.min(MAX_SESSION_S, Math.max(0, Number.parseInt(params.get('t') ?? '', 10) || 0)), running, pip.win);
   const quirk = FRAME_QUIRKS[slug];
   const [frameStyle, setFrameStyle] = useState(() => fitFrame(quirk, ...(quirk?.box ?? [0, 0])));
   const unguard = useRef(() => {});
@@ -145,6 +154,10 @@ function Theater({ game, media, onLogged }) {
     if (user) return setLogOpen(true);
     navigate(`/login?next=${encodeURIComponent(`/play/${slug}?t=${seconds}`)}`);
   };
+  const finishFromPip = () => {
+    window.focus(); // allowed because the click in the floating window counts as a user gesture
+    finish();
+  };
   const onSaved = (log) => {
     onLogged(log);
     if (!log) return; // "Remove from shelf" also lands here
@@ -163,15 +176,24 @@ function Theater({ game, media, onLogged }) {
           </Link>
           <h1 className="min-w-0 flex-1 truncate text-base font-medium sm:flex-none">{game.title}</h1>
           <p role="timer" className="inline-flex items-center gap-2 rounded-[8px] bg-raised px-2.5 py-1 font-mono text-sm tabular-nums">
-            <span aria-hidden="true" className={`size-2 rounded-full ${started && !logOpen ? 'bg-game' : 'bg-muted'}`} />
+            <span aria-hidden="true" className={`size-2 rounded-full ${running ? 'bg-game' : 'bg-muted'}`} />
             <span className="sr-only">Session time </span>
             {clock(seconds)}
           </p>
+          {pip.supported && (
+            <BarButton
+              icon="popout"
+              label={pip.win ? 'Dock Timer' : 'Pop Out Timer'}
+              wide
+              data-sfx="self"
+              onClick={() => (pip.win ? pip.closePiP() : pip.openPiP({ width: 320, height: 210, title: `${game.title} session` }))}
+            />
+          )}
           <div className="ml-auto flex items-center gap-1">
             <BarButton icon="controls" label="Controls" aria-expanded={showControls} aria-controls="game-controls" onClick={() => setShowControls((v) => !v)} />
             {document.fullscreenEnabled && <BarButton icon="fullscreen" label={isFull ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFull} />}
             <BarButton icon="restart" label="Restart" onClick={restart} />
-            <button type="button" className="btn btn-play ml-1 px-3 text-sm" onClick={finish} disabled={!ready || !media}>
+            <button type="button" data-sfx="logSaved" className="btn btn-play ml-1 px-3 text-sm" onClick={finish} disabled={!ready || !media}>
               <span>Finish &amp; log<span className="hidden sm:inline"> session</span></span>
             </button>
           </div>
@@ -201,7 +223,7 @@ function Theater({ game, media, onLogged }) {
           allow="fullscreen; autoplay"
         />
         {!focused && (
-          <button type="button" onClick={focusGame} className="absolute inset-0 grid cursor-pointer place-items-center bg-black/55">
+          <button type="button" data-sfx={started ? undefined : 'arcadeLaunch'} onClick={focusGame} className="absolute inset-0 grid cursor-pointer place-items-center bg-black/55">
             <span className="btn btn-play pointer-events-none">{started ? 'Click to resume' : `Click to play ${game.title}`}</span>
           </button>
         )}
@@ -226,6 +248,7 @@ function Theater({ game, media, onLogged }) {
         )}
       </div>
 
+      <TimerPip root={pip.root} title={game.title} time={clock(seconds)} running={running} onFinish={finishFromPip} canFinish={ready && Boolean(media)} />
       <LogModal open={logOpen} onClose={() => setLogOpen(false)} media={media} log={media?.viewerLog ?? null} addHours={seconds / 3600} onSaved={onSaved} />
     </>
   );

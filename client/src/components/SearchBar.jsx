@@ -5,6 +5,7 @@ import { api } from '../lib/api.js';
 import { TYPE_FILTERS, plural } from '../lib/format.js';
 import { Pills, TypeTag } from './ui.jsx';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 
 /** Live cross-media search (SPEC F3): debounced 300 ms, JSON from /api/media/search, filter pills by type. */
 export function SearchBar() {
@@ -98,7 +99,7 @@ export function SearchBar() {
                 <ul className="max-h-[26rem] divide-y divide-line overflow-y-auto">
                   {media.map((m, i) => (
                     <li key={m.mediaKey}>
-                      <Link to={`/media/${m.mediaKey}`} className="flex min-h-16 items-center gap-3 px-3 py-2 transition-colors duration-150 hover:bg-raised">
+                      <PosterLink to={`/media/${m.mediaKey}`} className="flex min-h-16 items-center gap-3 px-3 py-2 transition-colors duration-150 hover:bg-raised">
                         <span className="w-10 shrink-0 overflow-hidden rounded-md">
                           <Poster src={m.posterUrl} title={m.title} type={m.type} />
                         </span>
@@ -110,7 +111,7 @@ export function SearchBar() {
                           </span>
                         </span>
                         {i >= localCount && <span className="shrink-0 font-mono text-xs text-muted">{m.type === 'GAME' ? 'RAWG' : 'TMDB'}</span>}
-                      </Link>
+                      </PosterLink>
                     </li>
                   ))}
                 </ul>

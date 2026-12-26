@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { sfx } from '../utils/soundEngine.js';
 import { ApiError, streamApi } from './api.js';
 
 const FLUSH_MS = 40; // a small model writes ~100 tokens a second: paint them in batches, not one render each
@@ -38,6 +39,7 @@ export function useAiStream(path, request) {
     const started = Date.now();
     let view = EMPTY;
     let timer = null;
+    sfx('aiStart');
     const flush = () => {
       clearTimeout(timer);
       timer = null;
@@ -46,6 +48,7 @@ export function useAiStream(path, request) {
     const finish = (error) => {
       if (!view.done) view = { ...view, error, done: true };
       flush();
+      if (!ctrl.signal.aborted) sfx(view.answer ? 'aiComplete' : 'error');
     };
     streamApi(path, {
       body: JSON.parse(key.slice(0, key.lastIndexOf('#'))),

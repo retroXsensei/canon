@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useApi } from '../lib/useApi.js';
 import { Poster } from '../components/Poster.jsx';
+import { PosterLink } from '../components/PosterLink.jsx';
 import { EmptyState, ErrorState, RowsSkeleton } from '../components/States.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 
@@ -12,11 +13,11 @@ function GameRow({ game, romReady, index }) {
   const { playable: p } = game;
   return (
     <li style={{ '--i': index }} data-type="GAME" className={`media-tile glass-panel flex gap-4 rounded-2xl p-4 sm:gap-6 sm:p-5 ${p.badge ? 'arcade-spotlight lg:col-span-2' : ''}`}>
-      <Link to={`/media/${game.mediaKey}`} className="media-tile-frame w-24 shrink-0 self-start overflow-hidden rounded-[10px] border border-white/10 sm:w-36" tabIndex={-1} aria-hidden="true">
+      <PosterLink to={`/media/${game.mediaKey}`} className="media-tile-frame w-24 shrink-0 self-start overflow-hidden rounded-[10px] border border-white/10 sm:w-36" tabIndex={-1} aria-hidden="true">
         <span className="media-tile-img block">
           <Poster src={game.posterUrl} title={game.title} type={game.type} decorative />
         </span>
-      </Link>
+      </PosterLink>
       <div className="flex min-w-0 flex-1 flex-col">
         {p.badge && <p className="mb-2 self-start rounded-full border border-game px-2.5 py-0.5 text-xs font-medium text-game">{p.badge}</p>}
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
@@ -34,9 +35,9 @@ function GameRow({ game, romReady, index }) {
           <Link to={`/play/${p.slug}`} className="btn btn-play">
             Play <span className="sr-only">{game.title}</span>
           </Link>
-          <Link to={`/media/${game.mediaKey}`} className="btn btn-ghost">
+          <PosterLink to={`/media/${game.mediaKey}`} className="btn btn-ghost">
             Details <span className="sr-only">for {game.title}</span>
-          </Link>
+          </PosterLink>
         </div>
       </div>
     </li>

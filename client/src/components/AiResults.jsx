@@ -4,7 +4,9 @@ import { AI_COMPARE } from '@shared/validation.js';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { STATUS_LABELS } from '../lib/format.js';
+import { sfx } from '../utils/soundEngine.js';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { TypeTag } from './ui.jsx';
 import { EmptyState, ErrorState } from './States.jsx';
 import { HeadToHead } from './HeadToHead.jsx';
@@ -40,7 +42,10 @@ function SaveButton({ pick }) {
     setState({ busy: true, text: null, failed: false });
     try {
       const { viewerLog } = await api(`/media/${pick.mediaKey}`);
-      if (!viewerLog) await api(`/logs/${pick.mediaKey}`, { method: 'PUT', body: { status: 'PLANNED' } });
+      if (!viewerLog) {
+        await api(`/logs/${pick.mediaKey}`, { method: 'PUT', body: { status: 'PLANNED' } });
+        sfx('logSaved');
+      }
       setState({ busy: false, text: viewerLog ? `Already in ${STATUS_LABELS[pick.type][viewerLog.status]}` : added, failed: false });
     } catch {
       setState({ busy: false, text: 'Couldn’t save. Try again', failed: true });
@@ -58,16 +63,16 @@ function PickCard({ pick, chosen, full, onToggle, signedIn }) {
   const href = `/media/${pick.mediaKey}`;
   return (
     <li data-type={pick.type} className="pick-in media-tile glass-panel flex gap-3 rounded-2xl p-3">
-      <Link to={href} tabIndex={-1} aria-hidden="true" className="media-tile-frame w-24 shrink-0 self-start overflow-hidden rounded-lg border border-white/10">
+      <PosterLink to={href} tabIndex={-1} aria-hidden="true" className="media-tile-frame w-24 shrink-0 self-start overflow-hidden rounded-lg border border-white/10">
         <span className="media-tile-img block">
           <Poster src={pick.posterUrl} title={pick.title} type={pick.type} decorative />
         </span>
-      </Link>
+      </PosterLink>
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="text-base font-medium leading-snug">
-          <Link to={href} className="link-underline">
+          <PosterLink to={href} className="link-underline">
             {pick.title}
-          </Link>
+          </PosterLink>
         </h3>
         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
           <TypeTag type={pick.type} />

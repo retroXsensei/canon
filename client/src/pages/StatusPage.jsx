@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useApi } from '../lib/useApi.js';
 import { useLiveEvents } from '../lib/useLiveEvents.js';
-import { LiveDot } from '../components/LiveActivity.jsx';
+import { LiveDot } from '../components/LiveDot.jsx';
 import { ErrorState } from '../components/States.jsx';
 
 /** Probed once: creating a context is cheap, and it is released straight away. */

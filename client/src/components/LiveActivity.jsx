@@ -3,27 +3,17 @@ import { Link } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLiveEvents } from '../lib/useLiveEvents.js';
 import { useApi } from '../lib/useApi.js';
+import { useDocumentPiP } from '../hooks/useDocumentPiP.js';
+import { LiveDot } from './LiveDot.jsx';
+import { LiveFeedPip } from './PipWidgets.jsx';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { Reveal } from './Reveal.jsx';
 import { RowsSkeleton } from './States.jsx';
 import { STATUS_LABELS, TYPES } from '../lib/format.js';
 import { Stars } from './ui.jsx';
 
 const MAX_ITEMS = 8;
-const LABELS = { live: 'Live', connecting: 'Connecting…', offline: 'Offline' };
-
-/** Connection pill: a pulsing dot only while the stream is up (the pulse is skipped under reduced motion). */
-export function LiveDot({ status }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-2">
-      <span aria-hidden="true" className="relative flex size-2">
-        {status === 'live' && <span className="absolute inline-flex size-full rounded-full bg-ok opacity-60 motion-safe:animate-ping" />}
-        <span className={`relative inline-flex size-2 rounded-full ${status === 'live' ? 'bg-ok' : 'bg-muted'}`} />
-      </span>
-      {LABELS[status]}
-    </span>
-  );
-}
 
 /** Today: the time; earlier: the day (preloaded items can be days old). */
 function when(iso) {
@@ -46,18 +36,18 @@ function Row({ it, likes }) {
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
       className={`flex items-center gap-3 px-3 py-2.5 text-sm sm:px-4 ${it.fresh ? 'live-fresh' : ''}`}
     >
-      <Link to={href} tabIndex={-1} aria-hidden="true" data-type={it.medium} className="w-10 shrink-0 overflow-hidden rounded-md border border-white/10">
+      <PosterLink to={href} tabIndex={-1} aria-hidden="true" data-type={it.medium} className="w-10 shrink-0 overflow-hidden rounded-md border border-white/10">
         <Poster src={it.posterUrl} title={it.mediaTitle} type={it.medium} decorative />
-      </Link>
+      </PosterLink>
       <span className="min-w-0 flex-1">
         <span className="block [overflow-wrap:anywhere]">
           <Link to={`/profile/${it.username}`} className="link-underline font-medium">
             {it.displayName}
           </Link>{' '}
           <span className="text-ink-2">marked</span>{' '}
-          <Link to={href} className="link-underline font-medium">
+          <PosterLink to={href} className="link-underline font-medium">
             {it.mediaTitle}
-          </Link>{' '}
+          </PosterLink>{' '}
           <span className="text-ink-2">as {STATUS_LABELS[it.medium]?.[it.status] ?? it.status}</span>
         </span>
         <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -94,6 +84,7 @@ export function LiveActivity() {
   });
   const items = [...live, ...(recent.data?.data ?? []).filter((r) => !live.some((x) => x.id === r.id))].slice(0, MAX_ITEMS);
   const latest = live[0];
+  const pip = useDocumentPiP();
 
   return (
     <section aria-labelledby="live-title" className="ambient py-12 sm:py-16" style={{ '--wc': 'var(--color-ok)', '--wx': '85%', '--wy': '40%' }}>
@@ -105,7 +96,14 @@ export function LiveActivity() {
             </h2>
             <p className="mt-1 text-sm text-ink-2">What the community is logging right now.</p>
           </div>
-          <LiveDot status={status} />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <LiveDot status={status} />
+            {pip.supported && (
+              <button type="button" data-sfx="self" className="btn btn-ghost px-3 text-sm" onClick={() => (pip.win ? pip.closePiP() : pip.openPiP({ width: 360, height: 300, title: 'Canon live activity' }))}>
+                {pip.win ? 'Dock Live Feed' : 'Pop Out Live Feed'}
+              </button>
+            )}
+          </div>
         </div>
         <p className="sr-only" aria-live="polite">
           {latest ? `${latest.displayName} logged ${latest.mediaTitle}` : ''}
@@ -128,6 +126,7 @@ export function LiveActivity() {
           </ul>
         )}
       </Reveal>
+      <LiveFeedPip root={pip.root} items={items} status={status} />
     </section>
   );
 }

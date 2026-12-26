@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { Link } from 'react-router';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { TYPES, starsLabel, toStars } from '../lib/format.js';
 
 /**
@@ -116,7 +116,7 @@ export function MediaTile({ media, children, eager = false, showType = true, bad
   const pill = [badge, media.year].filter(Boolean);
   return (
     <div className="media-tile min-w-0" data-type={media.type} style={style}>
-      <Link to={`/media/${media.mediaKey}`} className="block rounded-[10px] focus-visible:outline-offset-4">
+      <PosterLink to={`/media/${media.mediaKey}`} className="block rounded-[10px] focus-visible:outline-offset-4">
         <span className="media-tile-frame block overflow-hidden rounded-[10px] border border-white/10">
           <span className="media-tile-img block">
             <Poster src={media.posterUrl} title={media.title} type={media.type} eager={eager} />
@@ -128,7 +128,7 @@ export function MediaTile({ media, children, eager = false, showType = true, bad
           )}
         </span>
         <span className="mt-2 block truncate text-sm font-medium">{media.title}</span>
-      </Link>
+      </PosterLink>
       {(showType || media.year) && (
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
           {showType && <TypeTag type={media.type} />}

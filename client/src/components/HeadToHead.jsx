@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router';
 import { useAiStream } from '../lib/useAiStream.js';
 import { plural } from '../lib/format.js';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { ThoughtTrace } from './ThoughtTrace.jsx';
 import { ErrorState } from './States.jsx';
 import { TypeTag } from './ui.jsx';
@@ -25,9 +25,9 @@ function Contender({ facts, verdict, won, decided }) {
         </div>
         <div className="min-w-0">
           <h3 className="text-lg font-medium leading-snug">
-            <Link to={`/media/${media.mediaKey}`} className="link-underline">
+            <PosterLink to={`/media/${media.mediaKey}`} className="link-underline">
               {media.title}
-            </Link>
+            </PosterLink>
           </h3>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
             <TypeTag type={media.type} />

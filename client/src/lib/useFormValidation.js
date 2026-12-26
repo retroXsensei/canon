@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { sfx } from '../utils/soundEngine.js';
 
 /** Human message for a field that fails its HTML5 constraints (the Constraint Validation API). */
 function nativeMessage(el) {
@@ -15,7 +16,9 @@ function nativeMessage(el) {
   return el.validationMessage;
 }
 
-const focusField = (form, name) => {
+/** A rejected submit: the error thud, and focus on the first bad field. */
+const rejectAt = (form, name) => {
+  sfx('error');
   const el = form?.elements.namedItem(name);
   (el instanceof HTMLElement ? el : el?.[0])?.focus?.();
 };
@@ -76,7 +79,7 @@ export function useFormValidation(customRules) {
       const next = collect(form);
       setErrors(next);
       const first = Object.keys(next)[0];
-      if (first) focusField(form, first);
+      if (first) rejectAt(form, first);
       return !first;
     },
     [collect],
@@ -86,7 +89,7 @@ export function useFormValidation(customRules) {
   const showServerErrors = useCallback((fields, form) => {
     setErrors(fields);
     const first = Object.keys(fields)[0];
-    if (first) focusField(form, first);
+    if (first) rejectAt(form, first);
   }, []);
 
   /** Spread onto an input: wires its error text and invalid state for assistive tech. */

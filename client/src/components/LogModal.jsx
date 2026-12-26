@@ -4,6 +4,7 @@ import { STATUSES_BY_TYPE, LIMITS, validateLogInput, validateReview } from '@sha
 import { api } from '../lib/api.js';
 import { STATUS_LABELS, today } from '../lib/format.js';
 import { useFormValidation } from '../lib/useFormValidation.js';
+import { sfx } from '../utils/soundEngine.js';
 import { Modal } from './Modal.jsx';
 import { Field, Stars } from './ui.jsx';
 
@@ -114,12 +115,16 @@ function LogForm({ media, log, review, addHours, onSaved, onClose }) {
       const saved = await api(`/logs/${media.mediaKey}`, { method: 'PUT', body: buildBody(s, type) });
       const text = s.reviewBody.trim();
       if (text && (text !== review?.body || s.spoilers !== review?.containsSpoilers)) await saveReview(text);
+      sfx('logSaved');
       onSaved(saved);
       onClose();
     } catch (err) {
       if (err.status === 401) navigate(`/login?next=${encodeURIComponent(location.pathname)}`);
       else if (err.status === 422) showServerErrors(err.fields, form);
-      else setFormError(err.message);
+      else {
+        sfx('error');
+        setFormError(err.message);
+      }
     } finally {
       setSaving(false);
     }

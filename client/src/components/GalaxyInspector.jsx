@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { TYPES, plural } from '../lib/format.js';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { Stars, TypeTag } from './ui.jsx';
 
 const chipColor = (n) => (n.kind === 'hub' ? 'var(--color-ink)' : n.playable ? 'var(--color-gold)' : `var(--color-${n.type.toLowerCase()}-hi)`);
@@ -53,9 +54,9 @@ function StarCard({ node, headingRef, onPick }) {
         </div>
       </div>
       <div className="mt-5 flex flex-wrap gap-2.5">
-        <Link to={`/media/${mediaKey}`} className="btn btn-primary flex-1 whitespace-nowrap">
+        <PosterLink to={`/media/${mediaKey}`} className="btn btn-primary flex-1 whitespace-nowrap">
           Open Details <span aria-hidden="true">→</span>
-        </Link>
+        </PosterLink>
         {playSlug && (
           <Link to={`/play/${playSlug}`} className="btn btn-play flex-1 whitespace-nowrap">
             Play Now <span aria-hidden="true">▶</span>

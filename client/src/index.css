@@ -227,6 +227,23 @@
   }
 }
 
+/* Route changes that go through viewTransition.js (SPEC §5.2): the page cross-fades while the clicked poster travels into the hero. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(canon-poster-morph),
+::view-transition-old(canon-poster-morph),
+::view-transition-new(canon-poster-morph) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(canon-poster-morph),
+::view-transition-new(canon-poster-morph) {
+  height: 100%;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  overflow: clip;
+}
+
 /* Arcade theater fullscreen: the stage (or a game's own fullscreen iframe) fills the screen on pure black. */
 .arcade-stage:fullscreen,
 .arcade-stage:-webkit-full-screen {

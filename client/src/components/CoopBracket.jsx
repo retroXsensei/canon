@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
+import { sfx } from '../utils/soundEngine.js';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 import { TypeTag } from './ui.jsx';
 
 function roundLabel(count) {
@@ -23,6 +25,11 @@ function initialBracket(picks) {
 /** 1v1 Quick Bracket tiebreaker: head-to-head poster rounds until one Tonight's Winner emerges. */
 export function CoopBracket({ picks, onClose }) {
   const [state, setState] = useState(() => initialBracket(picks));
+  const won = Boolean(state.winner);
+
+  useEffect(() => {
+    if (won) sfx('logSaved');
+  }, [won]);
 
   function choose(pick) {
     setState((prev) => {
@@ -52,7 +59,7 @@ export function CoopBracket({ picks, onClose }) {
       >
         <div className="aura-glow" aria-hidden="true" />
         <div className="aura">
-          <div className="aura-stage p-5 sm:p-8">
+          <div data-poster-card className="aura-stage p-5 sm:p-8">
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
               <div className="w-36 shrink-0 overflow-hidden rounded-[12px] border border-white/15 shadow-2xl sm:w-44" data-type={w.media.type}>
                 <Poster src={w.media.posterUrl} title={w.media.title} type={w.media.type} eager />
@@ -74,9 +81,9 @@ export function CoopBracket({ picks, onClose }) {
                       Play in Canon
                     </Link>
                   )}
-                  <Link to={`/media/${w.mediaKey}`} className="btn btn-primary">
+                  <PosterLink to={`/media/${w.mediaKey}`} className="btn btn-primary">
                     Open title page
-                  </Link>
+                  </PosterLink>
                   <button type="button" className="btn btn-ghost" onClick={() => setState(initialBracket(picks))}>
                     Replay bracket
                   </button>

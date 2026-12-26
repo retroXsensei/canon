@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
 import { Poster } from './Poster.jsx';
+import { PosterLink } from './PosterLink.jsx';
 
 const ORDER = ['MOVIE', 'GAME', 'TV'];
 
@@ -15,9 +15,9 @@ export function mixPosters(rows = []) {
 /** One poster; decorative (the wall is aria-hidden) but clickable with a pointer. */
 function WallPoster({ media, className = '' }) {
   return (
-    <Link to={`/media/${media.mediaKey}`} tabIndex={-1} data-type={media.type} className={`wall-poster block overflow-hidden rounded-xl border border-white/10 ${className}`}>
+    <PosterLink to={`/media/${media.mediaKey}`} tabIndex={-1} data-type={media.type} className={`wall-poster block overflow-hidden rounded-xl border border-white/10 ${className}`}>
       <Poster src={media.posterUrl} title={media.title} type={media.type} decorative />
-    </Link>
+    </PosterLink>
   );
 }
 

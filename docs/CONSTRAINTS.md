@@ -93,6 +93,12 @@ Checked by `server/scripts/floor-guard.js`, a grep over the files changed in `gi
 - **SSE live stream & system status (SPEC §7.14).** `GET /api/events/stream` caps concurrent open streams at `50` (`503 STREAM_LIMIT`) and emits allowlisted public fields only (never emails, notes, password hashes, or session IDs). `GET /api/system/status` is strictly read-only, bounded by short timeouts, never starts external processes, and never exposes config secrets.
 - **Data export & Taste Card (SPEC §7.6 / F7).** `GET /api/logs/export?format=json|csv` requires authentication (`401` logged out), exports only the signed-in user's own logs with `Cache-Control: no-store` and `Content-Disposition: attachment`, enforces strict RFC-4180 CSV quoting, and neutralizes spreadsheet formula injection (leading `'` before `=`, `+`, `-`, `@`, `\t`, `\r`). The client HTML5 Canvas generator (`client/src/utils/tasteCardCanvas.js`) draws only same-origin `/assets/...` cover images and renders procedural typographic tiles for external URLs so `canvas.toBlob()` never taints or makes third-party browser requests offline.
 - **Cross-origin isolation.** Express and Vite both send COOP `same-origin`, COEP `credentialless`, CORP `same-origin` (tested). Do not switch COEP to `require-corp` (it would block TMDB/RAWG posters) or drop it (the threaded PSP core needs `SharedArrayBuffer`).
+- **Native Web Platform APIs (SPEC §5.1–5.3, §7.13.4, §7.15).** No package stands in for any of these.
+  - *Web Audio:* all sound is synthesised, no audio files. The `AudioContext` starts only after a user gesture (zero autoplay warnings), and one navbar click mutes everything.
+  - *View Transitions:* `view-transition-name: canon-poster-morph` is on at most one element at a time. Always feature-detected, and off under `prefers-reduced-motion`.
+  - *Document Picture-in-Picture:* feature-detected (no API, no button). Pop-outs render through React portals, so `<Poster>`/`<Avatar>` stay the only image components there too (R3).
+  - *Canvas and SVG:* the Constellation (`/galaxy`) is one HTML5 canvas with a keyboard-reachable search beside it. The Taste DNA radar is inline SVG with a screen-reader table.
+  - *Co-Op Matcher and Taste DNA:* the same local-AI rules as above, with a deterministic fallback.
 - Third-party responses (TMDB, RAWG, the RSS feeds, article pages, Wikipedia) are treated as untrusted, then normalised and validated before storage. Scraped text is stored as plain text and rendered as text.
 
 ### R7. Attribution (TMDB + RAWG free-tier terms)

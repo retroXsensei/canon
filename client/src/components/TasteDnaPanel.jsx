@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { motion } from 'motion/react';
 import { api } from '../lib/api.js';
+import { sfx } from '../utils/soundEngine.js';
 import { ErrorState } from './States.jsx';
 
 const CX = 160;
@@ -112,10 +113,13 @@ export function TasteDnaPanel({ username, displayName, dna, onDecoded }) {
   async function decode() {
     setBusy(true);
     setError(null);
+    sfx('aiStart');
     try {
       const data = await api(`/ai/taste-dna/${encodeURIComponent(username)}`, { method: 'POST' });
       onDecoded(data);
+      sfx('aiComplete');
     } catch (err) {
+      sfx('error');
       setError(err);
     } finally {
       setBusy(false);

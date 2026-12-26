@@ -1,7 +1,9 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
-import { Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../lib/AuthContext.jsx';
+import { sfx, startSoundEngine } from '../utils/soundEngine.js';
 import { Avatar } from './Avatar.jsx';
+import { SfxToggle } from './SfxToggle.jsx';
 import { PageSkeleton } from './States.jsx';
 import { CommandPalette, SHORTCUT_LABEL } from './CommandPalette.jsx';
 
@@ -20,6 +22,7 @@ function SearchTrigger({ onClick }) {
   return (
     <button
       type="button"
+      data-sfx="self"
       onClick={onClick}
       aria-label={`Search Canon (${SHORTCUT_LABEL})`}
       aria-keyshortcuts="Control+K Meta+K"
@@ -41,19 +44,20 @@ function SiteHeader({ onSearch }) {
   const { ready, user, logout } = useAuth();
   const navigate = useNavigate();
   const navClass = ({ isActive }) =>
-    `inline-flex min-h-11 items-center whitespace-nowrap rounded-[8px] px-2 text-sm transition-colors sm:px-2.5 duration-150 ${isActive ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`;
+    `inline-flex min-h-11 items-center whitespace-nowrap rounded-[8px] px-2 text-sm transition-colors max-[400px]:px-1.5 sm:px-2.5 duration-150 ${isActive ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`;
 
   return (
     <header className="sticky top-0 z-30 bg-canvas/60 shadow-[0_1px_0_rgb(255_255_255/0.05),0_10px_30px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl backdrop-saturate-150">
-      <div className="wrap flex h-16 items-center justify-between gap-2 sm:gap-3">
+      <div className="wrap flex h-16 items-center justify-between gap-2 max-[400px]:px-3 sm:gap-3">
         <Brand />
-        <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-3">
+        <nav aria-label="Main" className="flex items-center gap-0.5 max-[400px]:gap-0 sm:gap-3">
           <SearchTrigger onClick={onSearch} />
+          <SfxToggle />
           <NavLink to="/arcade" className={navClass}>
             Arcade
           </NavLink>
-          {/* Hidden below 430 px to make room for the search icon; the palette and Home still link to Franchises. */}
-          <NavLink to="/franchises" className={(state) => `${navClass(state)} max-[430px]:hidden`}>
+          {/* Hidden below 700 px to make room for search and the speaker; the palette and Home still link to Franchises. */}
+          <NavLink to="/franchises" className={(state) => `${navClass(state)} max-[700px]:hidden`}>
             Franchises
           </NavLink>
           {/* From 768 px up (at 640 px it would overflow the bar); below that the palette opens it. */}
@@ -83,7 +87,7 @@ function SiteHeader({ onSearch }) {
               <NavLink to="/login" className={navClass}>
                 Log in
               </NavLink>
-              <Link to="/register" className="btn btn-primary min-h-11 whitespace-nowrap px-2.5 text-sm sm:px-3">
+              <Link to="/register" className="btn btn-primary min-h-11 whitespace-nowrap px-2.5 text-sm max-[400px]:px-2 sm:px-3">
                 Join Canon
               </Link>
             </>
@@ -124,8 +128,15 @@ function SiteFooter() {
 
 export function Layout() {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const openPalette = useCallback(() => setPaletteOpen(true), []);
-  const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const openPalette = useCallback(() => {
+    setPaletteOpen(true);
+    sfx('paletteOpen');
+  }, []);
+  const closePalette = useCallback(() => {
+    setPaletteOpen(false);
+    sfx('paletteClose');
+  }, []);
+  useEffect(() => startSoundEngine(), []);
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only z-50 rounded bg-ink px-3 py-2 text-canvas focus:not-sr-only focus:fixed focus:left-3 focus:top-3">

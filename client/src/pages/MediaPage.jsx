@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useApi } from '../lib/useApi.js';
 import { useLiveEvents } from '../lib/useLiveEvents.js';
 import { useAuth } from '../lib/AuthContext.jsx';
+import { MORPH_NAME, useTransitionNavigate } from '../utils/viewTransition.js';
 import { STATUS_LABELS, TYPES, formatDate, plural, runtime } from '../lib/format.js';
 import { Poster } from '../components/Poster.jsx';
 import { LogModal } from '../components/LogModal.jsx';
@@ -29,8 +30,9 @@ function facts(m) {
   return rows.filter(([, v]) => v);
 }
 
-function Hero({ media, onLog, viewerLog }) {
+function Hero({ media, routeKey, onLog, viewerLog }) {
   const { user } = useAuth();
+  const go = useTransitionNavigate();
   const c = media.community;
   return (
     <section className="relative isolate overflow-hidden" data-type={media.type}>
@@ -44,8 +46,18 @@ function Hero({ media, onLog, viewerLog }) {
         <Poster src={media.backdropUrl ?? media.posterUrl} title={media.title} type={media.type} variant="backdrop" eager className="aspect-auto! h-full w-full" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/80 to-canvas/30" />
-      <div className="wrap grid gap-8 py-10 sm:grid-cols-[minmax(0,13rem)_1fr] sm:py-16 md:grid-cols-[minmax(0,16rem)_1fr]">
-        <div className="mx-auto w-40 overflow-hidden rounded-[12px] border border-white/10 shadow-[0_24px_60px_-20px_color-mix(in_srgb,var(--tint)_55%,transparent)] sm:mx-0 sm:w-full">
+      <div className="wrap pt-4">
+        {/* React Router keeps the entry's index in history.state: 0 is a deep link, with nothing in Canon to go back to. */}
+        <button type="button" className="link-underline inline-flex min-h-11 cursor-pointer items-center text-sm text-ink-2" onClick={() => go(window.history.state?.idx > 0 ? -1 : '/')}>
+          ← Back
+        </button>
+      </div>
+      <div className="wrap grid gap-8 pb-10 pt-4 sm:grid-cols-[minmax(0,13rem)_1fr] sm:pb-16 sm:pt-6 md:grid-cols-[minmax(0,16rem)_1fr]">
+        <div
+          data-media-hero={routeKey}
+          style={{ viewTransitionName: MORPH_NAME }}
+          className="mx-auto w-40 overflow-hidden rounded-[12px] border border-white/10 shadow-[0_24px_60px_-20px_color-mix(in_srgb,var(--tint)_55%,transparent)] sm:mx-0 sm:w-full"
+        >
           <Poster src={media.posterUrl} title={media.title} type={media.type} eager />
         </div>
         <div className="min-w-0 self-end">
@@ -151,7 +163,7 @@ export default function MediaPage() {
 
   return (
     <>
-      <Hero media={m} viewerLog={m.viewerLog} onLog={openLog} />
+      <Hero media={m} routeKey={key} viewerLog={m.viewerLog} onLog={openLog} />
       <div className="wrap grid gap-12 pt-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-14">
           {m.overview && (

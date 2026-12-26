@@ -28,7 +28,7 @@ export function Poster({ src, title, type, variant = 'poster', eager = false, cl
 
   if (!url) {
     return (
-      <span className={box} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : alt} aria-hidden={decorative || undefined}>
+      <span data-poster className={box} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : alt} aria-hidden={decorative || undefined}>
         <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" className="size-full" aria-hidden="true">
           <rect width="200" height="300" fill={TINT[type] ?? '#1d222b'} />
           <text x="100" y="165" textAnchor="middle" fill="#eef0f3" fontSize="64" fontFamily="Host Grotesk, sans-serif" fontWeight="500">
@@ -40,7 +40,7 @@ export function Poster({ src, title, type, variant = 'poster', eager = false, cl
   }
 
   return (
-    <span className={box}>
+    <span data-poster className={box}>
       <img
         src={url}
         alt={alt}
