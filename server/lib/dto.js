@@ -1,17 +1,22 @@
 // Response mappers: Mongoose documents never leave the server raw (no _id for media, no passwordHash, no __v).
+import { isUpcomingMedia } from '../../shared/validation.js';
 
 const iso = (d) => (d ? new Date(d).toISOString() : null);
 const isoDay = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 const EMPTY_BY_TYPE = () => ({ GAME: [], MOVIE: [], TV: [] });
 
-export const toMediaSummary = (m) => ({
-  mediaKey: m.mediaKey,
-  type: m.type,
-  title: m.title,
-  year: m.year ?? null,
-  posterUrl: m.posterUrl ?? null,
-  genres: (m.genres ?? []).slice(0, 3),
-});
+export const toMediaSummary = (m) => {
+  const upcoming = isUpcomingMedia(m);
+  return {
+    mediaKey: m.mediaKey,
+    type: m.type,
+    title: m.title,
+    year: m.year ?? null,
+    posterUrl: m.posterUrl ?? null,
+    genres: (m.genres ?? []).slice(0, 3),
+    ...(upcoming ? { upcoming: true, releaseWindow: m.releaseWindow ?? (m.year ? String(m.year) : null) } : {}),
+  };
+};
 
 const DETAILS = {
   GAME: (m) => ({ platforms: [...(m.platforms ?? [])], developers: [...(m.developers ?? [])], avgPlaytimeHours: m.avgPlaytimeHours ?? null }),
@@ -39,6 +44,20 @@ const PROGRESS = {
   MOVIE: (l) => ({ rewatchCount: l.rewatchCount ?? 0, lastWatchedOn: isoDay(l.lastWatchedOn) }),
   TV: (l) => ({ currentSeason: l.currentSeason, currentEpisode: l.currentEpisode, episodesWatched: l.episodesWatched }),
 };
+
+/** Public live-activity item (SPEC §7.14): an allowlist, never notes, email or session data. */
+export const toActivity = (log, user, media) => ({
+  id: String(log._id),
+  username: user.username,
+  displayName: user.displayName ?? user.username,
+  mediaSlug: media.mediaKey,
+  mediaTitle: media.title,
+  medium: media.type,
+  posterUrl: media.posterUrl ?? null,
+  status: log.status,
+  rating: log.rating ?? null,
+  updatedAt: iso(log.updatedAt),
+});
 
 export const toLogDto = (l, mediaKey) => ({
   id: String(l._id),

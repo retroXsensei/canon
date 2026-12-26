@@ -18,6 +18,9 @@ import { franchisesRouter } from './routes/franchises.js';
 import { leaderboardsRouter } from './routes/leaderboards.js';
 import { pingStackbreaker, stackbreakerProxy } from './routes/stackbreaker.js';
 import { arcadeRomsRouter } from './routes/arcadeRoms.js';
+import { aiRouter } from './routes/ai.js';
+import { eventsRouter } from './routes/events.js';
+import { systemRouter } from './routes/system.js';
 
 const SESSION_TTL_S = 7 * 24 * 3600;
 const MINUTE = 60 * 1000;
@@ -32,11 +35,11 @@ const mongoClient = () =>
 /**
  * Builds the Express app without listening, so tests can drive it with supertest.
  * @param {ReturnType<import('./config.js').loadConfig>} config
- * @param {{ limits?: { auth?: number, search?: number, api?: number }, romDir?: string, stackbreaker?: { ensureRunning: () => Promise<boolean> } | null }} [options]
+ * @param {{ limits?: { auth?: number, search?: number, ai?: number, api?: number }, romDir?: string, stackbreaker?: { ensureRunning: () => Promise<boolean> } | null }} [options]
  *   request caps per window; local ROM folder; the STACKBREAKER backend manager (null: never start it, as in tests)
  */
 export function createApp(config, { limits = {}, romDir = ROM_DIR, stackbreaker = null } = {}) {
-  const max = { auth: 10, search: 30, api: 300, ...limits };
+  const max = { auth: 10, search: 30, ai: 20, api: 300, ...limits };
   const limiter = (windowMs, limit) =>
     rateLimit({
       windowMs,
@@ -77,6 +80,8 @@ export function createApp(config, { limits = {}, romDir = ROM_DIR, stackbreaker 
   );
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down', offlineMode: config.offlineMode }));
+  app.use('/api/events', eventsRouter());
+  app.use('/api/system', systemRouter());
   app.use('/api/arcade', arcadeRomsRouter(romDir));
   // Bare check: side-effect free. ?ensure=1 (the /play page) may start the backend first (SPEC §7.11).
   app.get('/api/arcade/stackbreaker/health', async (req, res) => {
@@ -91,6 +96,7 @@ export function createApp(config, { limits = {}, romDir = ROM_DIR, stackbreaker 
   app.use('/api/users', usersRouter());
   app.use('/api/franchises', franchisesRouter());
   app.use('/api/leaderboards', leaderboardsRouter());
+  app.use('/api/ai', aiRouter({ aiLimiter: limiter(MINUTE, max.ai) }));
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Route not found')));
   app.use(errorHandler);
   return app;

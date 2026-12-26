@@ -67,7 +67,7 @@ export function mediaRouter({ searchLimiter }) {
     let media = docs.map(toMediaSummary);
     let franchises = [];
     if (pageInfo.page === 1) {
-      const hubs = await FranchiseHub.find({ $text: { $search: q } }, score).sort(score).limit(5).populate('items.mediaId', 'type').lean();
+      const hubs = await FranchiseHub.find({ $text: { $search: q } }, score).sort(score).limit(5).populate('items.mediaId', 'type upcoming year releaseDate').lean();
       franchises = await franchiseSummaries(hubs, req.session.userId);
     }
 

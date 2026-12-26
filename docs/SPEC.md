@@ -1,6 +1,6 @@
 # Spec: Canon — V1 (MVP)
 
-Status: **approved (Phase 0 locked 2026-12-09)** · Last updated: 2026-12-12 (Canon Arcade: 10-game roster, STACKBREAKER proxy, self-hosted EmulatorJS + cross-origin isolation)
+Status: **approved (Phase 0 locked 2026-12-09)** · Last updated: 2026-12-16 (355-title offline-first catalog + on-demand hydration, Ask Canon local Ollama discovery, native SSE + Ctrl+K + /status, Canvas Taste Card & JSON/CSV export)
 Companion docs: [SCHEMA.md](SCHEMA.md) (data model) · [CONSTRAINTS.md](CONSTRAINTS.md) (quality bar)
 
 > **Name: Canon** (locked). Short and ownable, and it doubles as the franchise-hub idea ("what's canon to you").
@@ -98,7 +98,7 @@ Saving is an idempotent `PUT` and is reflected immediately. Deleting a log asks 
 - rating histogram
 - activity per month over the last 12 months (line)
 
-Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned favorites per type.
+Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned favorites per type. Header actions bar offers **Download Taste Card (PNG)** (any profile with ≥ 1 log; renders a 1200×630 offscreen HTML5 `<canvas>` card with brand header, identity, total titles, total hours tracked, proportional Movies/TV/Games split bar, top 3 genres, and up to 4 pinned/top-rated showcase tiles — drawing only same-origin `/assets/...` images and procedural typographic tiles for remote URLs so `canvas.toBlob()` never taints or hits third-party origins offline) and owner-only **Export JSON** / **Export CSV** buttons backed by `GET /api/logs/export`.
 
 **F8. Custom lists.** Create a list mixing media types, add items from search or a media page, reorder them (up/down buttons, which work on touch), set it public or private, edit, delete. Private lists return `404` to everyone except the owner.
 
@@ -122,11 +122,15 @@ Headline totals: hours played, minutes watched, episodes watched. Up to 4 pinned
 | `/media/:mediaKey` | Media detail + log modal (log + review) + reviews with likes + critic signals | public (logging needs auth) |
 | `/franchises` | Hub index | public |
 | `/franchises/:slug` | Hub detail + live completion bar | public (progress needs auth) |
-| `/profile/:username` | Profile: Recharts stats, shelf (filter/sort), lists, Compare Taste panel | public (compare needs auth) |
+| `/profile/:username` | Profile: Recharts stats, shelf (filter/sort), lists, Compare Taste panel, Canvas Taste Card PNG + owner JSON/CSV export | public (compare & export need auth) |
 | `/login`, `/register` | Auth forms (redirect away if already logged in) | guest |
 | `/arcade` | Canon Arcade: every playable game (`GET /media/playable`), badged games first and full-width; BYO-ROM slots show Ready / BYO ROM from `GET /api/arcade/roms/status` | public |
 | `/play/:slug` | Theater: sandboxed same-origin `<iframe src="/arcade/<slug>/index.html">` (an emulator slot's `index.html` hands off to `/arcade/emulatorjs/player.html?slot=<slug>`), session timer, controls, fullscreen, restart, "Finish & Log Session" (opens LogModal with the played time added to hours), license + upstream credit | public (logging needs auth) |
+| `/explore` | Ask Canon: `<AiDiscoverBar>` (natural-language vibe search, type pills + Playable Arcade, "Match my taste" when logged in, 4 starter chips, status badge) and a grounded results grid. `?ask=<query>` (+ optional `medium`, `playable=1`, `taste=1`) runs the query on load, so `/` submits its compact entry bar straight here | public (taste mode needs auth) |
+| `/status` | System status (SPEC §7.14): live tiles for MongoDB counts, ApiCache hit rate, Ollama, STACKBREAKER, SSE clients and browser runtime; Refresh button; linked from the footer | public |
 | `*` | 404 page | — |
+
+**Command palette** (every route, mounted in the root layout): `Ctrl+K` / `Cmd+K` or the navbar "Search [Ctrl K]" pill button (icon only below 640 px; the "Franchises" text link hides below 430 px so the 375 px navbar never overflows) opens a `dialog` with a `combobox` + `listbox` (focus stays in the input, `ArrowUp`/`ArrowDown` move the active option, `Enter` opens, `Escape` closes and returns focus). The shortcut is ignored while focus is inside a game `<iframe>` or another modal (e.g. LogModal) is open. Typing 2+ characters runs a debounced local `GET /api/media/search?source=local`; titles show a medium pill, and arcade titles (cross-referenced with `GET /api/media/playable`) a "Play" badge and open `/play/:slug`. From 3 characters an **"Ask Canon AI: '<query>'"** row routes to `/explore?ask=<query>`, which runs Ask Canon on load. Quick actions: Home, Explore, Canon Arcade, Franchises, System Status.
 
 **Arcade games** (exactly 10: stackbreaker, doom, metal-slug, sf3-3rd-strike, tekken-5-dr, hexgl, underrun, astray, hextris, radius-raid). The native ones are vendored static builds under `client/public/arcade/<slug>/`; each emulator slot's folder holds only an `index.html` hand-off plus `SOURCE.txt`/`LICENSE.txt` notices, and all 4 share `client/public/arcade/emulatorjs/` (EmulatorJS 4.2.3 runtime + 4 cores, §7.12) and DOOM's content lives in `client/public/arcade/freedoom/`. Every folder keeps its upstream `LICENSE` and a `SOURCE.txt` (author, repo, version or commit, local changes). No commercial ROM, disc image or BIOS is ever downloaded or bundled. They make no third-party requests (analytics, ads and CDN tags are stripped; CDN libraries and web fonts are vendored locally). `stackbreaker/` is a production Vite build (`--base=/arcade/stackbreaker/`) of `../dsa-project/frontend` whose API base is the same-origin `/stackbreaker-api` (§7.11). The theater stage (`.arcade-stage`) fills the viewport below the toolbar, so every game fits on one screen without page scrolling; Fullscreen puts that stage (not the page) on pure black. While a game is focused, scroll keys (arrows, Space, PageUp/PageDown) never scroll the page: the theater adds a capture-phase `keydown` guard inside the game document that only calls `preventDefault` (the game still gets every key; editable fields and Ctrl/Alt/Meta shortcuts are left alone), plus a guard on Canon's own window that is off while the Controls panel or LogModal is open. Fixed-ratio games are fitted on black: Underrun 16:9 and Hextris 4:3 by sizing the frame, Radius Raid's 820×620 playfield by scaling it, and HexGL's race canvases are letterboxed (`client/src/lib/arcadeFrame.js`). The iframe uses `sandbox="allow-scripts allow-same-origin allow-pointer-lock"` + `allow="fullscreen; autoplay"` (pointer lock comes from the sandbox token; Chrome rejects `pointer-lock` as an `allow` feature): no top navigation, popups or forms (STACKBREAKER alone also gets `allow-forms`: its title screen starts a run from a `<form>` whose handler calls `preventDefault`, and a sandbox without it stops Chrome from ever firing `submit`), while `allow-same-origin` keeps the games' `localStorage` high scores working (safe only because the code is vendored and reviewed, never user-supplied). It is same-origin with the client (Vite on :5173). The API's Helmet headers (`X-Frame-Options: SAMEORIGIN`, CSP `frame-ancestors 'self'`) apply to `/api` only and do not affect the game pages. Both servers send `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Resource-Policy: same-origin` (Express via Helmet; Vite via `server.headers`/`preview.headers`), so every page and game iframe is cross-origin isolated (§7.12).
 
@@ -304,7 +308,9 @@ Rate limit: 10 requests / 15 min / IP on `register` + `login`.
 - `auto` (default): run local. If `page = 1` and `totalItems < 5`, append external results deduped by `mediaKey` (`meta.externalCount`). `pagination` always describes the local results.
 - In offline mode the external step is skipped and the response carries `meta.externalSkipped: true`.
 
-**Media resolution (cache policy)**
+**Media resolution & catalog hydration (cache policy)**
+- **Offline-first catalog:** `npm run seed` merges `server/data/seed/media.json` (56 core), `server/data/catalog-expanded.json` (289 expanded), and `server/data/seed/arcade.json` (10 playable Canon Arcade) into **355 unique `MediaItem` documents** (`115` Movies, `115` TV shows, `115` catalog Games + `10` playable Arcade games = `125` Games total), all searchable offline via `$text` and Ask Canon.
+- **On-demand hydration** (`server/services/catalogHydrate.js`): checks MongoDB first, then optionally queries TMDB/RAWG (cached in `ApiCache` for 24 h) and upserts the normalized `MediaItem`. Fails closed (`null`) offline, when keys are missing, or under `NODE_ENV=test`.
 - Cached and `syncedAt` < 7 days → serve it.
 - Stale or missing → fetch upstream (8 s timeout) → validate the shape → upsert → serve.
 - Upstream fails with a cached copy → serve it with `isStale: true`.
@@ -313,8 +319,9 @@ Rate limit: 10 requests / 15 min / IP on `register` + `login`.
 
 ### 7.6 Logs: `/api/logs` (all auth)
 
-| Method & path | Body | Success | Notes |
+| Method & path | Body / Query | Success | Notes |
 |---|---|---|---|
+| `GET /export` | `format=json\|csv` (default `json`) | `200` attachment (`application/json; charset=utf-8` or `text/csv; charset=utf-8`), `Content-Disposition: attachment; filename="canon-logs.<ext>"`, `Cache-Control: no-store` | Authenticated user's own logs only (`401` logged out, `400` bad format). CSV enforces strict RFC-4180 quoting and neutralizes spreadsheet formula injection (leading `'` before `=`, `+`, `-`, `@`, `\t`, `\r`) |
 | `PUT /:mediaKey` | `{ status, rating?, startedOn?, finishedOn?, notes?, progress?: {…per type} }` | `201 LogEntry` (created) / `200 LogEntry` (updated) | **Idempotent upsert**, one log per user per item. Resolves and caches the media if needed |
 | `DELETE /:mediaKey` | — | `204` | Idempotent (204 even if absent) |
 
@@ -356,7 +363,7 @@ Validation (422):
 | Method & path | Success |
 |---|---|
 | `GET /` | `200 Paginated<FranchiseSummary>` where `FranchiseSummary = { slug, name, heroImageUrl, itemCount, typeCounts, viewerProgress: { percent } \| null }` |
-| `GET /:slug` | `200 { slug, name, description, heroImageUrl, items: [{ order, media: MediaSummary, viewerStatus: Status \| null }], progress: Progress \| null }` |
+| `GET /:slug` | `200 { slug, name, description, heroImageUrl, typeCounts, items: [{ order, media: MediaSummary, viewerStatus: Status \| null, ratingAvg: number \| null, ratingCount: number }], progress: Progress \| null }` |
 
 `Progress = { completed, total, percent, byType: { GAME: { completed, total }, MOVIE: {…}, TV: {…} } }`. An item counts as completed when the viewer's log status is `COMPLETED`. `percent = round(100 · completed / total)`.
 
@@ -410,6 +417,84 @@ DOOM, Metal Slug, 3rd Strike and Tekken 5: DR run in one self-hosted EmulatorJS 
 - **Why these titles:** Tekken 5: DR on PSP instead of Tekken 4 (no smooth browser PS2 / System 246 WASM core) or Tekken Tag Tournament arcade (MAME 2003-Plus runs it single-threaded and imperfectly). PSP is 1 player vs. CPU; 3rd Strike, Metal Slug and the Tekken 3 fallback support local 2-player.
 - **EmulatorJS edits** (listed in its `SOURCE.txt`): its localhost update check and "fetch the core from cdn.emulatorjs.org" failsafe are disabled, so the player makes zero third-party requests.
 - Tests use real files in a temp folder (`server/tests/api.arcadeRoms.test.js`).
+
+### 7.13 Ask Canon: local AI discovery (added 2026-12-16)
+
+Natural-language discovery grounded in Canon's own catalog. The LLM is a **local Ollama** daemon called only from `server/services/ollamaClient.js`; the browser never talks to it.
+
+| Method & path | Body | Success | Errors |
+|---|---|---|---|
+| `GET /api/ai/status` | — | `200 { available, provider: "ollama"\|"fallback", model, canThink, profile: "full"\|"eco", profileReason }`. Never errors (1.5 s probe of `/api/tags`; `available` only if the configured model is installed) | — |
+| `POST /api/ai/discover` | `{ query: 3–240 chars, medium?: "ALL"\|"GAME"\|"MOVIE"\|"TV", playableOnly?: boolean, matchTaste?: boolean, limit?: 1–12 (default 6) }` | `200 { source: "ollama"\|"fallback", model, cached, summary, results: AiPick[] }` | `400 BAD_REQUEST` (`details.fields`) · `415` · `429 RATE_LIMITED` (20/min) |
+
+`AiPick` = `MediaSummary` + `{ playSlug: string\|null, reason: string ≤ 200, matchTag: string ≤ 32 }`. Cards link to `/media/:mediaKey` and, when `playSlug` is set, `/play/:playSlug`. `matchTaste` is ignored when logged out.
+
+- **Intent first (`aiIntent.js`, added 2026-12-27).** Before retrieval the request is split into: *exclusions* ("not X", "no X", "without X", "except X", "excluding X", "anything but X", "make sure it is not X", "don't include X"), *references* ("like X", "similar to X", "vibe of X") and the rest. Names are recognised against the catalog's titles and franchise hubs. An excluded title, a whole franchise when the hub is named, a genre, a medium or a theme word is a hard rule at every stage: retrieval, tools, prompt, model picks, online bonus and fallback. Filler and medium words around a name are not part of it ("an actual halo game", "the Halo series"), and a short form finds its titles ("gta"). When `medium` is `ALL`, the medium the viewer *asks for* applies ("games similar to…"); one that only describes the reference or the exclusion ("the Halo **series**", "not a Halo **game**") does not.
+- **References (`aiSimilar.js`).** "Like X" looks X up and reads what it is about (themes found in the synopses, plus genres; RAWG has no Horror genre). Candidates are the titles sharing those themes, rarest themes first; X itself is never returned, and its series comes last. Its name is never used as search words.
+- **Stage 1, retrieval (MongoDB only).** The rest of the query is tokenised and expanded through a local mood map (cozy, mind-bending, plot twist, dark, short, fast, sci-fi, horror, retro, co-op, …) into search terms and catalog genres. Candidates (≤ 30) are merged in order from the `media_text` `$text` search, a genre match, then a top-rated slice, so a vague query still gets a sensible pool. `medium` and `playableOnly` filter every step.
+- **Taste mode** (`matchTaste` + session): the viewer's logs rated ≥ 8 (4★) become up to 5 anchors (title + genres), and items they marked `COMPLETED` are excluded unless the query asks to rewatch/replay.
+- **Stage 2, rerank (Ollama).** Compact candidates (`slug` = mediaKey, title, medium, year, ≤ 3 genres, playable, one-sentence synopsis ≤ 160 chars) and the anchors go to `/api/chat` with `stream: false`, `think: false` (retried once without it if Ollama answers 400 about `think`), `format` = a JSON Schema whose `slug` is an enum of the candidate keys, `keep_alive: "10m"`, `temperature: 0.3`, `num_ctx: 4096`, `OLLAMA_TIMEOUT_MS` (default 25 s).
+- **Grounding.** Model output is untrusted: picks are kept only if their slug is in the candidate map, deduplicated, hydrated from MongoDB, and `reason`/`matchTag` are trimmed to plain text. A model answer is never padded: it may hold fewer picks than `limit`. With fewer than two valid picks (when at least two candidates exist) it counts as failed and the fallback answers.
+- **Online bonus.** Only when Stage 1 found < 3 text matches and the server is not offline (TMDB/RAWG keys set): the model may name ≤ 3 real titles, resolved through `catalogHydrate.hydrateByTitle` (never in tests).
+- **Fallback.** Ollama down, slow, disabled or returning invalid JSON → the Stage 1 pool is scored locally (term, mood, genre, taste and rating overlap) with a one-line reason each, and the response is still `200` with `source: "fallback"`.
+- **Cache.** Ollama answers are stored in `ApiCache` under `ai:v3:discover:<sha1>` of (normalised query, medium, playableOnly, taste hash or `anon`) and served for 15 min (`cached: true`). Fallback answers are cheap and never cached.
+- **SSRF pinning.** `OLLAMA_URL` must be `http(s)://` on `127.0.0.1`, `localhost` or `[::1]` with no credentials; anything else fails config validation at startup. Only the URL origin is used. Under `NODE_ENV=test` Ollama is off unless a test sets `OLLAMA_URL` to its local stub.
+
+#### 7.13.1 Streamed answers, Deep Think and Head-to-Head (added 2026-12-26)
+
+The Ask Canon page uses these two endpoints. `/api/ai/discover` keeps its contract for other callers.
+
+| Method & path | Body | Success | Errors |
+|---|---|---|---|
+| `POST /api/ai/ask` | the `/discover` body + `{ mode?: "fast"\|"deep" (default "fast"), previous?: { query, keys: mediaKey[] } }` | `200 text/event-stream`: `meta`, `step`*, `thinking`*, `pick`*, `notice`?, `result` | `400` · `415` · `429` as JSON, before the stream opens |
+| `POST /api/ai/compare` | `{ keys: 2–3 different mediaKeys, occasion?: ≤ 240 chars, mode? }` | `200 text/event-stream`: `meta`, `facts`, `thinking`*, `verdict` | `400` · `404 NOT_FOUND` · `415` · `429` as JSON |
+
+- **Events.** `meta { source, model, profile, profileReason, mode, canThink }` · `step { tool, label, count, by: "canon"\|"model" }` · `thinking { text }` (a delta) · `pick: AiPick` (as soon as that array item is complete in the streamed JSON) · `result { source, model, cached, mode, summary, results: AiPick[], followUps: string[3] }` · `facts { titles }` (length, rating, review counts and shared genres, from MongoDB only) · `verdict { source, model, winner: mediaKey, headline, verdicts: { slug, bestFor, watchOut }[] }`. `result` is the authority: the client replaces its streamed picks with it.
+- **Deep Think.** (1) The model reasons with `think: true` inside a token budget and may call two read-only tools on the catalog, `search_catalog(words, genres, medium, max_hours)` and `similar_to(title)`. Tool arguments are untrusted: they are coerced, bounded and can only narrow the user's own filters. The effective medium and the exclusions apply to every tool result even when the model leaves them out; rows that match nothing it asked for are not returned, and for "like X" only titles that share X's themes or genres are. If the budget ends before a tool call, one short `think: false` turn asks for the call alone. (2) The answer is a separate `think: false` call with a JSON Schema `format`, so reasoning can never leak into the cards.
+- **Grounding** is the same as `/discover`, plus: a reason that rejects its own title, names another candidate repeats another title's plot, or claims a fact from the request that only other candidates have, is replaced by the deterministic reason. Comparing a pick to the reference title ("Like Resident Evil, …") is allowed; presenting it as that title is not. "Like X" never returns X.
+- **Follow-ups.** `previous` carries the earlier question and the keys already shown, so "darker than that" keeps the mood and does not repeat titles. A medium named in the follow-up ("but a game") wins.
+- **Power profiles.** `full` uses `OLLAMA_MODEL`; `eco` uses `OLLAMA_ECO_MODEL` with a smaller pool and thinking budget. With `OLLAMA_PROFILE=auto`, `eco` is chosen on battery, when free GPU memory cannot hold the main model, or for 5 minutes after the main model answered below 9 tokens/s.
+- **Timeouts.** `OLLAMA_TIMEOUT_MS` bounds the wait for the first token, then 15 s of silence ends the call. Any failure sends `notice` and a Smart Match `result`; the stream still ends normally. Closing the page aborts generation.
+- **Models.** `npm run ai:setup` builds `canon-qwen3:8b` from the installed `huihui_ai/qwen3-abliterated:8b` (same weights, with Qwen3's prompt renderer and parser declared; without them Ollama reports `completion` only and rejects `think` and `tools`). A model without `thinking` answers in fast mode.
+- **Daemon.** On start Canon launches `ollama serve` if nothing answers on `OLLAMA_URL`, and stops only the process it started. `OLLAMA_AUTOSTART=0` turns this off.
+
+#### 7.13.2 Franchise guide: "Where should I start?" (added 2026-12-27)
+
+| Method & path | Body | Success | Errors |
+|---|---|---|---|
+| `POST /api/ai/franchise-guide/:slug` | `{ focus?: "all"\|"game"\|"movie"\|"tv" (default "all") }` | `200 { slug, name, focus, source: "ollama"\|"fallback", model, cached, tagline, steps: GuideStep[], comingNext: MediaSummary\|null }` | `400` · `404 NOT_FOUND` · `415` · `429` (shares the 20/min AI limit) |
+
+`GuideStep = { stage: "Start Here"|"Next Essential"|"Deep Cut", mediaKey, why, tip, media: MediaSummary }`. There are three steps, or fewer when the hub has fewer released titles for that focus (`[]` when none).
+
+- **Roster.** Only the hub's released titles can be steps, best entry points first and 24 at most. Upcoming ones appear only as `comingNext`, which comes from MongoDB, never from the model.
+- **Grounding.** The JSON Schema limits `mediaKey` to the roster. An unknown, repeated or missing key rejects the whole answer. A `why` or `tip` is replaced by the deterministic text when it is empty, copies the synopsis, quotes a year other than the title's own, calls a later title "the first game", or (`why`) describes another title of the hub.
+- **Fallback.** Ollama off, slow or ungrounded → `200` with `source: "fallback"`: best community rating first (earliest release breaks ties), the next best, then the best title in a medium not used yet. Never cached.
+- **Cache.** Model answers live in `ApiCache` for 24 h under `ai:v2:guide:<sha1>` of (slug, focus, model, roster), so a new or newly released title makes a new guide.
+
+#### 7.13.3 Voice input (added 2026-12-27)
+
+The Ask Canon box offers a microphone when the browser has `SpeechRecognition`. The words stream into the box; a finished sentence is submitted, pressing stop leaves it for editing. Recognition is done by the browser (Chrome and Edge send the audio to their own speech service), so Canon never receives audio, and nothing is recorded until the button is pressed. Without support the button is not rendered.
+
+### 7.14 Live events and system status (added 2026-12-16)
+
+| Method & path | Success | Errors |
+|---|---|---|
+| `GET /api/events/stream` | `200 text/event-stream` (`Cache-Control: no-cache, no-transform`, `Connection: keep-alive`, `X-Accel-Buffering: no`). First frame `event: connected` `{ clients }`, then the public events below; a `: ping` comment every 25 s | `503 STREAM_LIMIT` when 50 streams are already open |
+| `GET /api/events/recent` | `200 { data: ActivityItem[] }`: the newest saved logs (`?limit=` 1–10, default 5), each in the `log:saved` payload shape below. Read-only, public, not paginated | `400 BAD_REQUEST` for a non-integer or out-of-range `limit` |
+| `GET /api/system/status` | `200 { uptimeSeconds, nodeVersion, database: { connected, counts: { mediaTotal, movies, tv, games, playableArcade, logs, franchises, users, cacheEntries } \| null }, cache: { hits, misses, hitRate: number \| null }, ai: { available, provider: "ollama"\|"fallback", model }, stackbreaker: { online }, realtime: { sseClients } }`. Never errors, answers within ~2 s | — |
+
+**Events** (`server/services/eventBus.js`, in-memory, one process). Payloads are built from an allowlist: never an email, password hash, session ID, note or ObjectId other than the ones listed.
+
+| Event | When | Payload |
+|---|---|---|
+| `log:saved` | every successful `PUT /api/logs/:mediaKey` (including the arcade "Finish & Log Session") | `ActivityItem = { id, username, displayName, mediaSlug /* mediaKey */, mediaTitle, medium: MediaType, posterUrl: string \| null, status, rating, updatedAt }` |
+| `log:liked` | a `PUT`/`DELETE /api/reviews/:id/like` that changed the like set (idempotent repeats publish nothing) | `{ logId /* the review author's log of that item, or null */, reviewId, likesCount }` |
+
+- The browser opens `new EventSource('/api/events/stream')` same-origin; Vite (dev and preview) proxies `/api/events` to :5000 unbuffered. `useLiveEvents` closes it on unmount and degrades silently (a "Live" dot only while connected; retries every 30 s once the browser gives up).
+- Home shows a **Live activity** strip: it starts with `GET /api/events/recent` (added 2026-12-16 so the strip never opens empty), then incoming `log:saved` items are prepended (deduplicated by log `id` + `updatedAt`, newest 8 kept) and `log:liked` updates like counts in place; the media page updates review like counts in place.
+- Heartbeat timer is `unref()`d. `closeAll()` ends every stream on server shutdown and in test teardown.
+- **Status probes** run in parallel: collection counts (skipped, `counts: null`, when MongoDB is not connected; each count bounded by `maxTimeMS`), `checkOllamaHealth()` (1.5 s), and the side-effect-free STACKBREAKER ping (1 s; never `ensureRunning`). `cache` counts `ApiCache` lookups (hit = fresh entry found) since the process started; `hitRate` is `null` before the first lookup.
+- `/status` page: tiles for MongoDB, ApiCache, Local Ollama AI, STACKBREAKER C++ proxy, SSE live stream and the browser runtime (`crossOriginIsolated`, WebGL2, `navigator.onLine`), plus Refresh. Linked from the footer.
 
 ---
 
@@ -558,6 +643,7 @@ npm run demo                      # live demo / QA: sync STACKBREAKER from ../ds
 npm run sync:stackbreaker [-- --force]  # rebuild Canon's STACKBREAKER frontend/backend copies if ../dsa-project changed (§7.11)
 npm run seed                      # OFFLINE: wipes + loads server/data/seed/{media,franchises}.json, demo users + seeded-PRNG activity, fallback signals
 npm run seed:snapshot             # ONLINE, dev-only: refreshes seed JSON from TMDB/RAWG (commit the result)
+npm run catalog:expand            # ONLINE, dev-only: expands server/data/catalog-expanded.json from TMDB/RAWG (commit the result)
 npm run scrape                    # controlled RSS review crawl (see §8.3 flags; no-op network-wise when OFFLINE_MODE=true)
 npm run lint                      # eslint (client + server + shared)
 npm test                          # vitest run (unit + supertest API)
@@ -583,6 +669,12 @@ npm run build && npm start        # production: Express serves client/dist on :5
 | `STACKBREAKER_PORT` | optional, default `8080`. Where Canon's synced backend listens and the §7.11 proxy and health check look (the unsynced `../dsa-project` binary only serves 8080). 1–65535, validated at startup |
 | `STACKBREAKER_DIR` | optional. The STACKBREAKER project, default `../dsa-project` (`D:\Workspace\dsa-project`). Missing → the sync is skipped with a notice |
 | `STACKBREAKER_AUTOSTART` | optional. `0` turns off the API's background sync and backend auto-start (`/play/stackbreaker` then shows its offline card unless a server is already running). Always off when `NODE_ENV=test` |
+| `OLLAMA_URL` | optional, default `http://127.0.0.1:11434` (off in `NODE_ENV=test`). Pinned to loopback (`127.0.0.1`, `localhost`, `[::1]`) with no credentials (SSRF guard) |
+| `OLLAMA_MODEL` | optional, default `qwen3:8b`. Local Ollama model used by Ask Canon (§7.13) |
+| `OLLAMA_ECO_MODEL` | optional, default `qwen3:1.7b`. Small model for the `eco` profile (§7.13.1) |
+| `OLLAMA_PROFILE` | optional, `auto` (default), `full` or `eco` (§7.13.1) |
+| `OLLAMA_AUTOSTART` | optional. `0` stops Canon from launching `ollama serve` |
+| `OLLAMA_TIMEOUT_MS` | optional, default `25000` (100–120000 ms). Ask Canon timeout before falling back deterministically |
 
 ---
 

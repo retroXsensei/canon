@@ -1,4 +1,5 @@
 // Read-side aggregations. Computed on request (no denormalised counters to drift, SCHEMA principle 3).
+import { isUpcomingMedia } from '../../shared/validation.js';
 import { LogEntry, Review, MediaItem } from '../models/index.js';
 
 const DAY_MS = 86400000;
@@ -42,8 +43,10 @@ export async function leaderboardInputs(now) {
     const it = byId.get(String(r._id)) ?? { v: 0, R: 0, logs30: 0, lastActivityAt: null };
     byId.set(String(r._id), { ...it, reviews30: r.reviews30, likes30: r.likes30, lastActivityAt: it.lastActivityAt > r.last ? it.lastActivityAt : r.last });
   }
-  const media = await MediaItem.find({ _id: { $in: [...byId.keys()] } }, 'title type').lean();
-  return media.map((m) => ({ id: String(m._id), type: m.type, title: m.title, ...byId.get(String(m._id)) }));
+  const media = await MediaItem.find({ _id: { $in: [...byId.keys()] } }, 'title type upcoming year releaseDate').lean();
+  return media
+    .filter((m) => !isUpcomingMedia(m, now))
+    .map((m) => ({ id: String(m._id), type: m.type, title: m.title, ...byId.get(String(m._id)) }));
 }
 
 /** Chart-ready profile stats (SPEC §7.4). A user has hundreds of logs at most, so this folds them in JS. */

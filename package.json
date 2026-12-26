@@ -14,10 +14,13 @@
     "preview": "npm run preview -w client",
     "seed": "npm run seed -w server",
     "seed:snapshot": "npm run seed:snapshot -w server",
+    "catalog:expand": "node scripts/expand-catalog.mjs",
+    "franchises:expand": "node scripts/expand-franchises.mjs",
     "scrape": "npm run scrape -w server --",
     "lint": "npm run lint -w server && npm run lint -w client",
     "test": "npm test -w server",
     "check": "npm run lint -w client && npm run check -w server",
+    "ai:setup": "node --env-file-if-exists=server/.env scripts/setup-ai.mjs",
     "sync:stackbreaker": "node scripts/sync-stackbreaker.mjs"
   },
   "devDependencies": {

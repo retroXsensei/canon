@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './effects.css';
 
 /* Self-hosted (offline demo, no third-party requests). Pairing dealt by taste-skill: Host Grotesk + JetBrains Mono. */
 @font-face {
@@ -38,6 +39,13 @@
   --color-game: #83ab30;
   --color-movie: #c84b2a;
   --color-tv: #2a93c4;
+  /* Luminous tints for glows, auras and large display accents only (never body text on light grounds). */
+  --color-game-hi: #b5e04f;
+  --color-movie-hi: #ff8a5c;
+  --color-tv-hi: #4cc8f4;
+  --color-gold: #f2c45a;
+  --color-silver: #c9d1dc;
+  --color-bronze: #d98b4f;
 
   --radius-card: 12px;
   --radius-control: 8px;
@@ -117,36 +125,10 @@
       background-color 150ms var(--ease-out),
       border-color 150ms var(--ease-out),
       color 150ms var(--ease-out),
-      transform 140ms var(--ease-out);
+      box-shadow 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
-  .btn:not(:disabled):active {
-    transform: scale(0.97);
-  }
-  .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-canvas);
-  }
-  .btn-primary:hover {
-    background: #ffffff;
-  }
-  /* Canon Arcade: the game accent marks the one "play" action on a screen (#0e1014 on #83ab30 ≈ 7:1). */
-  .btn-play {
-    background: var(--color-game);
-    color: var(--color-canvas);
-  }
-  .btn-play:hover {
-    background: #96c23a;
-  }
-  .btn-ghost {
-    border: 1px solid var(--color-line-strong);
-    background: rgba(29, 34, 43, 0.45);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    color: var(--color-ink);
-  }
-  .btn-ghost:hover {
-    border-color: var(--color-ink-2);
-    background: var(--color-raised);
-  }
+  /* Variants (primary / play / ghost / aura), hover lift and press live in effects.css. */
   .btn:disabled {
     cursor: not-allowed;
     opacity: 0.5;
@@ -198,29 +180,7 @@
   .pressable:not(:disabled):active {
     transform: scale(0.97);
   }
-  .media-tile {
-    transition: transform 180ms var(--ease-out);
-  }
-  .media-tile:active {
-    transform: scale(0.985);
-  }
-  .media-tile-frame {
-    transition: border-color 180ms var(--ease-out);
-  }
-  .media-tile-img {
-    transition: transform 240ms var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .media-tile:hover {
-      transform: translateY(-2px);
-    }
-    .media-tile:hover .media-tile-frame {
-      border-color: var(--color-line-strong);
-    }
-    .media-tile:hover .media-tile-img {
-      transform: scale(1.025);
-    }
-  }
+  /* .media-tile poster-card polish (lift, sheen, tinted glow, hover badges) lives in effects.css. */
   .skeleton {
     position: relative;
     overflow: hidden;

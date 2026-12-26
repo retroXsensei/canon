@@ -1,16 +1,18 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useApi } from '../lib/useApi.js';
 import { TYPES } from '../lib/format.js';
 import { Poster } from '../components/Poster.jsx';
 import { ErrorState, PageSkeleton } from '../components/States.jsx';
 import { ProgressBar } from '../components/ui.jsx';
+import { Reveal } from '../components/Reveal.jsx';
 
 const dominantType = (counts) => Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
 
-function HubCard({ hub, eager = false }) {
+function HubCard({ hub, eager = false, index }) {
   return (
-    <li className="media-tile">
-      <Link to={`/franchises/${hub.slug}`} className="card media-tile-frame block overflow-hidden">
+    <li className="media-tile" data-type={dominantType(hub.typeCounts)} style={{ '--i': Math.min(index, 11) }}>
+      <Link to={`/franchises/${hub.slug}`} className="card media-tile-frame block overflow-hidden rounded-2xl">
         <span className="block overflow-hidden">
           <span className="media-tile-img block">
             <Poster src={hub.heroImageUrl} title={hub.name} type={dominantType(hub.typeCounts)} variant="backdrop" eager={eager} />
@@ -45,24 +47,67 @@ function HubCard({ hub, eager = false }) {
 
 export default function FranchisesPage() {
   const { data, error, reload } = useApi('/franchises?pageSize=50');
+  const [query, setQuery] = useState('');
+  const filtered = useMemo(() => {
+    const hubs = data?.data ?? [];
+    const q = query.trim().toLowerCase();
+    return q ? hubs.filter((h) => h.name.toLowerCase().includes(q) || h.slug.includes(q)) : hubs;
+  }, [data, query]);
+
   return (
-    <div className="wrap py-12 sm:py-16">
-      <h1 className="max-w-2xl text-4xl sm:text-5xl">Franchise hubs</h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
-        Every game, film and series in a universe, gathered in release order with one completion bar.
-      </p>
-      <div className="mt-10">
-        {error ? (
-          <ErrorState error={error} onRetry={reload} />
-        ) : !data ? (
-          <PageSkeleton label="Loading franchises" />
-        ) : (
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {data.data.map((hub, i) => (
-              <HubCard key={hub.slug} hub={hub} eager={i < 2} />
-            ))}
-          </ul>
-        )}
+    <div
+      className="ambient"
+      style={{
+        '--wc': 'var(--color-movie-hi)',
+        '--wx': '12%',
+        '--wy': '8%',
+        '--wc2': 'var(--color-tv-hi)',
+        '--wx2': '88%',
+        '--wy2': '30%',
+      }}
+    >
+      <div className="wrap py-12 sm:py-16">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="max-w-2xl text-4xl sm:text-5xl">Franchise hubs</h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">Every game, film and series in a universe, gathered in release order with one completion bar.</p>
+          </div>
+          {data && (
+            <div className="w-full sm:w-72">
+              <label htmlFor="franchise-search" className="sr-only">
+                Filter franchises
+              </label>
+              <input
+                id="franchise-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={`Filter ${data.data.length} franchises…`}
+                className="input"
+              />
+            </div>
+          )}
+        </div>
+        <div className="mt-10">
+          {error ? (
+            <ErrorState error={error} onRetry={reload} />
+          ) : !data ? (
+            <PageSkeleton label="Loading franchises" />
+          ) : filtered.length === 0 ? (
+            <p className="text-sm text-muted">
+              No franchises match “{query.trim()}”.{' '}
+              <button type="button" className="link-underline text-ink" onClick={() => setQuery('')}>
+                Clear filter
+              </button>
+            </p>
+          ) : (
+            <Reveal as="ul" stagger className="grid gap-5 sm:grid-cols-2">
+              {filtered.map((hub, i) => (
+                <HubCard key={hub.slug} hub={hub} eager={i < 2} index={i} />
+              ))}
+            </Reveal>
+          )}
+        </div>
       </div>
     </div>
   );

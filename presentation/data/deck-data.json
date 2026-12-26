@@ -1,0 +1,256 @@
+{
+"pairs": [
+{
+"t": "The Last Of Us",
+"type": "GAME",
+"a": 10,
+"b": 10
+},
+{
+"t": "The Last of Us Part II",
+"type": "GAME",
+"a": 9,
+"b": 8
+},
+{
+"t": "The Witcher",
+"type": "GAME",
+"a": 7,
+"b": 8
+},
+{
+"t": "The Witcher 2: Assassins of Kings",
+"type": "GAME",
+"a": 8,
+"b": 9
+},
+{
+"t": "The Witcher 3: Wild Hunt",
+"type": "GAME",
+"a": 10,
+"b": 10
+},
+{
+"t": "Resident Evil 2",
+"type": "GAME",
+"a": 8,
+"b": 10
+},
+{
+"t": "Resident Evil: Village",
+"type": "GAME",
+"a": 10,
+"b": 7
+},
+{
+"t": "Hades",
+"type": "GAME",
+"a": 10,
+"b": 9
+},
+{
+"t": "Baldur's Gate III",
+"type": "GAME",
+"a": 10,
+"b": 10
+},
+{
+"t": "Hollow Knight",
+"type": "GAME",
+"a": 10,
+"b": 8
+},
+{
+"t": "Disco Elysium",
+"type": "GAME",
+"a": 8,
+"b": 8
+},
+{
+"t": "Resident Evil",
+"type": "MOVIE",
+"a": 8,
+"b": 7
+},
+{
+"t": "Parasite",
+"type": "MOVIE",
+"a": 7,
+"b": 4
+},
+{
+"t": "Spirited Away",
+"type": "MOVIE",
+"a": 8,
+"b": 7
+},
+{
+"t": "Everything Everywhere All at Once",
+"type": "MOVIE",
+"a": 7,
+"b": 8
+},
+{
+"t": "Mad Max: Fury Road",
+"type": "MOVIE",
+"a": 9,
+"b": 8
+},
+{
+"t": "Blade Runner 2049",
+"type": "MOVIE",
+"a": 7,
+"b": 4
+},
+{
+"t": "The Godfather",
+"type": "MOVIE",
+"a": 7,
+"b": 9
+},
+{
+"t": "RESIDENT EVIL: Infinite Darkness",
+"type": "TV",
+"a": 7,
+"b": 9
+},
+{
+"t": "Arcane",
+"type": "TV",
+"a": 7,
+"b": 7
+},
+{
+"t": "The Bear",
+"type": "TV",
+"a": 8,
+"b": 8
+},
+{
+"t": "The Office",
+"type": "TV",
+"a": 7,
+"b": 8
+},
+{
+"t": "Andor",
+"type": "TV",
+"a": 8,
+"b": 9
+}
+],
+"witcher": [
+[
+"movie-57278",
+"MOVIE",
+"The Hexer",
+2001,
+null
+],
+[
+"tv-17625",
+"TV",
+"The Witcher",
+2002,
+null
+],
+[
+"game-35358",
+"GAME",
+"The Witcher",
+2007,
+"COMPLETED"
+],
+[
+"game-28454",
+"GAME",
+"The Witcher 2: Assassins of Kings",
+2011,
+"COMPLETED"
+],
+[
+"game-3328",
+"GAME",
+"The Witcher 3: Wild Hunt",
+2015,
+"COMPLETED"
+],
+[
+"game-43050",
+"GAME",
+"The Witcher 3: Wild Hunt – Hearts of Stone",
+2015,
+null
+],
+[
+"game-43252",
+"GAME",
+"The Witcher 3: Wild Hunt – Blood and Wine",
+2016,
+null
+],
+[
+"game-257255",
+"GAME",
+"The Witcher 3 Wild Hunt - Complete Edition",
+2016,
+null
+],
+[
+"game-23557",
+"GAME",
+"Gwent: The Witcher Card Game",
+2018,
+null
+],
+[
+"game-244722",
+"GAME",
+"Thronebreaker: The Witcher Tales",
+2018,
+null
+],
+[
+"tv-71912",
+"TV",
+"The Witcher",
+2019,
+"PLANNED"
+],
+[
+"movie-666243",
+"MOVIE",
+"The Witcher: Nightmare of the Wolf",
+2021,
+null
+],
+[
+"tv-106541",
+"TV",
+"The Witcher: Blood Origin",
+2022,
+null
+],
+[
+"movie-1203329",
+"MOVIE",
+"The Witcher: Sirens of the Deep",
+2025,
+null
+],
+[
+"movie-1571470",
+"MOVIE",
+"The Rats: A Witcher Tale",
+2025,
+null
+],
+[
+"game-758455",
+"GAME",
+"The Witcher IV",
+2028,
+null
+]
+]
+}

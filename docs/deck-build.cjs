@@ -83,8 +83,8 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
   const rows = [
     ['HTML5 + CSS: validation, animation', 'Constraint Validation API first, then shared custom rules; Tailwind 4 + motion springs, reduced-motion respected', 'useFormValidation.js · shared/validation.js'],
     ['AJAX + JSON', '300 ms debounced live search; JSON REST contract with one error shape', 'SearchBar.jsx · SPEC §7'],
-    ['React + React Router', 'Single-page app with lazy routes; tabs and filters never reload the page', 'client/src/main.jsx'],
-    ['MongoDB (NoSQL)', '8 collections, per-medium discriminators, text indexes, 24 h TTL cache', 'server/models/index.js'],
+    ['React + React Router', 'Lazy-loaded SPA, Ctrl+K command palette, native SSE live stream & Canvas Taste Card', 'main.jsx · CommandPalette.jsx · tasteCardCanvas.js'],
+    ['MongoDB (NoSQL)', '8 collections, 355-title offline catalog, discriminators, text indexes, 24 h TTL cache', 'server/models/index.js · catalogHydrate.js'],
     ['Server-side sessions', 'express-session + connect-mongo; HttpOnly cookie; session variables at /api/auth/me', 'server/app.js · routes/auth.js'],
     ['Scraping, indexing, ranking', 'robots-aware Cheerio crawler, $text search, Bayesian leaderboard', 'services/scraper · rankingEngine.js'],
   ].map((r, i) => r.map((t, j) => ({ text: t, options: { color: j === 0 ? C.ink : j === 2 ? C.muted : C.ink2, bold: j === 0, fill: { color: i % 2 ? C.bg : C.surface } } })));
@@ -104,26 +104,28 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
     text(s, head, { x: x + 0.25, y: y + 0.12, w: w - 0.35, h: 0.4, fontSize: 18, bold: true, color: C.ink });
     text(s, sub, { x: x + 0.25, y: y + 0.52, w: w - 0.35, h: h - 0.6, fontSize: 14, color: C.ink2 });
   };
-  box(M, 1.7, 3.0, 1.1, 'React SPA (Vite)', 'React Router 7 · fetch with credentials: include', C.tv);
-  box(4.35, 1.7, 3.3, 1.1, 'Express 5 REST API', ':5000 · express-session (canon.sid)', C.game);
-  box(4.35, 3.45, 3.3, 1.1, 'MongoDB (Mongoose 8)', '8 collections + connect-mongo sessions', C.star);
+  box(M, 1.7, 3.0, 1.1, 'React SPA (Vite)', 'Router 7 · Ctrl+K · SSE · Canvas PNG', C.tv);
+  box(4.35, 1.7, 3.3, 1.1, 'Express 5 REST + SSE', ':5000 · sessions · proxy · /api/logs/export', C.game);
+  box(4.35, 3.45, 3.3, 1.1, 'MongoDB (Mongoose 8)', '8 collections · 355 seeded titles + sessions', C.star);
   box(M, 3.45, 3.0, 1.1, 'Cheerio crawler (CLI)', 'robots.txt-aware · never in a request', C.movie);
-  box(4.35, 5.2, 3.3, 1.05, 'TMDB + RAWG', 'called only by server/services/upstream.js', C.lineStrong);
+  box(M, 5.2, 3.0, 1.05, 'Local Ollama (127.0.0.1)', 'Ask Canon rerank · deterministic fallback', C.tv);
+  box(4.35, 5.2, 3.3, 1.05, 'TMDB + RAWG', 'on-demand hydration via server/services/*', C.lineStrong);
   arrow(s, 3.6, 2.25, 4.35, 2.25, C.ink2);
   arrow(s, 6.0, 2.8, 6.0, 3.45, C.ink2);
   arrow(s, 3.6, 4.0, 4.35, 4.0, C.ink2);
+  arrow(s, 3.6, 5.73, 4.35, 2.55, C.tv);
   s.addShape(pptx.shapes.LINE, { x: 7.65, y: 2.25, w: 0.35, h: 0, line: { color: C.ink2, width: 2 } });
   s.addShape(pptx.shapes.LINE, { x: 8.0, y: 2.25, w: 0, h: 3.48, line: { color: C.ink2, width: 2 } });
   arrow(s, 8.0, 5.73, 7.65, 5.73, C.ink2);
-  text(s, 'search miss / item refresh', { x: 8.1, y: 4.4, w: 1.4, h: 0.7, fontSize: 12, color: C.muted });
+  text(s, 'search miss / hydrate', { x: 8.1, y: 4.4, w: 1.4, h: 0.7, fontSize: 12, color: C.muted });
   text(s, [
     { text: 'Session cookie', options: { bold: true, color: C.ink, breakLine: true } },
     { text: 'HttpOnly · SameSite=Lax · 7-day TTL; regenerate() on login', options: { breakLine: true } },
-    { text: 'Keys stay server-side', options: { bold: true, color: C.ink, breakLine: true } },
-    { text: 'TMDB/RAWG called from services only; 8 s timeout', options: { breakLine: true } },
-    { text: 'CSRF defence', options: { bold: true, color: C.ink, breakLine: true } },
-    { text: 'CORS = CLIENT_URL; non-JSON mutations get 415', options: {} },
-  ], { x: 9.75, y: 1.7, w: 3.0, h: 4.4, fontSize: 16, paraSpaceAfter: 6 });
+    { text: 'SSRF & keys pinned', options: { bold: true, color: C.ink, breakLine: true } },
+    { text: 'Ollama + STACKBREAKER pinned to loopback; TMDB/RAWG server-only', options: { breakLine: true } },
+    { text: 'CSRF & CSV defence', options: { bold: true, color: C.ink, breakLine: true } },
+    { text: 'Non-JSON mutations get 415; CSV neutralizes formula cells', options: {} },
+  ], { x: 9.75, y: 1.7, w: 3.0, h: 4.5, fontSize: 15, paraSpaceAfter: 6 });
   source(s, 'Interactive version with request flows and the ERD: docs/architecture.html');
 }
 
@@ -146,8 +148,8 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
   });
   text(s, 'Shared base: userId, mediaId, status, rating 1–10', { x: M, y: 5.6, w: 5.6, h: 0.4, fontSize: 15, color: C.muted });
   const rules = [
-    ['8 collections', '7 app collections + ApiCache'],
-    ['24 h TTL', 'ApiCache { createdAt: 1 }, expireAfterSeconds: 86400'],
+    ['355-title catalog', '115 movies · 115 TV · 115 games + 10 arcade (offline-first)'],
+    ['On-demand hydrate', 'catalogHydrate.js checks MongoDB → ApiCache (24 h TTL) → TMDB/RAWG'],
     ['Text indexes', 'title 10 · originalTitle 5 · genres 2 · overview 1'],
     ['One log per item', '{ userId, mediaId } unique → PUT upsert'],
     ['Atomic like', 'updateOne({ likedBy: { $ne: uid } }, { $push, $inc })'],
@@ -281,17 +283,55 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
   source(s, 'Source: docs/SPEC.md §5, F13, §7.11, §7.12; server/routes/stackbreaker.js, arcadeRoms.js; client/public/arcade/*/SOURCE.txt');
 }
 
-// 9. Metrics
+// 9. Local AI Discovery, Real-Time SSE, Command Palette & Portability
+{
+  const s = pptx.addSlide({ masterName: 'CANON' });
+  title(s, 'Local Ollama discovery, native SSE, Ctrl+K navigation, and zero-taint exports complete the stack');
+
+  card(s, M, 1.6, 5.95, 4.75, { line: C.tv, lineW: 1.25 });
+  text(s, 'Ask Canon · Two-Stage Local AI (/explore)', { x: M + 0.3, y: 1.8, w: 5.4, h: 0.45, fontSize: 19, bold: true, color: C.ink });
+  const stages = [
+    ['Stage 1', 'MongoDB $text + mood/genre expansion → ≤ 30 grounded candidates (optional taste anchors from 4★+ logs)'],
+    ['Stage 2', 'Local Ollama /api/chat with strict JSON Schema enum of candidate keys (15 min ApiCache)'],
+    ['Safety', 'OLLAMA_URL pinned to loopback (127.0.0.1 / localhost / ::1); untrusted output filtered against DB'],
+    ['Offline', 'Ollama down or slow → 200 deterministic scorer with per-card reasons (never 5xx)'],
+  ];
+  stages.forEach(([h, d], i) => {
+    const y = 2.38 + i * 0.94;
+    text(s, h, { x: M + 0.3, y, w: 1.15, h: 0.4, fontSize: 14, bold: true, color: C.tv, fontFace: 'Consolas' });
+    text(s, d, { x: M + 1.48, y, w: 4.2, h: 0.86, fontSize: 13.5, color: C.ink2 });
+  });
+
+  card(s, 6.8, 1.6, 5.93, 2.28);
+  text(s, 'Real-Time SSE, Ctrl+K & /status Telemetry', { x: 7.1, y: 1.78, w: 5.4, h: 0.42, fontSize: 18, bold: true, color: C.ink });
+  text(s, [
+    { text: 'GET /api/events/stream: native EventSource (50-client cap, 25 s heartbeat, allowlisted public log/like events)', options: { bullet: true, breakLine: true } },
+    { text: 'Ctrl+K palette: instant local search + “Ask Canon AI” hand-off on every route', options: { bullet: true, breakLine: true } },
+    { text: '/status: live MongoDB counts, ApiCache hit rate, Ollama, STACKBREAKER, SSE & crossOriginIsolated', options: { bullet: true } },
+  ], { x: 7.1, y: 2.25, w: 5.4, h: 1.5, fontSize: 13.5, paraSpaceAfter: 4 });
+
+  card(s, 6.8, 4.06, 5.93, 2.29);
+  text(s, 'Canvas Taste Card (PNG) & Log Portability', { x: 7.1, y: 4.24, w: 5.4, h: 0.42, fontSize: 18, bold: true, color: C.ink });
+  text(s, [
+    { text: '1200×630 offscreen HTML5 <canvas> card: KPIs, media split bar, top 3 genres, 4 pinned/top-rated tiles', options: { bullet: true, breakLine: true } },
+    { text: 'Zero-taint offline guarantee: only /assets/* images touch canvas; remote covers render as typographic tiles', options: { bullet: true, breakLine: true } },
+    { text: 'GET /api/logs/export?format=json|csv: owner-only, RFC-4180 quoting & formula-injection neutralization', options: { bullet: true } },
+  ], { x: 7.1, y: 4.72, w: 5.4, h: 1.5, fontSize: 13.5, paraSpaceAfter: 4 });
+
+  source(s, 'Source: docs/SPEC.md §5, §7.6, §7.13, §7.14; server/routes/ai.js, events.js, system.js, logs.js; client/src/utils/tasteCardCanvas.js');
+}
+
+// 10. Metrics
 {
   const s = pptx.addSlide({ masterName: 'CANON' });
   title(s, 'Quality is measured, not asserted: every number here was re-run for this viva');
   const tiles = [
-    ['212 / 212', 'backend tests pass (21 files, Vitest + Supertest; proxy on a Node stub, ROM routes on temp files)', C.game],
-    ['98.5%', 'line coverage (97.08% statements · 90.24% branches)', C.game],
-    ['100', 'Lighthouse accessibility (axe rules) on 5 routes, desktop + mobile', C.tv],
-    ['0 px', 'horizontal overflow at 375, 390 and 1440 px on every route', C.tv],
-    ['<Poster> only', 'raw <img> is an ESLint error; media art and avatars are centralised', C.star],
-    ['Offline-safe', 'seed: 6 users · 56 media · 10 arcade games · 197 logs; demo runs with no file watcher', C.movie],
+    ['285 / 285', 'backend tests pass (26 files, Vitest + Supertest: AI, SSE, status, export CSV/JSON, proxy & ROMs)', C.game],
+    ['97.72%', 'line coverage (95.66% statements · 86.45% branches · 96.30% functions)', C.game],
+    ['355 titles', 'offline-first catalog (115 movies · 115 TV · 115 games · 10 playable arcade · 6 users · 197 logs)', C.movie],
+    ['0 px', 'horizontal overflow at 375, 390 and 1440 px on every route; 0 console & network errors', C.tv],
+    ['<Poster> only', 'raw <img> is an ESLint error; crossOriginIsolated = true verified on /status & /play/*', C.star],
+    ['100 a11y', 'Lighthouse accessibility + WCAG keyboard focus on Ctrl+K, forms, charts & export actions', C.tv],
   ];
   tiles.forEach(([big, small, color], i) => {
     const col = i % 3, row = Math.floor(i / 3);
@@ -299,22 +339,22 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
     card(s, x, y, w, h);
     s.addShape(pptx.shapes.RECTANGLE, { x, y, w, h: 0.08, fill: { color }, line: { color, width: 0 } });
     text(s, big, { x: x + 0.3, y: y + 0.35, w: w - 0.5, h: 0.8, fontSize: 36, bold: true, color: C.ink });
-    text(s, small, { x: x + 0.3, y: y + 1.2, w: w - 0.5, h: 0.85, fontSize: 15 });
+    text(s, small, { x: x + 0.3, y: y + 1.2, w: w - 0.5, h: 0.85, fontSize: 14.5 });
   });
-  source(s, 'Sources: npm run check and npm run build; Lighthouse in Chrome DevTools (/, media, hub, profile, login); DevTools responsive audit');
+  source(s, 'Sources: npm run check, npm run build, npm run seed; live Chrome CDP verification across /, /explore, /arcade, /play/*, /status & /profile/*');
 }
 
-// 10. Demo plan
+// 11. Demo plan
 {
   const s = pptx.addSlide({ masterName: 'CANON' });
   title(s, 'A five-minute demo walks one user through every graded concept, in this order');
   const steps = [
-    ['0:00', 'Log in: demo / canon-demo-2026', 'Hard refresh: session survives; /api/auth/me shows its variables', C.tv],
-    ['0:45', 'Live search “witcher”', 'One request per pause; All / Games / Movies / TV pills switch with no reload', C.tv],
-    ['1:30', 'Log a game, then re-save', 'Trigger validation (hours −5, future date); save twice → still one log (upsert)', C.game],
-    ['2:30', 'The Witcher hub', 'Log Nightmare of the Wolf → completion jumps 50% → 67%', C.game],
-    ['3:15', 'Compare taste with mira', '88% overall; per-medium scores, shared favourites, disagreements', C.movie],
-    ['4:00', 'Ranked leaderboard', 'Expand a score breakdown: WR, engagement and recency match §8.1', C.star],
+    ['0:00', 'Log in: demo / canon-demo-2026', 'Hard refresh: session survives; /api/auth/me shows session vars; Live SSE dot active', C.tv],
+    ['0:45', 'Ctrl+K & Ask Canon (/explore)', 'Instant local search across 355 titles → natural-language vibe query via local Ollama', C.tv],
+    ['1:45', 'Log a title & The Witcher hub', 'HTML5 + custom validation; idempotent PUT upsert; hub completion jumps 50% → 67%', C.game],
+    ['2:45', 'Profile: Taste Card & Export', 'Compare taste with mira (88%), download 1200×630 Taste Card PNG & CSV/JSON export', C.movie],
+    ['3:30', 'Canon Arcade (/arcade → /play)', 'Launch STACKBREAKER (C++ proxy :8080) & DOOM (EmulatorJS WASM) → Finish & Log Session', C.game],
+    ['4:20', 'Leaderboard & /status telemetry', 'Expand Bayesian score breakdown; inspect live DB, cache, Ollama, SSE & crossOriginIsolated', C.star],
   ];
   steps.forEach(([t, h, d, color], i) => {
     const y = 1.55 + i * 0.82;
@@ -322,9 +362,9 @@ const source = (s, t) => text(s, t, { x: M, y: 6.55, w: W - 2 * M, h: 0.35, font
     card(s, M + 1.05, y, W - 2 * M - 1.05, 0.7);
     stripe(s, M + 1.05, y, 0.7, color);
     text(s, h, { x: M + 1.35, y: y + 0.15, w: 4.3, h: 0.45, fontSize: 18, bold: true, color: C.ink });
-    text(s, d, { x: M + 5.8, y: y + 0.17, w: 6.25, h: 0.45, fontSize: 15 });
+    text(s, d, { x: M + 5.8, y: y + 0.17, w: 6.25, h: 0.45, fontSize: 14.5 });
   });
-  text(s, 'Run with npm run demo (no watcher). If time: /arcade → STACKBREAKER (C++ via /stackbreaker-api) → DOOM (EmulatorJS) → Finish & log session. Backup: docs/architecture.html', { x: M, y: 6.5, w: W - 2 * M, h: 0.4, fontSize: 15, color: C.muted });
+  text(s, 'Run with npm run demo (offline-safe, no file watcher). Backup architecture & ERD diagram: docs/architecture.html', { x: M, y: 6.5, w: W - 2 * M, h: 0.4, fontSize: 15, color: C.muted });
 }
 
 pptx.writeFile({ fileName: OUT }).then((f) => process.stdout.write(`wrote ${f}\n`));

@@ -25,8 +25,8 @@ export async function upsertMedia(data) {
 export async function resolveMedia(mediaKey, config) {
   if (!isMediaKey(mediaKey)) throw notFound('Media');
   const existing = await MediaItem.findOne({ mediaKey });
-  // Arcade games have no upstream record (SPEC §7.5), so they never go stale.
-  const fresh = existing && (existing.source === 'CANON' || Date.now() - existing.syncedAt.getTime() < STALE_MS);
+  // Arcade and canonical upcoming entries have no upstream record yet, so they never go stale.
+  const fresh = existing && (existing.source === 'CANON' || existing.upcoming || Date.now() - existing.syncedAt.getTime() < STALE_MS);
   if (fresh) return { media: existing, isStale: false };
   if (config.offlineMode) {
     if (existing) return { media: existing, isStale: true };
@@ -46,7 +46,7 @@ export async function cachedExternalSearch(types, q, page, config) {
   const parts = await Promise.all(
     types.map(async (type) => {
       const key = `search:${type}:${q.toLowerCase()}:${page}`;
-      const hit = await ApiCache.findOne({ key, createdAt: { $gt: new Date(Date.now() - CACHE_MS) } }).lean();
+      const hit = await ApiCache.lookup(key, CACHE_MS);
       if (hit) return hit.payload;
       const payload = await searchUpstream(type, q, page, config);
       await ApiCache.updateOne({ key }, { $set: { payload, createdAt: new Date() } }, { upsert: true });

@@ -9,7 +9,7 @@ import { TYPES, starsLabel, toStars } from '../lib/format.js';
  */
 export function Pills({ id, label, options, value, onChange }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface p-1">
+    <div role="radiogroup" aria-label={label} className="pill-track inline-flex flex-wrap gap-1 rounded-[12px] p-1">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -30,9 +30,9 @@ export function Pills({ id, label, options, value, onChange }) {
             }}
             tabIndex={active ? 0 : -1}
             data-value={o.value}
-            className={`pressable relative min-h-11 min-w-11 cursor-pointer rounded-[6px] px-3.5 text-sm font-medium ${active ? 'text-canvas' : 'text-ink-2 hover:text-ink'}`}
+            className={`pressable relative min-h-11 min-w-11 cursor-pointer rounded-[8px] px-3.5 text-sm font-medium ${active ? 'text-canvas' : 'text-ink-2 hover:bg-white/5 hover:text-ink'}`}
           >
-            {active && <motion.span layoutId={`pill-${id}`} className="absolute inset-0 rounded-[6px] bg-ink" transition={{ type: 'spring', duration: 0.28, bounce: 0.04 }} />}
+            {active && <motion.span layoutId={`pill-${id}`} className="pill-active absolute inset-0 rounded-[8px]" transition={{ type: 'spring', duration: 0.28, bounce: 0.04 }} />}
             <span className="relative">{o.label}</span>
           </button>
         );
@@ -66,7 +66,12 @@ export function Stars({ rating, size = 'text-sm' }) {
       {[1, 2, 3, 4, 5].map((n) => (
         <span key={n} aria-hidden="true" className="relative text-line-strong">
           ★
-          <span className="absolute inset-0 overflow-hidden text-star" style={{ width: `${Math.max(0, Math.min(1, stars - n + 1)) * 100}%` }}>
+          <span
+            className="absolute inset-0 overflow-hidden text-star"
+            style={{
+              width: `${Math.max(0, Math.min(1, stars - n + 1)) * 100}%`,
+            }}
+          >
             ★
           </span>
         </span>
@@ -103,15 +108,24 @@ export function Field({ label, name, error, hint, children, className = '' }) {
   );
 }
 
-/** Poster card that lifts on pointer hover, presses cleanly, and links to the media page. */
-export function MediaTile({ media, children, eager = false, showType = true }) {
+/**
+ * Poster card: lifts with a medium-tinted glow and a light sheen on hover, presses cleanly, links to the media page.
+ * `badge` (e.g. a rating) shows in the hover pill beside the year.
+ */
+export function MediaTile({ media, children, eager = false, showType = true, badge = null, style }) {
+  const pill = [badge, media.year].filter(Boolean);
   return (
-    <div className="media-tile min-w-0">
+    <div className="media-tile min-w-0" data-type={media.type} style={style}>
       <Link to={`/media/${media.mediaKey}`} className="block rounded-[10px] focus-visible:outline-offset-4">
-        <span className="media-tile-frame block overflow-hidden rounded-[10px] border border-line">
+        <span className="media-tile-frame block overflow-hidden rounded-[10px] border border-white/10">
           <span className="media-tile-img block">
             <Poster src={media.posterUrl} title={media.title} type={media.type} eager={eager} />
           </span>
+          {pill.length > 0 && (
+            <span aria-hidden="true" className="tile-badge absolute right-2 top-2 z-[3] rounded-full bg-canvas/85 px-2 py-0.5 font-mono text-[11px] tabular-nums text-ink backdrop-blur">
+              {pill.join(' · ')}
+            </span>
+          )}
         </span>
         <span className="mt-2 block truncate text-sm font-medium">{media.title}</span>
       </Link>

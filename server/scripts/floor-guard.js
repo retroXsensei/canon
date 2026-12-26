@@ -171,9 +171,10 @@ function scanTree(root) {
   return findings;
 }
 
+// Node's default 1 MiB buffer made any larger file (the self-contained deck) unreadable, so it could not be scanned.
 function git(args, cwd, { diffExit = false } = {}) {
   try {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 * 1024 * 1024 });
   } catch (e) {
     return diffExit && e.status === 1 && typeof e.stdout === 'string' ? e.stdout : null;
   }

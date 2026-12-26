@@ -1,7 +1,7 @@
 import js from '@eslint/js';
 
 const nodeGlobals = Object.fromEntries(
-  ['process', 'console', 'URL', 'URLSearchParams', 'fetch', 'Response', 'AbortSignal', 'TextEncoder', 'setTimeout', 'clearTimeout', 'Buffer', 'structuredClone'].map((g) => [g, 'readonly']),
+  ['process', 'console', 'URL', 'URLSearchParams', 'fetch', 'Response', 'AbortSignal', 'AbortController', 'TextEncoder', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Buffer', 'structuredClone'].map((g) => [g, 'readonly']),
 );
 
 export default [

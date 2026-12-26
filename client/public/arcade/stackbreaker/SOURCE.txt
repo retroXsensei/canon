@@ -1,7 +1,7 @@
 STACKBREAKER: a C++17 data-structures roguelite (original work)
 Author:  retroXsensei
 Repo:    https://github.com/retroXsensei/stackbreaker
-Commit:  56d0aa41674ae0484d8e428747cf8d147bc2a72f, plus the uncommitted working tree of ../dsa-project as of 2026-12-12T20:57:44.029Z
+Commit:  91378c5281f586aefdb96d16915db044054448e4, plus the uncommitted working tree of ../dsa-project as of 2026-12-16T10:52:26.285Z
 Licence: Proprietary. Original work by the Canon author, all rights reserved (see LICENSE.txt)
 
 What this folder is
@@ -13,7 +13,7 @@ What this folder is
   same-origin at /stackbreaker-api/* (SPEC §7.11). ../dsa-project itself is never modified.
 
 Local changes (scratch copy only)
-  1. src/api/client.js: API_BASE 'http://127.0.0.1:8080' -> '/stackbreaker-api' (same-origin).
+  1. src/api/client.js: resolveApiBase() (http://127.0.0.1:8080 or http://<LAN host>:8080) -> '/stackbreaker-api' (same-origin).
      request(): an HTTP 502 from that proxy (C++ server down) is raised as the game's own
      'OFFLINE' error, so its offline banner and health polling still work behind the proxy.
   2. index.html: removed the Google Fonts <link>s; Chakra Petch, JetBrains Mono and Space Grotesk

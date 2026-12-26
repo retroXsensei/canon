@@ -72,7 +72,8 @@ function rewriteOnce(file, pattern, replacement, what) {
 function rewriteFrontend(work) {
   const client = join(work, 'src', 'api', 'client.js');
   if (!existsSync(client)) throw new SyncError(`API client moved: ${relative(work, client)} is missing; update scripts/sync-stackbreaker.mjs.`);
-  rewriteOnce(client, /export const API_BASE = (['"`])https?:\/\/(?:127\.0\.0\.1|localhost):\d+\1;/g, "export const API_BASE = '/stackbreaker-api';", 'API base URL');
+  // resolveApiBase() picks http://127.0.0.1:8080 or http://<LAN host>:8080; Canon's copy always uses the same-origin proxy.
+  rewriteOnce(client, /export function resolveApiBase\(\) \{\r?\n[\s\S]*?\r?\n\}/g, "export function resolveApiBase() {\n  return '/stackbreaker-api'; // Canon: same-origin proxy (SPEC §7.11)\n}", 'API base resolver');
   rewriteOnce(client, /\n([ \t]*)let data = null;/g, "\n$1// Canon: the same-origin proxy answers 502 when the C++ server is down.\n$1if (response.status === 502) throw new ApiError('OFFLINE', 'The STACKBREAKER backend is offline.', 0);\n$1let data = null;", '502 → OFFLINE mapping');
   const html = join(work, 'index.html');
   writeFileSync(html, readFileSync(html, 'utf8').replace(/\s*<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, ''));
@@ -80,7 +81,7 @@ function rewriteFrontend(work) {
   if (!existsSync(main)) throw new SyncError('src/main.jsx is missing; update scripts/sync-stackbreaker.mjs (it imports the self-hosted fonts).');
   cpSync(FONTS_DIR, join(work, 'src', 'canon-fonts'), { recursive: true });
   writeFileSync(main, `import './canon-fonts/fonts.css';\n${readFileSync(main, 'utf8')}`);
-  const fixedHost = /\b(?:https?|wss?):\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?|fonts\.(?:googleapis|gstatic)\.com/;
+  const fixedHost = /\b(?:https?|wss?):\/\/(?:127\.0\.0\.1|localhost|\$\{)(?::\d+)?|fonts\.(?:googleapis|gstatic)\.com/;
   const leftovers = [html, ...listFiles(join(work, 'src'))].filter((f) => /\.(m?jsx?|tsx?|css|html)$/.test(f)).flatMap((f) =>
     readFileSync(f, 'utf8').split('\n').flatMap((line, i) => (fixedHost.test(line) ? [`${relative(work, f)}:${i + 1}: ${line.trim()}`] : [])));
   if (leftovers.length) throw new SyncError(`these endpoints would bypass /stackbreaker-api or load third-party fonts:\n  ${leftovers.join('\n  ')}`);
@@ -117,7 +118,7 @@ What this folder is
   same-origin at /stackbreaker-api/* (SPEC §7.11). ../dsa-project itself is never modified.
 
 Local changes (scratch copy only)
-  1. src/api/client.js: API_BASE 'http://127.0.0.1:8080' -> '/stackbreaker-api' (same-origin).
+  1. src/api/client.js: resolveApiBase() (http://127.0.0.1:8080 or http://<LAN host>:8080) -> '/stackbreaker-api' (same-origin).
      request(): an HTTP 502 from that proxy (C++ server down) is raised as the game's own
      'OFFLINE' error, so its offline banner and health polling still work behind the proxy.
   2. index.html: removed the Google Fonts <link>s; Chakra Petch, JetBrains Mono and Space Grotesk
@@ -163,9 +164,12 @@ async function syncBackend(stamp) {
   const work = join(SCRATCH, 'backend');
   cpSync(join(DSA, 'backend'), work, { recursive: true, filter: (p) => !/\.(exe|o|obj)$/i.test(p) && !/[\\/]tests$/.test(p) });
   rewriteOnce(join(work, 'server', 'main.cpp'), /static const int PORT = \d+;/g, PORT_FROM_ENV, 'server port');
+  // Same translation units as the DSA project's own backend/check.sh: server/main.cpp + every game/*.cpp.
+  const units = readdirSync(join(work, 'game')).filter((f) => f.endsWith('.cpp')).sort().map((f) => join(work, 'game', f));
+  if (!units.length) throw new SyncError('backend/game/*.cpp is empty; update scripts/sync-stackbreaker.mjs.');
   const fresh = join(RUNTIME_DIR, `next-${RUNTIME_EXE_NAME}`);
   // -static: libstdc++, libgcc and winpthread are linked in, so the exe never needs MinGW DLLs (no 0xC0000135).
-  const args = ['-std=c++17', '-Wall', '-Wextra', '-O2', `-I${work}`, join(work, 'server', 'main.cpp'), join(work, 'game', 'GameEngine.cpp'), '-lws2_32', '-static', '-o', fresh];
+  const args = ['-std=c++17', '-Wall', '-Wextra', '-O2', `-I${work}`, join(work, 'server', 'main.cpp'), ...units, '-lws2_32', '-static', '-o', fresh];
   const env = { ...process.env, PATH: `${dirname(gxx)}${delimiter}${process.env.PATH}` };
   const out = spawnSync(gxx, args, { encoding: 'utf8', windowsHide: true, env, maxBuffer: 64 << 20 });
   if (out.status !== 0) throw new SyncError(`g++ failed (${out.error?.message ?? `exit ${out.status}`}); the previous binary was NOT updated:\n${out.stderr}${out.stdout}`);

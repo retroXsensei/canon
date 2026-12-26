@@ -1,6 +1,6 @@
 // All 8 Canon collections (docs/SCHEMA.md). One file: each schema is short, and the shared validators live here once.
 import mongoose from 'mongoose';
-import { MEDIA_TYPES, STATUSES } from '../../shared/validation.js';
+import { MAX_RELEASE_YEAR, MEDIA_TYPES, STATUSES } from '../../shared/validation.js';
 
 const { Schema, model } = mongoose;
 const { ObjectId } = Schema.Types;
@@ -56,7 +56,9 @@ const mediaSchema = new Schema(
     title: { type: String, required: true, maxlength: 300 },
     originalTitle: nullableString(300),
     releaseDate: { type: Date, default: null },
-    year: { type: Number, default: null },
+    year: { type: Number, default: null, min: 1888, max: MAX_RELEASE_YEAR },
+    upcoming: { type: Boolean, default: false },
+    releaseWindow: nullableString(40),
     overview: { type: String, default: '', maxlength: 2000 },
     posterUrl: { type: String, default: null, validate: posterUrl },
     backdropUrl: { type: String, default: null, validate: posterUrl },
@@ -67,6 +69,8 @@ const mediaSchema = new Schema(
   { ...opts, discriminatorKey: 'type' },
 );
 mediaSchema.index({ type: 1, releaseDate: -1 });
+mediaSchema.index({ type: 1, year: -1 });
+mediaSchema.index({ type: 1, genres: 1 });
 mediaSchema.index({ 'playable.slug': 1 }, { unique: true, partialFilterExpression: { 'playable.slug': { $exists: true } } });
 // MongoDB treats a field named `language` as a per-document text-index language override; point it at a field we never write.
 mediaSchema.index(
@@ -223,4 +227,16 @@ const cacheSchema = new Schema(
   { strict: 'throw' },
 );
 cacheSchema.index({ createdAt: 1 }, { expireAfterSeconds: 86400 }); // 24 h: protects TMDB/RAWG free-tier quotas
+// In-process telemetry for /api/system/status (SPEC §7.14): reset on restart, never stored.
+const cacheStats = { hits: 0, misses: 0 };
+/** The fresh entry for `key` (younger than maxAgeMs), or null. Every caller goes through here so hits and misses are counted. */
+cacheSchema.statics.lookup = async function (key, maxAgeMs) {
+  const hit = await this.findOne({ key, createdAt: { $gt: new Date(Date.now() - maxAgeMs) } }).lean();
+  cacheStats[hit ? 'hits' : 'misses'] += 1;
+  return hit;
+};
 export const ApiCache = model('ApiCache', cacheSchema);
+export function getCacheStats() {
+  const total = cacheStats.hits + cacheStats.misses;
+  return { hits: cacheStats.hits, misses: cacheStats.misses, hitRate: total ? Math.round((cacheStats.hits / total) * 1000) / 1000 : null };
+}

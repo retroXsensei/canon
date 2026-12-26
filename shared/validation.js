@@ -21,7 +21,20 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MEDIA_KEY_RE = /^(game|movie|tv)-[1-9]\d{0,9}$/;
 const KEY_PREFIX = { GAME: 'game-', MOVIE: 'movie-', TV: 'tv-' };
 
+export const MAX_RELEASE_YEAR = 2030;
 export const isMediaKey = (key) => typeof key === 'string' && MEDIA_KEY_RE.test(key);
+export const isValidReleaseYear = (y) => y == null || (Number.isInteger(y) && y >= 1888 && y <= MAX_RELEASE_YEAR);
+
+/** True when a media item is flagged upcoming or has a future release date/year relative to `now`. */
+export function isUpcomingMedia(media, now = new Date()) {
+  if (!media) return false;
+  if (media.upcoming === true) return true;
+  if (media.releaseDate) {
+    const d = media.releaseDate instanceof Date ? media.releaseDate : new Date(media.releaseDate);
+    if (!Number.isNaN(d.getTime()) && d.getTime() > now.getTime()) return true;
+  }
+  return typeof media.year === 'number' && media.year > now.getUTCFullYear();
+}
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const byteLength = (s) => new TextEncoder().encode(s).length;
@@ -225,4 +238,70 @@ export function validateList(body, { partial = false } = {}) {
     items: listItems(c, b.items) ?? (partial ? undefined : []),
   };
   return c.done(omitUndefined(value));
+}
+
+/** Ask Canon request body (SPEC §7.13). The route answers 400 with these field errors. */
+export const AI_QUERY = { min: 3, max: 240 };
+export const AI_MEDIUMS = ['ALL', ...MEDIA_TYPES];
+const AI_DISCOVER_FIELDS = ['query', 'medium', 'playableOnly', 'matchTaste', 'limit'];
+/** The fields both discovery endpoints share. */
+function discoverFields(c) {
+  const b = c.body;
+  const medium = b.medium === undefined ? 'ALL' : typeof b.medium === 'string' ? b.medium.toUpperCase() : null;
+  if (!AI_MEDIUMS.includes(medium)) c.fail('medium', `Must be one of ${AI_MEDIUMS.join(', ')}`);
+  return {
+    query: text(c, 'query', b.query, { min: AI_QUERY.min, max: AI_QUERY.max, required: true }),
+    medium,
+    playableOnly: bool(c, 'playableOnly', b.playableOnly) ?? false,
+    matchTaste: bool(c, 'matchTaste', b.matchTaste) ?? false,
+    limit: b.limit === undefined ? 6 : integer(c, 'limit', b.limit, 1, 12),
+  };
+}
+export function validateAiDiscover(body) {
+  const c = collector(body, AI_DISCOVER_FIELDS);
+  return c.done(discoverFields(c));
+}
+
+export const AI_MODES = ['fast', 'deep'];
+function aiMode(c, raw) {
+  if (raw === undefined) return 'fast';
+  if (!AI_MODES.includes(raw)) c.fail('mode', `Must be one of ${AI_MODES.join(', ')}`);
+  return raw;
+}
+/** Distinct media keys, between min and max of them. */
+function mediaKeys(c, field, raw, min, max) {
+  if (!Array.isArray(raw) || raw.length < min || raw.length > max || !raw.every(isMediaKey) || new Set(raw).size !== raw.length) {
+    return c.fail(field, `Must be ${min}–${max} different media keys`);
+  }
+  return raw;
+}
+/** POST /api/ai/ask: discovery plus a thinking mode and, for a follow-up, what was asked and shown before. */
+export function validateAiAsk(body) {
+  const c = collector(body, [...AI_DISCOVER_FIELDS, 'mode', 'previous']);
+  const { previous } = c.body;
+  const value = { ...discoverFields(c), mode: aiMode(c, c.body.mode), previous: null };
+  if (previous !== undefined) {
+    const p = collector(previous, ['query', 'keys']);
+    value.previous = { query: text(p, 'query', p.body.query, { min: AI_QUERY.min, max: AI_QUERY.max, required: true }), keys: mediaKeys(p, 'keys', p.body.keys, 0, 12) };
+    if (p.done().errors) c.fail('previous', 'Must be { query, keys } from the last answer');
+  }
+  return c.done(value);
+}
+/** POST /api/ai/franchise-guide/:slug: which medium the path should stay in. */
+export const GUIDE_FOCUS = ['all', ...MEDIA_TYPES.map((t) => t.toLowerCase())];
+export function validateFranchiseGuide(body) {
+  const c = collector(body, ['focus']);
+  const { focus = 'all' } = c.body;
+  if (!GUIDE_FOCUS.includes(focus)) c.fail('focus', `Must be one of ${GUIDE_FOCUS.join(', ')}`);
+  return c.done({ focus });
+}
+/** POST /api/ai/compare: two or three titles, and optionally the occasion. */
+export const AI_COMPARE = { min: 2, max: 3 };
+export function validateAiCompare(body) {
+  const c = collector(body, ['keys', 'occasion', 'mode']);
+  return c.done({
+    keys: mediaKeys(c, 'keys', c.body.keys, AI_COMPARE.min, AI_COMPARE.max),
+    occasion: text(c, 'occasion', c.body.occasion, { max: AI_QUERY.max }) ?? '',
+    mode: aiMode(c, c.body.mode),
+  });
 }

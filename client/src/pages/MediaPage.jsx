@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useApi } from '../lib/useApi.js';
+import { useLiveEvents } from '../lib/useLiveEvents.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { STATUS_LABELS, TYPES, formatDate, plural, runtime } from '../lib/format.js';
 import { Poster } from '../components/Poster.jsx';
@@ -17,7 +18,7 @@ const SORTS = [
 /** The type-specific facts row (SPEC §7.4 details). */
 function facts(m) {
   const d = m.details;
-  const rows = [['Released', formatDate(m.releaseDate) || m.year]];
+  const rows = [m.upcoming ? ['Release window', m.releaseWindow || m.year || 'TBA'] : ['Released', formatDate(m.releaseDate) || m.year]];
   if (m.type === 'GAME') {
     rows.push(['Developer', d.developers?.join(', ')], ['Platforms', d.platforms?.join(', ')], ['Average playtime', d.avgPlaytimeHours ? `${d.avgPlaytimeHours} h` : null]);
   } else if (m.type === 'MOVIE') {
@@ -32,17 +33,30 @@ function Hero({ media, onLog, viewerLog }) {
   const { user } = useAuth();
   const c = media.community;
   return (
-    <section className="relative isolate overflow-hidden border-b border-line">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-40">
+    <section className="relative isolate overflow-hidden" data-type={media.type}>
+      {/* Atmosphere: the poster blurred into colour, the backdrop masked over it, a scrim for text contrast. */}
+      <div aria-hidden="true" className="art-backdrop absolute inset-0 -z-10 overflow-hidden opacity-60">
+        <div className="art-backdrop-row h-full">
+          <Poster src={media.posterUrl} title={media.title} type={media.type} variant="backdrop" decorative className="aspect-auto! h-full w-full" />
+        </div>
+      </div>
+      <div aria-hidden="true" className="art-backdrop absolute inset-0 -z-10 opacity-35">
         <Poster src={media.backdropUrl ?? media.posterUrl} title={media.title} type={media.type} variant="backdrop" eager className="aspect-auto! h-full w-full" />
       </div>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/85 to-canvas/40" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/80 to-canvas/30" />
       <div className="wrap grid gap-8 py-10 sm:grid-cols-[minmax(0,13rem)_1fr] sm:py-16 md:grid-cols-[minmax(0,16rem)_1fr]">
-        <div className="mx-auto w-40 overflow-hidden rounded-[10px] border border-line sm:mx-0 sm:w-full">
+        <div className="mx-auto w-40 overflow-hidden rounded-[12px] border border-white/10 shadow-[0_24px_60px_-20px_color-mix(in_srgb,var(--tint)_55%,transparent)] sm:mx-0 sm:w-full">
           <Poster src={media.posterUrl} title={media.title} type={media.type} eager />
         </div>
         <div className="min-w-0 self-end">
-          <TypeTag type={media.type} />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <TypeTag type={media.type} />
+            {media.upcoming && (
+              <span className="inline-flex items-center rounded-full border border-star/35 bg-star/12 px-2.5 py-0.5 font-mono text-xs font-medium text-star backdrop-blur">
+                Upcoming{media.releaseWindow ? ` · ${media.releaseWindow}` : media.year ? ` · ${media.year}` : ''}
+              </span>
+            )}
+          </div>
           <h1 className="mt-3 text-4xl leading-[1.05] sm:text-5xl">{media.title}</h1>
           {media.genres.length > 0 && <p className="mt-3 text-ink-2">{media.genres.join(' · ')}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -99,6 +113,18 @@ export default function MediaPage() {
   const ready = Boolean(media.data);
   const reviews = useApi(ready ? `/media/${encodeURIComponent(key)}/reviews?sort=${sort}&pageSize=20` : null);
   const signals = useApi(ready ? `/media/${encodeURIComponent(key)}/signals` : null);
+  // Likes from other tabs and members land in place (SPEC §7.14); the viewer's own heart state is kept.
+  useLiveEvents({
+    'log:liked': ({ reviewId, likesCount }) =>
+      reviews.setData((d) =>
+        d
+          ? {
+              ...d,
+              data: d.data.map((x) => (x.id === reviewId ? { ...x, likeCount: likesCount } : x)),
+            }
+          : d,
+      ),
+  });
 
   if (media.error) {
     return (
@@ -117,7 +143,11 @@ export default function MediaPage() {
     media.reload(); // community numbers move too
     reviews.reload();
   };
-  const updateReview = (r) => reviews.setData((d) => ({ ...d, data: d.data.map((x) => (x.id === r.id ? r : x)) }));
+  const updateReview = (r) =>
+    reviews.setData((d) => ({
+      ...d,
+      data: d.data.map((x) => (x.id === r.id ? r : x)),
+    }));
 
   return (
     <>
@@ -157,7 +187,13 @@ export default function MediaPage() {
           <section aria-labelledby="reviews">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="reviews" className="text-2xl">
-                Reviews from Canon members{reviews.data ? <> <span className="ml-1 font-mono text-base text-muted">{reviews.data.pagination.totalItems}</span></> : null}
+                Reviews from Canon members
+                {reviews.data ? (
+                  <>
+                    {' '}
+                    <span className="ml-1 font-mono text-base text-muted">{reviews.data.pagination.totalItems}</span>
+                  </>
+                ) : null}
               </h2>
               <Pills id="review-sort" label="Sort reviews" options={SORTS} value={sort} onChange={setSort} />
             </div>

@@ -7,6 +7,7 @@ import { STATUS_LABELS, TYPES, TYPE_FILTERS, formatDate, plural } from '../lib/f
 import { Avatar } from '../components/Avatar.jsx';
 import { Poster } from '../components/Poster.jsx';
 import { ComparePanel } from '../components/ComparePanel.jsx';
+import { ProfileActions } from '../components/ProfileActions.jsx';
 import ProfileStats from '../components/ProfileStats.jsx';
 import { EmptyState, ErrorState, LoginPrompt, PageSkeleton, RowsSkeleton } from '../components/States.jsx';
 import { MediaTile, Pills, Stars } from '../components/ui.jsx';
@@ -197,6 +198,7 @@ export default function ProfilePage() {
               </span>
             ))}
           </p>
+          <ProfileActions profile={p} stats={stats.data} isMe={isMe} />
         </div>
       </header>
 

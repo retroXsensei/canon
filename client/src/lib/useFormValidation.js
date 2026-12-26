@@ -56,6 +56,20 @@ export function useFormValidation(customRules) {
     [collect],
   );
 
+  /** Attach to the <form> too: a typed or pasted value that is now valid clears its own error at once; new errors still wait for blur. */
+  const onInput = useCallback(
+    (e) => {
+      const { name } = e.target;
+      if (!name || collect(e.currentTarget)[name]) return;
+      setErrors((prev) => {
+        if (!prev[name]) return prev;
+        const { [name]: _fixed, ...rest } = prev;
+        return rest;
+      });
+    },
+    [collect],
+  );
+
   /** Runs every rule; returns true when the form may be sent. */
   const validateAll = useCallback(
     (form) => {
@@ -83,5 +97,5 @@ export function useFormValidation(customRules) {
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
   });
 
-  return { errors, onBlur, validateAll, showServerErrors, fieldProps, clearErrors: () => setErrors({}) };
+  return { errors, onBlur, onInput, validateAll, showServerErrors, fieldProps, clearErrors: () => setErrors({}) };
 }

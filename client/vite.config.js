@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 const shared = fileURLToPath(new URL('../shared', import.meta.url));
 // STACKBREAKER's page calls /stackbreaker-api/* same-origin; Express (:5000) forwards it to the C++ server (SPEC §7.11).
 // The EmulatorJS player (an iframe) reads ROM status and streams ROMs same-origin from /api/arcade/* (SPEC §7.12).
-const proxy = { '/stackbreaker-api': 'http://localhost:5000', '/api/arcade': 'http://localhost:5000' };
+// The live SSE stream is same-origin too (SPEC §7.14); the proxy pipes it chunk by chunk, so nothing is buffered.
+const proxy = { '/stackbreaker-api': 'http://localhost:5000', '/api/arcade': 'http://localhost:5000', '/api/events': 'http://localhost:5000' };
 // Cross-origin isolation: SharedArrayBuffer for the threaded PSP core. credentialless keeps TMDB/RAWG posters loading.
 const headers = {
   'Cross-Origin-Opener-Policy': 'same-origin',

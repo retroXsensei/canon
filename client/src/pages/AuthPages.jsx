@@ -78,7 +78,7 @@ export function LoginPage() {
         </>
       }
     >
-      <form noValidate onSubmit={f.onSubmit} onBlur={f.onBlur} className="space-y-5">
+      <form noValidate onSubmit={f.onSubmit} onBlur={f.onBlur} onInput={f.onInput} className="space-y-5">
         <FormError message={f.formError} />
         <Field label="Username or email" name="identifier" error={f.errors.identifier}>
           <input className="input" type="text" autoComplete="username" autoCapitalize="none" required maxLength={254} {...f.fieldProps('identifier')} />
@@ -123,7 +123,7 @@ export function RegisterPage() {
         </>
       }
     >
-      <form noValidate onSubmit={f.onSubmit} onBlur={f.onBlur} className="space-y-5">
+      <form noValidate onSubmit={f.onSubmit} onBlur={f.onBlur} onInput={f.onInput} className="space-y-5">
         <FormError message={f.formError} />
         <Field label="Username" name="username" error={f.errors.username} hint="3–20 characters: lowercase letters, numbers or underscores.">
           <input

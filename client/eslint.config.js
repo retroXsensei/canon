@@ -3,7 +3,7 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 const browserGlobals = Object.fromEntries(
-  ['window', 'document', 'navigator', 'fetch', 'AbortController', 'FormData', 'HTMLElement', 'HTMLFormElement', 'URL', 'URLSearchParams', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'TextEncoder', 'console', 'Intl'].map((g) => [g, 'readonly']),
+  ['window', 'document', 'navigator', 'fetch', 'AbortController', 'FormData', 'HTMLElement', 'HTMLFormElement', 'URL', 'URLSearchParams', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'TextEncoder', 'console', 'Intl', 'EventSource', 'HTMLIFrameElement'].map((g) => [g, 'readonly']),
 );
 
 export default [

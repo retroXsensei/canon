@@ -7,6 +7,8 @@ import {
   validateReview,
   validateList,
   isMediaKey,
+  isValidReleaseYear,
+  isUpcomingMedia,
   STATUSES_BY_TYPE,
 } from '../../shared/validation.js';
 
@@ -22,6 +24,21 @@ describe('isMediaKey', () => {
     expect(isMediaKey('movie-0')).toBe(false);
     expect(isMediaKey('book-1')).toBe(false);
     expect(isMediaKey({ $ne: 1 })).toBe(false);
+  });
+});
+
+describe('release years and upcoming detection', () => {
+  it('accepts release years up to 2030 and flags upcoming titles cleanly', () => {
+    expect(isValidReleaseYear(2026)).toBe(true);
+    expect(isValidReleaseYear(2027)).toBe(true);
+    expect(isValidReleaseYear(2028)).toBe(true);
+    expect(isValidReleaseYear(2030)).toBe(true);
+    expect(isValidReleaseYear(2031)).toBe(false);
+    expect(isValidReleaseYear(null)).toBe(true);
+
+    expect(isUpcomingMedia({ year: 2026, releaseDate: '2026-02-27T00:00:00Z' }, TODAY)).toBe(false);
+    expect(isUpcomingMedia({ year: 2027, upcoming: true, releaseWindow: 'Fall 2027' }, TODAY)).toBe(true);
+    expect(isUpcomingMedia({ year: 2028 }, TODAY)).toBe(true);
   });
 });
 

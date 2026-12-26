@@ -11,6 +11,7 @@ describe('loadConfig', () => {
     expect(loadConfig(env)).toEqual({
       port: 5000, isProduction: false, clientUrl: 'http://localhost:5173', mongoUri: env.MONGO_URI,
       sessionSecret: env.SESSION_SECRET, tmdbApiKey: 't', rawgApiKey: 'r', offlineMode: false, stackbreakerPort: 8080, stackbreakerAutostart: true,
+      ollama: { url: 'http://127.0.0.1:11434', model: 'qwen3:8b', ecoModel: 'qwen3:1.7b', profile: 'auto', timeoutMs: 25000 },
     });
     expect(loadConfig({ ...env, PORT: '6000', NODE_ENV: 'production', CLIENT_URL: 'http://localhost:3000' })).toMatchObject({ port: 6000, isProduction: true, clientUrl: 'http://localhost:3000' });
   });

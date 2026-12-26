@@ -4,18 +4,22 @@ import { connectTestDb, disconnectTestDb } from './helpers/setup.js';
 import { makeApp } from './helpers/http.js';
 import { seedDatabase, disableNetwork, DEMO_USERNAMES } from '../scripts/seed.js';
 import { User, MediaItem, LogEntry, Review, CustomList, FranchiseHub, ScrapedSignal } from '../models/index.js';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const fixture = (path) => JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8'));
 const media = fixture('seed/media.json');
 const franchises = fixture('seed/franchises.json');
 const signals = fixture('signals.fallback.json');
 const arcade = fixture('seed/arcade.json');
+const expandedUrl = new URL('../data/catalog-expanded.json', import.meta.url);
+const expanded = existsSync(expandedUrl) ? JSON.parse(readFileSync(expandedUrl, 'utf8')) : [];
+const coreKeys = media.map((m) => m.mediaKey);
 
 const PASSWORD = 'seed-test-password';
 const count = async () => ({
   users: await User.countDocuments(),
-  media: await MediaItem.countDocuments({ source: { $ne: 'CANON' } }),
+  media: await MediaItem.countDocuments({ mediaKey: { $in: coreKeys } }),
+  expanded: await MediaItem.countDocuments({ source: { $ne: 'CANON' }, mediaKey: { $nin: coreKeys } }),
   arcade: await MediaItem.countDocuments({ source: 'CANON' }),
   logs: await LogEntry.countDocuments(),
   reviews: await Review.countDocuments(),
@@ -59,6 +63,36 @@ describe('offline seed', () => {
     expect(games.map((g) => g.playable.slug).sort()).toEqual(arcade.map((g) => g.playable.slug).sort());
     for (const g of games) expect(g.playable.entryUrl).toBe(`/arcade/${g.playable.slug}/index.html`);
     expect(await LogEntry.countDocuments({ mediaId: { $in: games.map((g) => g._id) } })).toBe(0);
+  });
+
+  it('merges the expanded offline catalog without altering generated activity or arcade entries', async () => {
+    const arcadeKeys = new Set(arcade.map((a) => a.mediaKey));
+    const coreSet = new Set(coreKeys);
+    const expectedExpanded = new Set(expanded.map((e) => e.mediaKey).filter((k) => !arcadeKeys.has(k) && !coreSet.has(k))).size;
+    expect(first.expanded).toBe(expectedExpanded);
+    const extraDocs = await MediaItem.find({ source: { $ne: 'CANON' }, mediaKey: { $nin: coreKeys } }, '_id').lean();
+    const demoUser = await User.findOne({ username: 'demo' }, '_id').lean();
+    expect(await LogEntry.countDocuments({ userId: { $ne: demoUser._id }, mediaId: { $in: extraDocs.map((d) => d._id) } })).toBe(0);
+    const indexes = (await MediaItem.collection.indexes()).map((i) => i.key);
+    expect(indexes).toContainEqual({ type: 1, year: -1 });
+    expect(indexes).toContainEqual({ type: 1, genres: 1 });
+  });
+
+  it('includes 25 franchise hubs (+21 net-new) plus Resident Evil and The Witcher additions', async () => {
+    expect(franchises).toHaveLength(25);
+    expect(await FranchiseHub.countDocuments()).toBe(25);
+    const re = await FranchiseHub.findOne({ slug: 'resident-evil' }).populate('items.mediaId', 'title year upcoming releaseWindow').lean();
+    const reTitles = re.items.map((i) => i.mediaId.title);
+    expect(reTitles).toContain('Resident Evil Requiem');
+    expect(reTitles).toContain('Resident Evil Veronica');
+    const veronica = re.items.map((i) => i.mediaId).find((m) => m.title === 'Resident Evil Veronica');
+    expect(veronica).toMatchObject({ year: 2027, upcoming: true, releaseWindow: 'Fall 2027' });
+
+    const witcher = await FranchiseHub.findOne({ slug: 'the-witcher' }).populate('items.mediaId', 'title year upcoming releaseWindow').lean();
+    const witcherTitles = witcher.items.map((i) => i.mediaId.title);
+    expect(witcherTitles).toContain('The Witcher IV');
+    const w4 = witcher.items.map((i) => i.mediaId).find((m) => m.title === 'The Witcher IV');
+    expect(w4).toMatchObject({ year: 2028, upcoming: true, releaseWindow: '2028' });
   });
 
   it('is idempotent: a second run gives the same counts', async () => {

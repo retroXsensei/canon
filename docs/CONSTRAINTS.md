@@ -1,6 +1,6 @@
 # Constraints: Canon
 
-Last reviewed: 2026-12-09 · Status: **approved (Phase 0 locked 2026-12-09)**
+Last reviewed: 2026-12-16 · Status: **approved (Phase 0 locked 2026-12-09)**
 
 > **How these defaults were set.** The constraint-driven-development interview was answered from your brief, plus the skill's defaults where the brief was silent:
 > - Floor + listed dimensions **block**.
@@ -66,6 +66,7 @@ Checked by `server/scripts/floor-guard.js`, a grep over the files changed in `gi
 3. It is idempotent: running it twice gives the same counts.
 4. With `OFFLINE_MODE=true`, or with the API keys missing, the server never calls TMDB, RAWG or Wikipedia. Features degrade to cached data with a visible notice, and never to a blank screen or an unhandled error.
 5. Only `npm run seed:snapshot` touches the network to build seed data. It's dev-only, and its output is committed.
+6. The offline catalog merges `seed/media.json`, `catalog-expanded.json`, and `seed/arcade.json` into 355 unique titles (`115` Movies, `115` TV shows, `115` catalog Games + `10` playable Arcade games). On-demand TMDB/RAWG hydration (`catalogHydrate.js`) checks MongoDB and `ApiCache` first and fails closed (`null`) offline, without keys, or under `NODE_ENV=test`.
 
 ### R5. No over-engineering
 
@@ -83,11 +84,14 @@ Checked by `server/scripts/floor-guard.js`, a grep over the files changed in `gi
 - `helmet()` with a CSP: `img-src 'self' https://image.tmdb.org https://media.rawg.io data:`, `script-src 'self'`. Scraped signals carry no images.
 - **Local demo cookie:** `httpOnly: true`, `sameSite: 'lax'`, `secure: process.env.NODE_ENV === 'production'`. The demo runs with `NODE_ENV=development` over `http://localhost`, so `secure` is `false`. `session.regenerate()` on login.
 - Mutating routes require `Content-Type: application/json` (`415` otherwise).
-- Rate limits: auth 10 per 15 min per IP, external search 30 per min.
+- Rate limits: auth 10 per 15 min per IP, external search 30 per min, AI discovery 20 per min.
 - User-generated text is rendered as text, and `dangerouslySetInnerHTML` is banned via ESLint `react/no-danger`.
 - Errors never expose stack traces or Mongo messages to the client. `errorHandler` maps everything to the SPEC §7.1 shape.
 - **STACKBREAKER proxy (SPEC §7.11).** `/stackbreaker-api/*` only ever reaches `127.0.0.1:${STACKBREAKER_PORT}` (constant host, no SSRF), only `GET`/`POST` to `/api/[a-z0-9/-]*`, bodies ≤ 100 kB, no Canon cookies forwarded, upstream CORS headers dropped, and a dead upstream is a `502` JSON error, never a hang (10 s timeout; the health check gives up after 1 s). Built on Node `http`, no new dependency.
 - **Local ROM routes (SPEC §7.12).** `/api/arcade/rom/:slug` and `/api/arcade/bios/:name` serve only files named in a constant allowlist (params are lookup keys, never path parts); anything else is a JSON 404. Responses stream (`res.sendFile`), never buffer.
+- **Local AI (SPEC §7.13).** Ollama is called only from `server/services/ollamaClient.js` and `server/services/ollamaStream.js`, never from the browser. `OLLAMA_URL` is pinned to `127.0.0.1`, `localhost` or `[::1]` (config validation rejects any other host, credentials or scheme). Model output is untrusted: picks are filtered against the MongoDB candidate set, text is trimmed and rendered as text. Ollama down, slow or malformed is a `200` deterministic fallback, never a `5xx`. Tests never need a live daemon: Ollama is off under `NODE_ENV=test` unless a test points `OLLAMA_URL` at its own Node stub. Tools offered to the model are read-only, and their arguments are coerced and bounded before they reach a query. Reasoning is shown as text and never parsed into cards. A streamed answer always ends with a `result` or `verdict` event, including after a failure.
+- **SSE live stream & system status (SPEC §7.14).** `GET /api/events/stream` caps concurrent open streams at `50` (`503 STREAM_LIMIT`) and emits allowlisted public fields only (never emails, notes, password hashes, or session IDs). `GET /api/system/status` is strictly read-only, bounded by short timeouts, never starts external processes, and never exposes config secrets.
+- **Data export & Taste Card (SPEC §7.6 / F7).** `GET /api/logs/export?format=json|csv` requires authentication (`401` logged out), exports only the signed-in user's own logs with `Cache-Control: no-store` and `Content-Disposition: attachment`, enforces strict RFC-4180 CSV quoting, and neutralizes spreadsheet formula injection (leading `'` before `=`, `+`, `-`, `@`, `\t`, `\r`). The client HTML5 Canvas generator (`client/src/utils/tasteCardCanvas.js`) draws only same-origin `/assets/...` cover images and renders procedural typographic tiles for external URLs so `canvas.toBlob()` never taints or makes third-party browser requests offline.
 - **Cross-origin isolation.** Express and Vite both send COOP `same-origin`, COEP `credentialless`, CORP `same-origin` (tested). Do not switch COEP to `require-corp` (it would block TMDB/RAWG posters) or drop it (the threaded PSP core needs `SharedArrayBuffer`).
 - Third-party responses (TMDB, RAWG, the RSS feeds, article pages, Wikipedia) are treated as untrusted, then normalised and validated before storage. Scraped text is stored as plain text and rendered as text.
 

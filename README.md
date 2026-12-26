@@ -98,6 +98,21 @@ score      = round(100 * (0.85 * adjusted + 0.15 * min(1, 5 * overlap)))
 
 When $n < 3$, `isConclusive` is `false`, so the UI hides the percentage and shows an insufficient-overlap notice.
 
+## Ask Canon (local AI)
+
+Ask Canon runs on a local [Ollama](https://ollama.com) model. No question or rating leaves the machine, and every card, rating and playtime comes from MongoDB.
+
+- **Fast** answers directly. **Deep Think** shows the model's reasoning live, lets it search the catalog with two read-only tools, then answers.
+- **Head-to-Head** compares two or three picks and names a winner.
+- On battery, or when the GPU is busy, Canon switches to a smaller model by itself. The badge shows "Saver mode".
+- Without Ollama, Smart Match ranks the same catalog and the page still works.
+
+```bash
+ollama pull huihui_ai/qwen3-abliterated:8b
+ollama pull qwen3:1.7b
+npm run ai:setup
+```
+
 ## Critic feed crawler
 
 [`server/services/scraper/`](server/services/scraper/) is a standalone CLI crawler (`npm run scrape`) that attaches short, attributed critic excerpts from official RSS feeds (IGN, Eurogamer, GamesRadar+) and an optional Wikipedia Reception fallback to existing catalog items. It never runs inside an HTTP request handler.
@@ -198,6 +213,7 @@ npm run dev
 | `npm run demo` | Starts Express API (`:5000`) without `--watch` alongside Vite (`:5173`) |
 | `npm run dev` | Starts Express API with `node --watch` alongside Vite |
 | `npm run seed` | Wipes and reseeds MongoDB offline |
+| `npm run ai:setup` | Prepares the local Ollama models for Ask Canon (safe to run again) |
 | `npm run scrape` | Runs the polite RSS critic crawler (`--dry-run`, `--sources`, `--no-wikipedia`) |
 | `npm test` | Runs Vitest unit and Supertest API suites against `MONGO_URI_TEST` |
 | `npm run lint` | Runs ESLint across `client/`, `server/`, and `shared/` |

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import request from 'supertest';
 import { LogEntry } from '../models/index.js';
+import { csvCell } from '../routes/logs.js';
 import { connectTestDb, clearDb, disconnectTestDb, addMedia } from './helpers/setup.js';
 import { makeApp, registerAgent } from './helpers/http.js';
 
@@ -78,5 +79,75 @@ describe('GET /api/users/:username/logs', () => {
     expect(byTitle.body.data.map((l) => l.media.title)).toEqual(['A Game', 'B Game', 'C Movie']);
     await request(app).get('/api/users/lister/logs').query({ status: 'WINNING' }).expect(400);
     await request(app).get('/api/users/nobody/logs').expect(404);
+  });
+});
+
+describe('GET /api/logs/export', () => {
+  it('requires authentication and rejects unsupported formats', async () => {
+    const anon = await request(app).get('/api/logs/export').expect(401);
+    expect(anon.body.error.code).toBe('UNAUTHENTICATED');
+    const agent = await registerAgent(app, 'exporter_bad');
+    await agent.get('/api/logs/export?format=xml').expect(400);
+  });
+
+  it('exports only the signed-in user logs as a JSON attachment', async () => {
+    const [game, movie] = await Promise.all([addMedia('GAME', 'Hades II', { platforms: ['PC'] }), addMedia('MOVIE', 'Arrival')]);
+    const alice = await registerAgent(app, 'alice_exp');
+    const bob = await registerAgent(app, 'bob_exp');
+    await alice.put(`/api/logs/${game.mediaKey}`).send({ status: 'COMPLETED', rating: 9, notes: 'Sharp combat', progress: { platform: 'PC', hoursPlayed: 42.5 } }).expect(201);
+    await bob.put(`/api/logs/${movie.mediaKey}`).send({ status: 'COMPLETED', rating: 10 }).expect(201);
+
+    const res = await alice.get('/api/logs/export?format=json').expect(200);
+    expect(res.headers['content-type']).toMatch(/application\/json/i);
+    expect(res.headers['content-disposition']).toBe('attachment; filename="canon-logs.json"');
+    const payload = JSON.parse(res.text);
+    expect(payload).toMatchObject({ username: 'alice_exp', count: 1, exportedAt: expect.any(String) });
+    expect(payload.logs).toHaveLength(1);
+    expect(payload.logs[0]).toMatchObject({
+      mediaKey: game.mediaKey,
+      status: 'COMPLETED',
+      rating: 9,
+      notes: 'Sharp combat',
+      progress: { platform: 'PC', hoursPlayed: 42.5 },
+      media: { mediaKey: game.mediaKey, title: 'Hades II' },
+    });
+  });
+
+  it('exports RFC-4180 CSV with strict quoting and spreadsheet formula neutralization', async () => {
+    const [m1, m2, m3, m4, m5, m6] = await Promise.all([
+      addMedia('MOVIE', 'Se7en, "Uncut"'),
+      addMedia('GAME', '=CMD("calc")', { platforms: ['PC'] }),
+      addMedia('TV', '+1+2', { seasons: [{ number: 1, episodeCount: 8 }], seasonCount: 1, episodeCount: 8 }),
+      addMedia('MOVIE', '-2+3'),
+      addMedia('MOVIE', '@SUM(A1:A2)'),
+      addMedia('MOVIE', 'Control Char'),
+    ]);
+    const agent = await registerAgent(app, 'csv_user');
+    await agent.put(`/api/logs/${m1.mediaKey}`).send({ status: 'COMPLETED', rating: 9, notes: 'Line 1\nLine "2", ok' }).expect(201);
+    await agent.put(`/api/logs/${m2.mediaKey}`).send({ status: 'IN_PROGRESS', notes: '=HYPERLINK("http://evil","x")', progress: { platform: 'PC', hoursPlayed: 5 } }).expect(201);
+    await agent.put(`/api/logs/${m3.mediaKey}`).send({ status: 'IN_PROGRESS', notes: '+cmd', progress: { currentSeason: 1, currentEpisode: 3 } }).expect(201);
+    await agent.put(`/api/logs/${m4.mediaKey}`).send({ status: 'COMPLETED', rating: 7, notes: '-10' }).expect(201);
+    await agent.put(`/api/logs/${m5.mediaKey}`).send({ status: 'COMPLETED', rating: 6, notes: '@alert' }).expect(201);
+    await agent.put(`/api/logs/${m6.mediaKey}`).send({ status: 'COMPLETED', rating: 8, notes: '=tab' }).expect(201);
+    // Test raw tab / carriage-return prefixes directly in MongoDB (bypassing Mongoose trim)
+    await LogEntry.collection.updateOne({ mediaId: m6._id }, { $set: { notes: '\t=tab' } });
+
+    const res = await agent.get('/api/logs/export?format=csv').expect(200);
+    expect(res.headers['content-type']).toMatch(/text\/csv;\s*charset=utf-8/i);
+    expect(res.headers['content-disposition']).toBe('attachment; filename="canon-logs.csv"');
+    expect(res.text).toContain('mediaKey,type,title,year,genres,status,rating');
+    expect(res.text).toContain('"Se7en, ""Uncut"""');
+    expect(res.text).toContain('"Line 1\nLine ""2"", ok"');
+    expect(res.text).toContain(`"'=CMD(""calc"")"`);
+    expect(res.text).toContain(`"'=HYPERLINK(""http://evil"",""x"")"`);
+    expect(res.text).toContain("'+1+2");
+    expect(res.text).toContain("'+cmd");
+    expect(res.text).toContain("'-2+3");
+    expect(res.text).toContain("'-10");
+    expect(res.text).toContain("'@SUM(A1:A2)");
+    expect(res.text).toContain("'@alert");
+    expect(res.text).toContain("'\t=tab");
+    expect(csvCell('\r=cr')).toBe('"\'\r=cr"');
+    expect(csvCell(null)).toBe('');
   });
 });

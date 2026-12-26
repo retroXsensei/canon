@@ -87,7 +87,7 @@ function LogForm({ media, log, review, addHours, onSaved, onClose }) {
   const season = seasons.find((x) => String(x.number) === s.season);
   const shape = { type, platforms: details.platforms, seasons };
 
-  const { errors, onBlur, validateAll, showServerErrors, fieldProps } = useFormValidation(() => {
+  const { errors, onBlur, onInput, validateAll, showServerErrors, fieldProps } = useFormValidation(() => {
     const out = { ...validateLogInput(buildBody(s, type), shape).errors };
     if (s.reviewBody.trim()) Object.assign(out, validateReview({ body: s.reviewBody, containsSpoilers: s.spoilers }).errors);
     return out;
@@ -139,7 +139,7 @@ function LogForm({ media, log, review, addHours, onSaved, onClose }) {
 
   const labels = STATUS_LABELS[type];
   return (
-    <form noValidate onSubmit={onSubmit} onBlur={onBlur} className="space-y-5">
+    <form noValidate onSubmit={onSubmit} onBlur={onBlur} onInput={onInput} className="space-y-5">
       <fieldset>
         <legend className="mb-2 text-sm font-medium text-ink-2">Status</legend>
         <div className="flex flex-wrap gap-2">

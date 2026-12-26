@@ -9,16 +9,36 @@
         "order": 1
       },
       {
-        "mediaKey": "game-51325",
+        "mediaKey": "movie-211707",
         "order": 2
       },
       {
-        "mediaKey": "game-799265",
+        "mediaKey": "game-42393",
         "order": 3
       },
       {
-        "mediaKey": "tv-100088",
+        "mediaKey": "game-3636",
         "order": 4
+      },
+      {
+        "mediaKey": "game-51325",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-799265",
+        "order": 6
+      },
+      {
+        "mediaKey": "tv-100088",
+        "order": 7
+      },
+      {
+        "mediaKey": "game-972403",
+        "order": 8
+      },
+      {
+        "mediaKey": "movie-1230186",
+        "order": 9
       }
     ]
   },
@@ -28,28 +48,68 @@
     "description": "Geralt of Rivia and the Continent, from CD Projekt RED’s trilogy to Netflix’s series and anime.",
     "items": [
       {
-        "mediaKey": "game-35358",
+        "mediaKey": "movie-57278",
         "order": 1
       },
       {
-        "mediaKey": "game-28454",
+        "mediaKey": "tv-17625",
         "order": 2
       },
       {
-        "mediaKey": "game-3328",
+        "mediaKey": "game-35358",
         "order": 3
       },
       {
-        "mediaKey": "tv-71912",
+        "mediaKey": "game-28454",
         "order": 4
       },
       {
-        "mediaKey": "movie-666243",
+        "mediaKey": "game-3328",
         "order": 5
       },
       {
-        "mediaKey": "tv-106541",
+        "mediaKey": "game-43050",
         "order": 6
+      },
+      {
+        "mediaKey": "game-43252",
+        "order": 7
+      },
+      {
+        "mediaKey": "game-257255",
+        "order": 8
+      },
+      {
+        "mediaKey": "game-23557",
+        "order": 9
+      },
+      {
+        "mediaKey": "game-244722",
+        "order": 10
+      },
+      {
+        "mediaKey": "tv-71912",
+        "order": 11
+      },
+      {
+        "mediaKey": "movie-666243",
+        "order": 12
+      },
+      {
+        "mediaKey": "tv-106541",
+        "order": 13
+      },
+      {
+        "mediaKey": "movie-1203329",
+        "order": 14
+      },
+      {
+        "mediaKey": "movie-1571470",
+        "order": 15
+      },
+      {
+        "mediaKey": "game-758455",
+        "order": 16
       }
     ]
   },
@@ -59,32 +119,132 @@
     "description": "Umbrella, Raccoon City and three decades of survival horror across games, films and series.",
     "items": [
       {
-        "mediaKey": "movie-1576",
+        "mediaKey": "game-3449",
         "order": 1
       },
       {
-        "mediaKey": "game-58813",
+        "mediaKey": "game-5159",
         "order": 2
       },
       {
-        "mediaKey": "game-452649",
+        "mediaKey": "game-5137",
         "order": 3
       },
       {
-        "mediaKey": "movie-460458",
+        "mediaKey": "game-40841",
         "order": 4
       },
       {
-        "mediaKey": "tv-110642",
+        "mediaKey": "movie-1576",
         "order": 5
       },
       {
-        "mediaKey": "tv-108296",
+        "mediaKey": "game-56191",
         "order": 6
       },
       {
-        "mediaKey": "game-795632",
+        "mediaKey": "movie-1577",
         "order": 7
+      },
+      {
+        "mediaKey": "game-56184",
+        "order": 8
+      },
+      {
+        "mediaKey": "movie-7737",
+        "order": 9
+      },
+      {
+        "mediaKey": "movie-13648",
+        "order": 10
+      },
+      {
+        "mediaKey": "game-13461",
+        "order": 11
+      },
+      {
+        "mediaKey": "movie-35791",
+        "order": 12
+      },
+      {
+        "mediaKey": "game-4012",
+        "order": 13
+      },
+      {
+        "mediaKey": "movie-71679",
+        "order": 14
+      },
+      {
+        "mediaKey": "movie-133121",
+        "order": 15
+      },
+      {
+        "mediaKey": "game-2623",
+        "order": 16
+      },
+      {
+        "mediaKey": "game-42920",
+        "order": 17
+      },
+      {
+        "mediaKey": "game-17174",
+        "order": 18
+      },
+      {
+        "mediaKey": "movie-173897",
+        "order": 19
+      },
+      {
+        "mediaKey": "game-480",
+        "order": 20
+      },
+      {
+        "mediaKey": "movie-400136",
+        "order": 21
+      },
+      {
+        "mediaKey": "game-58813",
+        "order": 22
+      },
+      {
+        "mediaKey": "game-397477",
+        "order": 23
+      },
+      {
+        "mediaKey": "game-452649",
+        "order": 24
+      },
+      {
+        "mediaKey": "tv-110642",
+        "order": 25
+      },
+      {
+        "mediaKey": "movie-460458",
+        "order": 26
+      },
+      {
+        "mediaKey": "tv-108296",
+        "order": 27
+      },
+      {
+        "mediaKey": "game-795632",
+        "order": 28
+      },
+      {
+        "mediaKey": "movie-1083862",
+        "order": 29
+      },
+      {
+        "mediaKey": "game-1004511",
+        "order": 30
+      },
+      {
+        "mediaKey": "movie-1423191",
+        "order": 31
+      },
+      {
+        "mediaKey": "game-1018093",
+        "order": 32
       }
     ]
   },
@@ -100,6 +260,845 @@
       {
         "mediaKey": "tv-105248",
         "order": 2
+      },
+      {
+        "mediaKey": "game-846303",
+        "order": 3
+      }
+    ]
+  },
+  {
+    "slug": "the-walking-dead",
+    "name": "The Walking Dead",
+    "description": "AMC’s zombie survival saga, its spin-offs, and Telltale’s choice-driven narrative games.",
+    "items": [
+      {
+        "mediaKey": "tv-1402",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-23027",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-15834",
+        "order": 3
+      },
+      {
+        "mediaKey": "tv-62286",
+        "order": 4
+      },
+      {
+        "mediaKey": "game-9066",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-58783",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-379453",
+        "order": 7
+      },
+      {
+        "mediaKey": "tv-194583",
+        "order": 8
+      },
+      {
+        "mediaKey": "tv-211684",
+        "order": 9
+      },
+      {
+        "mediaKey": "tv-206586",
+        "order": 10
+      }
+    ]
+  },
+  {
+    "slug": "spider-man",
+    "name": "Spider-Man",
+    "description": "Live-action trilogies, Spider-Verse features, animated classics, and Insomniac’s open-world games.",
+    "items": [
+      {
+        "mediaKey": "tv-888",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-557",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-558",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-559",
+        "order": 4
+      },
+      {
+        "mediaKey": "tv-3854",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-1930",
+        "order": 6
+      },
+      {
+        "mediaKey": "movie-102382",
+        "order": 7
+      },
+      {
+        "mediaKey": "movie-315635",
+        "order": 8
+      },
+      {
+        "mediaKey": "game-58134",
+        "order": 9
+      },
+      {
+        "mediaKey": "movie-324857",
+        "order": 10
+      },
+      {
+        "mediaKey": "movie-429617",
+        "order": 11
+      },
+      {
+        "mediaKey": "game-452634",
+        "order": 12
+      },
+      {
+        "mediaKey": "movie-634649",
+        "order": 13
+      },
+      {
+        "mediaKey": "movie-569094",
+        "order": 14
+      },
+      {
+        "mediaKey": "game-662316",
+        "order": 15
+      }
+    ]
+  },
+  {
+    "slug": "batman",
+    "name": "Batman",
+    "description": "Gotham across cinema, animated television, HBO’s underworld spin-off, and Rocksteady’s Arkham games.",
+    "items": [
+      {
+        "mediaKey": "movie-268",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-364",
+        "order": 2
+      },
+      {
+        "mediaKey": "tv-2098",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-272",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-155",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-17572",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-28623",
+        "order": 7
+      },
+      {
+        "mediaKey": "movie-49026",
+        "order": 8
+      },
+      {
+        "mediaKey": "game-2235",
+        "order": 9
+      },
+      {
+        "mediaKey": "game-3287",
+        "order": 10
+      },
+      {
+        "mediaKey": "movie-414906",
+        "order": 11
+      },
+      {
+        "mediaKey": "tv-194764",
+        "order": 12
+      }
+    ]
+  },
+  {
+    "slug": "star-wars",
+    "name": "Star Wars",
+    "description": "The Skywalker Saga, Rogue One, prestige TV series, and landmark Jedi & Old Republic RPGs.",
+    "items": [
+      {
+        "mediaKey": "movie-11",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-1891",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-1892",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-1893",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-1894",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-15859",
+        "order": 6
+      },
+      {
+        "mediaKey": "movie-1895",
+        "order": 7
+      },
+      {
+        "mediaKey": "tv-4194",
+        "order": 8
+      },
+      {
+        "mediaKey": "movie-140607",
+        "order": 9
+      },
+      {
+        "mediaKey": "movie-330459",
+        "order": 10
+      },
+      {
+        "mediaKey": "movie-181808",
+        "order": 11
+      },
+      {
+        "mediaKey": "tv-82856",
+        "order": 12
+      },
+      {
+        "mediaKey": "game-257201",
+        "order": 13
+      },
+      {
+        "mediaKey": "movie-181812",
+        "order": 14
+      },
+      {
+        "mediaKey": "tv-83867",
+        "order": 15
+      },
+      {
+        "mediaKey": "game-793647",
+        "order": 16
+      }
+    ]
+  },
+  {
+    "slug": "the-lord-of-the-rings",
+    "name": "The Lord of the Rings",
+    "description": "Middle-earth across Peter Jackson’s trilogies, animated and live-action series, and Monolith’s Nemesis games.",
+    "items": [
+      {
+        "mediaKey": "movie-120",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-121",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-122",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-49051",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-57158",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-11973",
+        "order": 6
+      },
+      {
+        "mediaKey": "movie-122917",
+        "order": 7
+      },
+      {
+        "mediaKey": "game-25",
+        "order": 8
+      },
+      {
+        "mediaKey": "tv-84773",
+        "order": 9
+      },
+      {
+        "mediaKey": "movie-839033",
+        "order": 10
+      }
+    ]
+  },
+  {
+    "slug": "silent-hill",
+    "name": "Silent Hill",
+    "description": "Konami’s fog-drenched psychological horror games, modern revivals, and theatrical adaptations.",
+    "items": [
+      {
+        "mediaKey": "game-53478",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-29642",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-35314",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-35985",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-588",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-61012",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-868086",
+        "order": 7
+      },
+      {
+        "mediaKey": "game-868087",
+        "order": 8
+      }
+    ]
+  },
+  {
+    "slug": "fallout",
+    "name": "Fallout",
+    "description": "Post-nuclear RPGs from the original Wasteland classics to Bethesda’s open worlds and Amazon’s TV series.",
+    "items": [
+      {
+        "mediaKey": "game-13554",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-19299",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-5562",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-5563",
+        "order": 4
+      },
+      {
+        "mediaKey": "game-3070",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-58585",
+        "order": 6
+      },
+      {
+        "mediaKey": "tv-106379",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "slug": "final-fantasy",
+    "name": "Final Fantasy",
+    "description": "Square Enix’s flagship JRPGs, the FFVII remake trilogy, MMO realms, and feature-length CG films.",
+    "items": [
+      {
+        "mediaKey": "game-52939",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-41128",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-647",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-3727",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-390734",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-259801",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-494382",
+        "order": 7
+      },
+      {
+        "mediaKey": "game-802435",
+        "order": 8
+      }
+    ]
+  },
+  {
+    "slug": "dragon-ball",
+    "name": "Dragon Ball",
+    "description": "Akira Toriyama’s martial-arts saga across anime series, theatrical films, and arena fighters.",
+    "items": [
+      {
+        "mediaKey": "tv-12609",
+        "order": 1
+      },
+      {
+        "mediaKey": "tv-12971",
+        "order": 2
+      },
+      {
+        "mediaKey": "tv-62715",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-939",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-503314",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-327258",
+        "order": 6
+      },
+      {
+        "mediaKey": "movie-610150",
+        "order": 7
+      },
+      {
+        "mediaKey": "game-974379",
+        "order": 8
+      }
+    ]
+  },
+  {
+    "slug": "tomb-raider",
+    "name": "Tomb Raider",
+    "description": "Lara Croft’s classic and Survivor-trilogy expeditions alongside live-action films and Netflix animation.",
+    "items": [
+      {
+        "mediaKey": "game-31759",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-1995",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-1996",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-5286",
+        "order": 4
+      },
+      {
+        "mediaKey": "game-7689",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-338970",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-51329",
+        "order": 7
+      },
+      {
+        "mediaKey": "tv-117830",
+        "order": 8
+      }
+    ]
+  },
+  {
+    "slug": "castlevania",
+    "name": "Castlevania",
+    "description": "Gothic vampire-hunting games from Rondo of Blood and Symphony of the Night to Netflix’s animated epics.",
+    "items": [
+      {
+        "mediaKey": "game-57324",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-52790",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-5529",
+        "order": 3
+      },
+      {
+        "mediaKey": "tv-71024",
+        "order": 4
+      },
+      {
+        "mediaKey": "tv-123548",
+        "order": 5
+      }
+    ]
+  },
+  {
+    "slug": "sonic-the-hedgehog",
+    "name": "Sonic the Hedgehog",
+    "description": "Sega’s high-speed platformers, modern revivals, blockbuster Paramount films, and the Knuckles series.",
+    "items": [
+      {
+        "mediaKey": "game-53551",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-2552",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-343597",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-23587",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-454626",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-675353",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-704789",
+        "order": 7
+      },
+      {
+        "mediaKey": "tv-158300",
+        "order": 8
+      },
+      {
+        "mediaKey": "movie-939243",
+        "order": 9
+      }
+    ]
+  },
+  {
+    "slug": "super-mario",
+    "name": "Super Mario",
+    "description": "Nintendo’s landmark 3D and 2D platformers paired with Illumination’s theatrical Mushroom Kingdom adventure.",
+    "items": [
+      {
+        "mediaKey": "game-54528",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-52371",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-27024",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-27036",
+        "order": 4
+      },
+      {
+        "mediaKey": "game-28026",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-502356",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-962495",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "slug": "street-fighter",
+    "name": "Street Fighter",
+    "description": "Capcom’s foundational fighting games alongside the iconic 1994 animated and live-action films.",
+    "items": [
+      {
+        "mediaKey": "game-55132",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-12613",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-11667",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-54757",
+        "order": 4
+      },
+      {
+        "mediaKey": "game-121",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-742771",
+        "order": 6
+      }
+    ]
+  },
+  {
+    "slug": "tekken",
+    "name": "Tekken",
+    "description": "The Mishima saga across King of Iron Fist Tournament games, CG cinema, and Netflix anime.",
+    "items": [
+      {
+        "mediaKey": "game-57842",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-262384",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-79516",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-36",
+        "order": 4
+      },
+      {
+        "mediaKey": "tv-195530",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-850705",
+        "order": 6
+      }
+    ]
+  },
+  {
+    "slug": "mortal-kombat",
+    "name": "Mortal Kombat",
+    "description": "NetherRealm’s modern fighting reboot era alongside live-action films and animated features.",
+    "items": [
+      {
+        "mediaKey": "movie-9312",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-343602",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-108",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-274480",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-664767",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-460465",
+        "order": 6
+      },
+      {
+        "mediaKey": "game-960873",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "slug": "alien",
+    "name": "Alien",
+    "description": "Ridley Scott and James Cameron’s sci-fi horror classics, modern entries, Alien: Earth, and Alien: Isolation.",
+    "items": [
+      {
+        "mediaKey": "movie-348",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-679",
+        "order": 2
+      },
+      {
+        "mediaKey": "movie-8077",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-70981",
+        "order": 4
+      },
+      {
+        "mediaKey": "game-3556",
+        "order": 5
+      },
+      {
+        "mediaKey": "movie-945961",
+        "order": 6
+      },
+      {
+        "mediaKey": "tv-157239",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "slug": "dune",
+    "name": "Dune",
+    "description": "Arrakis across Lynch and Villeneuve’s epics, HBO’s Dune: Prophecy, and strategy and survival games.",
+    "items": [
+      {
+        "mediaKey": "movie-841",
+        "order": 1
+      },
+      {
+        "mediaKey": "movie-438631",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-704788",
+        "order": 3
+      },
+      {
+        "mediaKey": "movie-693134",
+        "order": 4
+      },
+      {
+        "mediaKey": "tv-90228",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-840775",
+        "order": 6
+      }
+    ]
+  },
+  {
+    "slug": "arcane-league-of-legends",
+    "name": "Arcane / League of Legends",
+    "description": "Runeterra across Riot’s flagship games and the Emmy-winning animated series Arcane.",
+    "items": [
+      {
+        "mediaKey": "game-23598",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-383517",
+        "order": 2
+      },
+      {
+        "mediaKey": "tv-94605",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-398406",
+        "order": 4
+      }
+    ]
+  },
+  {
+    "slug": "halo",
+    "name": "Halo",
+    "description": "Master Chief’s sci-fi shooter legacy alongside live-action web and television adaptations.",
+    "items": [
+      {
+        "mediaKey": "game-28448",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-37130",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-28589",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-28613",
+        "order": 4
+      },
+      {
+        "mediaKey": "tv-56295",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-58751",
+        "order": 6
+      },
+      {
+        "mediaKey": "tv-52814",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "slug": "god-of-war",
+    "name": "God of War",
+    "description": "Kratos’s journey from Greek mythology to the Norse realms and the Raising Kratos feature documentary.",
+    "items": [
+      {
+        "mediaKey": "game-29179",
+        "order": 1
+      },
+      {
+        "mediaKey": "game-39707",
+        "order": 2
+      },
+      {
+        "mediaKey": "game-39039",
+        "order": 3
+      },
+      {
+        "mediaKey": "game-58175",
+        "order": 4
+      },
+      {
+        "mediaKey": "movie-1790882",
+        "order": 5
+      },
+      {
+        "mediaKey": "game-494384",
+        "order": 6
       }
     ]
   }
