@@ -317,10 +317,10 @@ function drawProportionalBar(ctx, x, y, w, counts) {
 
 /**
  * Renders a 1200x630 dark-editorial Canon Taste Card onto an offscreen HTML5 canvas.
- * @param {{ profile: any, stats: any, logs: any[] }} input
+ * @param {{ profile: any, stats: any, logs: any[], archetype?: string | null }} input
  * @returns {Promise<HTMLCanvasElement>}
  */
-export async function renderTasteCardCanvas({ profile, stats, logs = [] }) {
+export async function renderTasteCardCanvas({ profile, stats, logs = [], archetype = null }) {
   if (document.fonts?.ready) {
     await document.fonts.ready.catch(() => null);
   }
@@ -378,7 +378,23 @@ export async function renderTasteCardCanvas({ profile, stats, logs = [] }) {
 
   ctx.fillStyle = C.ink2;
   ctx.font = `500 17px ${FONT_MONO}`;
-  ctx.fillText(`@${profile.username}`, padX, 168);
+  const handle = `@${profile.username}`;
+  ctx.fillText(handle, padX, 168);
+
+  const badgeText = typeof archetype === 'string' ? archetype.trim() : '';
+  if (badgeText) {
+    const handleW = ctx.measureText(handle).width;
+    const badgeX = padX + handleW + 14;
+    const maxBadgeW = leftW - handleW - 14;
+    if (maxBadgeW >= 110) {
+      ctx.font = `600 12px ${FONT_MONO}`;
+      const label = truncate(ctx, `✦ ${badgeText.toUpperCase()}`, maxBadgeW - 22);
+      const bw = Math.min(maxBadgeW, ctx.measureText(label).width + 22);
+      fillRoundRect(ctx, badgeX, 149, bw, 26, 999, 'rgba(76, 200, 244, 0.14)', 'rgba(76, 200, 244, 0.55)');
+      ctx.fillStyle = '#4cc8f4';
+      ctx.fillText(label, badgeX + 11, 166);
+    }
+  }
 
   const counts = profile.counts ?? { GAME: { logged: 0, completed: 0 }, MOVIE: { logged: 0, completed: 0 }, TV: { logged: 0, completed: 0 } };
   const totalLogged = (counts.GAME?.logged ?? 0) + (counts.MOVIE?.logged ?? 0) + (counts.TV?.logged ?? 0);

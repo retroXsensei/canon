@@ -305,3 +305,22 @@ export function validateAiCompare(body) {
     mode: aiMode(c, c.body.mode),
   });
 }
+
+/** POST /api/ai/coop-match: two distinct Canon usernames, optional medium and mood. */
+export const COOP_MEDIUMS = ['all', 'game', 'movie', 'tv', 'playable'];
+export function validateAiCoop(body) {
+  const c = collector(body, ['userA', 'userB', 'medium', 'mood']);
+  const b = c.body;
+  const normUser = (field, raw) => {
+    const u = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+    if (!USERNAME_RE.test(u)) c.fail(field, 'Enter a valid Canon username');
+    return u;
+  };
+  const userA = normUser('userA', b.userA);
+  const userB = normUser('userB', b.userB);
+  if (userA && userB && userA === userB) c.fail('userB', 'Pick two different users');
+  const rawMedium = b.medium === undefined ? 'all' : typeof b.medium === 'string' ? b.medium.trim().toLowerCase() : '';
+  if (!COOP_MEDIUMS.includes(rawMedium)) c.fail('medium', `Must be one of ${COOP_MEDIUMS.join(', ')}`);
+  const mood = text(c, 'mood', b.mood, { max: 200 }) ?? '';
+  return c.done({ userA, userB, medium: rawMedium, mood });
+}

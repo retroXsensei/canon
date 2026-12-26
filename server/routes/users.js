@@ -52,6 +52,23 @@ export function usersRouter() {
     res.json(await publicUser(user));
   });
 
+  router.get('/directory', async (_req, res) => {
+    const [users, counts] = await Promise.all([
+      User.find({}, 'username displayName avatarUrl').lean(),
+      LogEntry.aggregate([{ $group: { _id: '$userId', count: { $sum: 1 } } }]),
+    ]);
+    const countById = new Map(counts.map((c) => [String(c._id), c.count]));
+    const data = users
+      .map((u) => ({
+        username: u.username,
+        displayName: u.displayName ?? u.username,
+        avatarUrl: u.avatarUrl ?? null,
+        logCount: countById.get(String(u._id)) ?? 0,
+      }))
+      .sort((a, b) => b.logCount - a.logCount || a.username.localeCompare(b.username));
+    res.json({ data });
+  });
+
   router.get('/:username', async (req, res) => {
     const user = await userOr404(req.params.username);
     res.json({ ...(await publicUser(user)), counts: await userCounts(user._id) });

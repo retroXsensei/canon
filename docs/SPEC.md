@@ -475,6 +475,23 @@ The Ask Canon page uses these two endpoints. `/api/ai/discover` keeps its contra
 
 The Ask Canon box offers a microphone when the browser has `SpeechRecognition`. The words stream into the box; a finished sentence is submitted, pressing stop leaves it for editing. Recognition is done by the browser (Chrome and Edge send the audio to their own speech service), so Canon never receives audio, and nothing is recorded until the button is pressed. Without support the button is not rendered.
 
+#### 7.13.4 Co-Op Matcher & Profile Taste DNA (added 2026-12-26)
+
+| Method & path | Body | Success | Errors |
+|---|---|---|---|
+| `GET /api/users/directory` | — | `200 { data: [{ username, displayName, avatarUrl, logCount }] }` (public fields only, sorted by `logCount` desc) | — |
+| `POST /api/ai/coop-match` | `{ userA, userB, medium?: "all"\|"game"\|"movie"\|"tv"\|"playable", mood?: ≤ 200 chars }` | `200 { userA, userB, medium, mood, source: "ollama"\|"fallback", model, cached, sharedGenres, compatibilityNote, picks: [{ mediaKey, matchScore, whyBoth, forUserA, forUserB, playSlug, media }] }` | `400` · `404 NOT_FOUND` · `415` · `429` |
+| `POST /api/ai/taste-dna/:username` | — | `200 { username, displayName, source: "ollama"\|"fallback", model, cached, radar: [{ key, label, score } × 6], stats, archetype, subtitle, signatureTraits: string[3], hiddenPattern, backlogRoast }` | `404 NOT_FOUND` · `429` |
+
+- **Co-Op Matcher (`/coop`):** Hard-excludes every title marked `COMPLETED` by either user, pulls 24–30 medium-matched candidates scored by dual genre overlap + mood, reranks via `ollamaClient.chatStructured()` with strict candidate `mediaKey` grounding, caches under `ai:coop:v1:` (15 min), and falls back deterministically (`200`, `source: "fallback"`) when Ollama is offline. Includes a 1v1 Quick Bracket tiebreaker on `/coop`.
+- **Taste DNA (Profile):** Computes a deterministic 6-axis `0–100` radar chart from real user logs, generates a grounded critic persona via `ollamaClient.chatStructured()`, caches under `ai:dna:v1:` keyed by `(username, logCount, latestUpdatedAt, model)`, falls back deterministically offline, and feeds the decoded `archetype` badge into `tasteCardCanvas.js`.
+
+### 7.15 Galaxy graph feed (added 2026-12-26)
+
+| Method & path | Success |
+|---|---|
+| `GET /api/galaxy` | `200 { franchises: [{ slug, name, description, entryCount, mediaKeys }], items: [{ mediaKey, title, type, year, genres, rating, posterUrl, playSlug, upcoming }], userLoggedKeys: string[] }` (public catalog fields + authenticated viewer's logged `mediaKey`s; zero internal `_id`s or secrets) |
+
 ### 7.14 Live events and system status (added 2026-12-16)
 
 | Method & path | Success | Errors |

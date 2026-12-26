@@ -20,6 +20,7 @@ import { pingStackbreaker, stackbreakerProxy } from './routes/stackbreaker.js';
 import { arcadeRomsRouter } from './routes/arcadeRoms.js';
 import { aiRouter } from './routes/ai.js';
 import { eventsRouter } from './routes/events.js';
+import { galaxyRouter } from './routes/galaxy.js';
 import { systemRouter } from './routes/system.js';
 
 const SESSION_TTL_S = 7 * 24 * 3600;
@@ -96,6 +97,7 @@ export function createApp(config, { limits = {}, romDir = ROM_DIR, stackbreaker 
   app.use('/api/users', usersRouter());
   app.use('/api/franchises', franchisesRouter());
   app.use('/api/leaderboards', leaderboardsRouter());
+  app.use('/api/galaxy', galaxyRouter());
   app.use('/api/ai', aiRouter({ aiLimiter: limiter(MINUTE, max.ai) }));
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Route not found')));
   app.use(errorHandler);

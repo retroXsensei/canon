@@ -1,14 +1,16 @@
 // Ask Canon (SPEC §7.13): local-AI status and grounded discovery.
 import { Router } from 'express';
-import { validateAiAsk, validateAiCompare, validateAiDiscover, validateFranchiseGuide } from '../../shared/validation.js';
+import { validateAiAsk, validateAiCompare, validateAiCoop, validateAiDiscover, validateFranchiseGuide } from '../../shared/validation.js';
 import { ApiError } from '../lib/errors.js';
 import { warmOllama } from '../services/ollamaClient.js';
 import { modelCapabilities } from '../services/ollamaStream.js';
 import { resolveProfile } from '../services/aiProfile.js';
 import { ask } from '../services/aiAgent.js';
 import { compare } from '../services/aiCompare.js';
+import { coopMatch } from '../services/aiCoop.js';
 import { discover } from '../services/aiDiscover.js';
 import { franchiseGuide } from '../services/aiFranchiseGuide.js';
+import { tasteDna } from '../services/aiTasteDna.js';
 
 /** Aborts when the client goes away, so a closed tab or a new question stops the Ollama job instead of finishing it for nobody. */
 function goneSignal(req, res) {
@@ -77,6 +79,17 @@ export function aiRouter({ aiLimiter }) {
     const value = valid(validateAiCompare(req.body), 'Pick two or three different titles to compare');
     const { ollama } = req.app.locals.config;
     await streamEvents(req, res, (ctx) => compare({ ...value, userId: req.session.userId ?? null }, { ollama, ...ctx }));
+  });
+
+  router.post('/coop-match', aiLimiter, async (req, res) => {
+    const value = valid(validateAiCoop(req.body), 'Pick two different Canon users to match');
+    const { ollama } = req.app.locals.config;
+    res.json(await coopMatch(value, { ollama, signal: goneSignal(req, res) }));
+  });
+
+  router.post('/taste-dna/:username', aiLimiter, async (req, res) => {
+    const { ollama } = req.app.locals.config;
+    res.json(await tasteDna({ username: String(req.params.username) }, { ollama, signal: goneSignal(req, res) }));
   });
 
   return router;

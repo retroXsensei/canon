@@ -14,6 +14,7 @@ const FranchisesPage = lazy(() => import('./pages/FranchisesPage.jsx'));
 const FranchisePage = lazy(() => import('./pages/FranchisePage.jsx'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage.jsx'));
 const ExplorePage = lazy(() => import('./pages/ExplorePage.jsx'));
+const CoopPage = lazy(() => import('./pages/CoopPage.jsx'));
 const ArcadePage = lazy(() => import('./pages/ArcadePage.jsx'));
 const PlayPage = lazy(() => import('./pages/PlayPage.jsx'));
 const StatusPage = lazy(() => import('./pages/StatusPage.jsx'));
@@ -34,6 +35,7 @@ createRoot(document.getElementById('root')).render(
               <Route path="franchises/:slug" element={<FranchisePage />} />
               <Route path="profile/:username" element={<ProfilePage />} />
               <Route path="explore" element={<ExplorePage />} />
+              <Route path="coop" element={<CoopPage />} />
               <Route path="arcade" element={<ArcadePage />} />
               <Route path="play/:slug" element={<PlayPage />} />
               <Route path="status" element={<StatusPage />} />

@@ -1,14 +1,23 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { api, downloadFile } from '../lib/api.js';
 import { downloadTasteCard } from '../utils/tasteCardCanvas.js';
 
-/** Compact export bar for the Profile header: Taste Card PNG (any logged profile) + JSON/CSV (owner only). */
-export function ProfileActions({ profile, stats, isMe }) {
+/** Compact action bar for the Profile header: Taste Card PNG (any logged profile), Co-Op Match (other users), and JSON/CSV (owner only). */
+export function ProfileActions({ profile, stats, isMe, archetype = null }) {
   const [busy, setBusy] = useState(null);
   const [notice, setNotice] = useState(null);
   const totalLogged = Object.values(profile.counts ?? {}).reduce((n, c) => n + (c.logged ?? 0), 0);
 
-  if (totalLogged < 1 && !isMe) return null;
+  if (totalLogged < 1 && isMe === false) {
+    return (
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Link to={`/coop?partner=${encodeURIComponent(profile.username)}`} className="btn btn-ghost text-sm">
+          Co-Op Match
+        </Link>
+      </div>
+    );
+  }
 
   async function handleTasteCard() {
     setBusy('card');
@@ -18,7 +27,7 @@ export function ProfileActions({ profile, stats, isMe }) {
         api(`/users/${encodeURIComponent(profile.username)}/logs?pageSize=50&sort=rating`),
         stats ? Promise.resolve(stats) : api(`/users/${encodeURIComponent(profile.username)}/stats`),
       ]);
-      const { filename } = await downloadTasteCard({ profile, stats: statsRes, logs: logsRes.data ?? [] });
+      const { filename } = await downloadTasteCard({ profile, stats: statsRes, logs: logsRes.data ?? [], archetype });
       setNotice({ tone: 'ok', text: `Saved ${filename}` });
     } catch (err) {
       setNotice({ tone: 'error', text: err.message || 'Could not generate taste card.' });
@@ -54,6 +63,11 @@ export function ProfileActions({ profile, stats, isMe }) {
           >
             {busy === 'card' ? 'Generating card…' : 'Download Taste Card (PNG)'}
           </button>
+        )}
+        {!isMe && (
+          <Link to={`/coop?partner=${encodeURIComponent(profile.username)}`} className="btn btn-ghost text-sm">
+            Co-Op Match
+          </Link>
         )}
         {isMe && (
           <>

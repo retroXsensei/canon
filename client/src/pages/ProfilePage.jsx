@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { motion } from 'motion/react';
 import { useApi } from '../lib/useApi.js';
 import { useAuth } from '../lib/AuthContext.jsx';
@@ -9,6 +9,7 @@ import { Poster } from '../components/Poster.jsx';
 import { ComparePanel } from '../components/ComparePanel.jsx';
 import { ProfileActions } from '../components/ProfileActions.jsx';
 import ProfileStats from '../components/ProfileStats.jsx';
+import { TasteDnaPanel } from '../components/TasteDnaPanel.jsx';
 import { EmptyState, ErrorState, LoginPrompt, PageSkeleton, RowsSkeleton } from '../components/States.jsx';
 import { MediaTile, Pills, Stars } from '../components/ui.jsx';
 
@@ -166,6 +167,7 @@ export default function ProfilePage() {
   const { username } = useParams();
   const { user } = useAuth();
   const [tab, setTab] = useState('stats');
+  const [dnaByUser, setDnaByUser] = useState({});
   const profile = useApi(`/users/${encodeURIComponent(username)}`);
   const stats = useApi(`/users/${encodeURIComponent(username)}/stats`);
 
@@ -179,6 +181,8 @@ export default function ProfilePage() {
   if (!profile.data) return <PageSkeleton label="Loading profile" />;
   const p = profile.data;
   const isMe = user?.username === p.username;
+  const totalLogged = Object.values(p.counts ?? {}).reduce((n, c) => n + (c.logged ?? 0), 0);
+  const tasteDna = dnaByUser[p.username] ?? null;
 
   return (
     <div className="wrap py-12 sm:py-16">
@@ -198,17 +202,32 @@ export default function ProfilePage() {
               </span>
             ))}
           </p>
-          <ProfileActions profile={p} stats={stats.data} isMe={isMe} />
+          <ProfileActions profile={p} stats={stats.data} isMe={isMe} archetype={tasteDna?.archetype ?? null} />
         </div>
       </header>
 
       <Favorites favorites={p.favorites} />
 
+      {totalLogged >= 1 && (
+        <TasteDnaPanel
+          username={p.username}
+          displayName={p.displayName}
+          dna={tasteDna}
+          onDecoded={(data) => setDnaByUser((prev) => ({ ...prev, [p.username]: data }))}
+        />
+      )}
+
       {!isMe && (
         <section aria-labelledby="compare-title" className="mt-12">
-          <h2 id="compare-title" className="mb-4 text-2xl">
-            Compare taste
-          </h2>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="compare-title" className="text-2xl">
+              Compare taste
+            </h2>
+            <Link to={`/coop?partner=${encodeURIComponent(p.username)}`} className="btn btn-aura min-h-11 text-sm">
+              <span className="aura-spark" aria-hidden="true">✦</span>
+              Co-Op Match
+            </Link>
+          </div>
           {user ? <ComparePanel username={p.username} /> : <LoginPrompt next={`/profile/${p.username}`}>to see how your taste matches {p.displayName}’s.</LoginPrompt>}
         </section>
       )}
