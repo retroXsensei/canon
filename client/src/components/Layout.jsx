@@ -56,6 +56,10 @@ function SiteHeader({ onSearch }) {
           <NavLink to="/franchises" className={(state) => `${navClass(state)} max-[430px]:hidden`}>
             Franchises
           </NavLink>
+          {/* From 768 px up (at 640 px it would overflow the bar); below that the palette opens it. */}
+          <NavLink to="/galaxy" className={(state) => `${navClass(state)} max-md:hidden`}>
+            Galaxy
+          </NavLink>
           {!ready ? null : user ? (
             <>
               <Link to={`/profile/${user.username}`} className="inline-flex min-h-11 items-center gap-2 px-1 text-sm text-ink-2 hover:text-ink">

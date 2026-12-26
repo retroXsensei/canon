@@ -10,6 +10,7 @@ const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Explore', to: '/explore' },
   { label: 'Co-Op Matcher', to: '/coop' },
+  { label: 'Canon Constellation (Galaxy)', to: '/galaxy' },
   { label: 'Canon Arcade', to: '/arcade' },
   { label: 'Franchises', to: '/franchises' },
   { label: 'System Status', to: '/status' },

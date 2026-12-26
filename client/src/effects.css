@@ -654,6 +654,42 @@
     }
   }
 
+  /* ── Galaxy (/galaxy): the sky under the canvas, and the glass inspector ──── */
+  .galaxy-sky {
+    height: calc(100dvh - 4rem); /* the sticky navbar is h-16 */
+    min-height: 26rem;
+    background:
+      radial-gradient(48% 60% at 50% 50%, rgba(242, 196, 90, 0.07), transparent 70%),
+      radial-gradient(60% 70% at 14% 22%, rgba(76, 200, 244, 0.09), transparent 70%),
+      radial-gradient(55% 65% at 86% 78%, rgba(255, 138, 92, 0.08), transparent 70%),
+      radial-gradient(50% 55% at 80% 12%, rgba(181, 224, 79, 0.045), transparent 70%),
+      radial-gradient(120% 120% at 50% 45%, #0c0f17 0%, #07090e 55%, #030406 100%);
+  }
+  .galaxy-card {
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 22.5rem;
+    max-height: calc(100% - 2.5rem);
+    border: 1px solid rgba(238, 240, 243, 0.12);
+    border-radius: 16px;
+    background: rgba(18, 21, 28, 0.78);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+  @media (max-width: 768px) {
+    .galaxy-card {
+      inset: auto 0 0;
+      width: auto;
+      max-height: 56%;
+      border-width: 1px 0 0;
+      border-radius: 20px 20px 0 0;
+      background: rgba(18, 21, 28, 0.9);
+    }
+  }
+
   /* ── Scroll reveal (paired with <Reveal>; content stays visible without JS) ─ */
   [data-reveal='hidden'] {
     opacity: 0;

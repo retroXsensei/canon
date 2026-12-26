@@ -17,6 +17,7 @@ const ExplorePage = lazy(() => import('./pages/ExplorePage.jsx'));
 const CoopPage = lazy(() => import('./pages/CoopPage.jsx'));
 const ArcadePage = lazy(() => import('./pages/ArcadePage.jsx'));
 const PlayPage = lazy(() => import('./pages/PlayPage.jsx'));
+const GalaxyPage = lazy(() => import('./pages/GalaxyPage.jsx'));
 const StatusPage = lazy(() => import('./pages/StatusPage.jsx'));
 const LoginPage = lazy(() => import('./pages/AuthPages.jsx').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('./pages/AuthPages.jsx').then((m) => ({ default: m.RegisterPage })));
@@ -38,6 +39,7 @@ createRoot(document.getElementById('root')).render(
               <Route path="coop" element={<CoopPage />} />
               <Route path="arcade" element={<ArcadePage />} />
               <Route path="play/:slug" element={<PlayPage />} />
+              <Route path="galaxy" element={<GalaxyPage />} />
               <Route path="status" element={<StatusPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
