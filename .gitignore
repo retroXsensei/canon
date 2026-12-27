@@ -1,11 +1,62 @@
-node_modules/
+# Environment & secrets
 .env
+.env.*
 *.env
 !.env.example
-coverage/
+!server/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+keystore.properties
+secrets.*
+
+# Dependencies, build outputs & archives
+node_modules/
 dist/
-.taste-skill/chrome-check/
+/build/
+.vite/
+out/
+coverage/
+*.zip
+*.tar.gz
+*.7z
+
+# Copyrighted game ROMs, BIOS & arcade dumps (users supply their own)
+roms/
 server/arcade-roms/*
 !server/arcade-roms/README.txt
+*.rom
+*.nes
+*.sfc
+*.gba
+*.iso
+*.bin
+*.cue
+*.chd
+*.cso
+*.pbp
+*.wad
+!client/public/arcade/freedoom/freedoom1.wad
+
+# Local Ollama model weights, DB dumps & private uploads
+*.gguf
+*.ggml
+blobs/
+*.dump
+*.bson
+*.archive
+uploads/
+
+# Runtime artifacts, logs & editor/OS junk
 server/.runtime/
+.taste-skill/chrome-check/
+logs/
+*.log
+.DS_Store
+Thumbs.db
 ~$*
+tmp_*
+scratch_*
